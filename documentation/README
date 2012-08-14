@@ -1,0 +1,127 @@
+# De Websitebasis
+Anne Fortuin
+
+Release under MIT license  
+Version 1.0  
+19 May 2012  
+[anne@dewebsitebakker.nl](mailto:anne@dewebsitebakker.nl)
+
+### Libs by others (thanks!)
+- PHP Markdown by Michel Fortin
+- PHP Inflect (author unknown)
+
+## Set up
+### Requirements
+- Apache or similar server that runs php5.3+ and mod_rewrite
+- MySQL database server
+
+## Application config
+### config/environment.php
+
+Edit the file to suit your needs. 4 global variables are needed:
+
+       DB_NAME
+       DB_HOST
+       DB_USER
+       DB_PASS
+       
+…which should be self-explanatory.
+
+### config/app.php
+
+Set up an application:
+
+    $application = Application::sharedInstance("My App");
+
+Add a couple of models. Model names and properties need to be the same as tables/field names in your database.
+
+    $page = new Model("page");
+    $page->hasProperty("slug", Property::_STRING)
+         ->hasProperty("body", Property::_TEXT);
+         
+Store the model in the application:
+
+    $application->storeModel($page);
+
+# Routes & MVC 
+## Routes
+
+In `index.php`, set your routes:
+
+    $router = new Router();
+    $router->match("/", "home#show")
+           ->match("products/:id", "products#show")
+           ->resources("news");
+
+Method `match` will add a route that matches the given pattern; ie. `products/:id` will match `http://mysite.com/products/milk`. The action to take is `products#show`, which means the `Products_Controller` will be instantiated and call the `show` method. The matched parameter `id` will be added in an associative array. This is what happens:
+
+    Products->Controller::show($params)
+    
+… where `$params` is an array: `array("id" => "milk")`.
+
+Resources are a little extra that will add all useful REST calls in one go:
+
+    $router->resources("news");
+    
+… translates to
+    
+    $router->match("news", "news#index")
+           ->match("news/:id", "news#show")
+           ->match("news/:id/destroy", "news#destroy")
+           …et cetera
+           
+Please note, currently no real REST is implemented (`PUT`, `DELETE`, ...) but the Router class is easy to modify to suit your needs.
+
+## Controllers
+
+For every route, create a controller:
+
+    class ProductsController extends ApplicationController { }
+
+Define methods like `show`, `index`, etcetera. If you need the `params` called by the Router, define these methods like so:
+
+    function show($params) {
+        //...
+    }
+    
+Otherwise, a method without parameters is fine:
+
+    function index() {
+        //...
+    }
+
+The default view can be rendered easily:
+
+    function show() {
+        //...
+        $this->render();
+    }
+
+The default name of the view will match the name of the method called (in the above snippet, the view will be `show.php`).
+            
+## Models
+
+Models are defined globally and can talk with the database using a series of simple methods. In a basic setup, you could do this:
+
+    function show($params) {
+        $this->page = Page::findBySlug($params["id"]);
+        $this->render();
+    }
+
+This will then instantiate a page model with data retrieved from the database using your ID. In the view, `$this->page` is available for displaying its contents.
+
+## Views
+
+Views are `.php` files that get rendered immediately. They reside in the `views` folder and the path is based on their route. Ie, for `products#show` route, the view would be `views/product/show.php`.
+
+The global layout is by default `views/layout/main.php`. A different layout can be chosen by calling `$this->render("my_layout")` from the controller, in this case using the layout `views/layout/my_layout.php`.
+
+The view is rendered on the spot where `$this->yield()` is called in the layout:
+
+    <body class="home">
+        <div class="container">
+            <?= $this->yield(); ?>
+        </div>
+    </body>
+
+Note: it's called `yield` but it doesn't really yield, it just `include`s the right view file on the spot.

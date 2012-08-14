@@ -1,0 +1,13 @@
+article, aside, details, figcaption, figure, footer, header, hgroup, nav, section { display: block; }
+audio, canvas, video { display: inline-block; *display: inline; *zoom: 1; }
+audio:not([controls]) { display: none; }
+[hidden] { display: none; }
+
+html { font-size: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+body, html { margin: 0; }
+
+.container { width: 960px; margin: 0 auto; padding: 0 20px; }
+
+.container:before, .clearfix:before, .container:after, .clearfix:after { content: ""; display: table; }
+.container:after, .clearfix:after { clear: both; }
+.container, .clearfix { *zoom: 1; }
