@@ -20,9 +20,9 @@ class File {
     public function content()
     {
         return file_get_contents($this->file());
-    } 
+    }
 
-    public function exists() 
+    public function exists()
     {
         return file_exists($this->file());
     }
@@ -37,22 +37,27 @@ class Content extends File implements FileHaving  {
         $contentArray = explode("\n\n", $rawContent);
         $contentMeta = json_decode(array_shift($contentArray), 1);
         $contentText = implode("\n\n", $contentArray);
-        return array_merge($contentMeta, array("content" => Markdown($contentText)));
+
+        $template = array_key_exists("template", $contentMeta) ? $contentMeta["template"] : "default";
+        $contentTemplate = new Template($template);
+
+        $fullContent = array_merge($contentMeta, array("content" => Markdown($contentText)));
+        return $contentTemplate->render($fullContent);
     }
 
     public function file()
     {
-        return realpath(dirname(__FILE__)) . DIRECTORY_SEPARATOR . "content" . DIRECTORY_SEPARATOR . $this->path . ".markdown"; 
+        return realpath(dirname(__FILE__)) . DIRECTORY_SEPARATOR . "content" . DIRECTORY_SEPARATOR . $this->path . ".markdown";
     }
 
 }
 
 class Template extends File implements FileHaving  {
 
-    public function render(Content $content)
+    public function render($content)
     {
         $mustache = new Mustache_Engine;
-        return $mustache->render($this->content(), $content->render());
+        return $mustache->render($this->content(), $content);
     }
 
     public function file()
@@ -63,14 +68,13 @@ class Template extends File implements FileHaving  {
 }
 
 $contentPath = str_replace("/", "_", substr($_SERVER['REQUEST_URI'], 1)); // /projects/all -> templates/projects_all.html
-$contentTemplate = new Template($contentPath);
 $content = new Content($contentPath);
 
-if ($contentTemplate->exists()) {
+if ($content->exists()) {
     header($_SERVER["SERVER_PROTOCOL"] . " 200 OK");
 } else {
     header($_SERVER["SERVER_PROTOCOL"] . " 404 Not Found");
-    $contentTemplate = new Template("404");
+    $content = new Content("404");
 }
 
-echo $contentTemplate->render($content);
+echo $content->render();
