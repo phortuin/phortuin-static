@@ -13,14 +13,14 @@ class Article extends Document {
     }
 
     /**
-     * Render the content
+     * Render the article
      * @return String
      */
     public function render()
     {
-        list($template, $content) = $this->parseContent();
+        list($template, $article) = $this->parseContent();
         $mustache = new Mustache_Engine;
-        return $mustache->render($template->rawContent(), $content);
+        return $mustache->render($template->rawContent(), $article);
     }
 
     /**
@@ -42,8 +42,8 @@ class Article extends Document {
         $meta = json_decode(array_shift($contentParts), true);
         $content = implode("\n\n", $contentParts);
         $template = new Template($this->templateName($meta));
-        $mergedContent = $this->getRenderableContent($meta, $content);
-        return array($template, $mergedContent);
+        $article = $this->getRenderable($meta, $content);
+        return array($template, $article);
     }
 
     /**
@@ -66,10 +66,10 @@ class Article extends Document {
      * @param String content the original text content from the content file
      * @return Array
      */
-    private function getRenderableContent($meta, $content)
+    private function getRenderable($meta, $content)
     {
-        $content = markdown($content);
-        return array_merge($meta, array("content" => $content));
+        $contentHTML = markdown($content);
+        return array_merge($meta, array("content" => $contentHTML));
     }
 
 }
