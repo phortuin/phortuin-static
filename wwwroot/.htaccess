@@ -2,7 +2,7 @@ RewriteEngine on
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}/public/$0 -f
-RewriteRule ^.+\.(jpg|jpeg|gif|png|ico|css|js|txt|swf)$ /public/$0 [L]
+RewriteRule ^.+\.(jpg|jpeg|gif|png|ico|css|js|txt|swf|eot|woff|ttf|svg)$ /public/$0 [L]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

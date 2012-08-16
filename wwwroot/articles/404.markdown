@@ -2,4 +2,4 @@
     "title": "Niet gevonden"
 }
 
-**Pagina niet gevonden**
+Pagina niet gevonden
