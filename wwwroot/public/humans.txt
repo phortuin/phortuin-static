@@ -1,12 +1,8 @@
-/* EN */
-Website based on De Websitebasis by Anne Fortuin
-
-/* TEAM */
-  Development: Anne Fortuin 
-  Site: http://dewebsitebakker.nl/
+/* AUTHOR */
+  Development: Anne Fortuin
+  Site: http://phortuin.nl/
   Twitter: @phortuin
-  Location: Amsterdam, NL
-  
+  Location: Amsterdam, The Netherlands
+
 /* SITE */
-  Last update: 2012/05/17
-  Language: English
+  Standards: HTML5, CSS3

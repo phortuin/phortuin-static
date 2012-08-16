@@ -1,0 +1,13 @@
+{
+    "filetypes": {
+        "article": {
+            "folder": "articles"
+          , "extension": ".markdown"
+        }
+      , "template": {
+            "folder": "templates"
+          , "extension": ".html"
+        }
+    }
+  , "default_template": "default"
+}
