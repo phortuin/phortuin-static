@@ -12,13 +12,19 @@
   <meta content="width=device-width,initial-scale=1" name="viewport">
 </head>
 <body>
-  <header class="container">
-    <h1>
-      Phortuin
-    </h1>
-  </header>
+  <!-- %header.container -->
+  <!-- %h1 -->
+  <!-- phortuin -->
   <article class="container">
+    <h1>{{title}}</h1>
     {{{content}}}
+    <footer>
+      <p>
+        <span class="date">{{date}}</span>
+        - filed under
+        <span class="tags">{{tags}}</span>
+      </p>
+    </footer>
   </article>
 </body>
 </html>

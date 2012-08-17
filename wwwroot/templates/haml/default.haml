@@ -13,11 +13,19 @@
   %meta{ :content => "width=device-width,initial-scale=1", :name => "viewport"}
 
 %body
-  %header.container
-    %h1
-      Phortuin
+  /%header.container
+  /  %h1
+  /    phortuin
 
   %article.container
+    %h1 {{title}}
     {{{content}}}
+
+    %footer
+      %p
+        %span.date {{date}}
+        \- filed under
+        %span.tags {{tags}}
+
 
 </html>
