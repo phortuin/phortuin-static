@@ -4,9 +4,9 @@
   , "date": "Aug 17, 2012"
 }
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin vitae nulla nulla. Cras faucibus congue sodales. Nulla ac urna vestibulum lorem accumsan ultricies. Fusce ultrices mattis leo tempor sodales. Nulla semper consectetur porta. Cras purus velit, euismod in ultricies id, hendrerit vitae diam. Fusce volutpat semper est, sit amet ullamcorper mauris fermentum sit amet. Aliquam vehicula rutrum justo in lobortis. Suspendisse pharetra quam eu arcu imperdiet auctor. Etiam euismod, ligula id molestie feugiat, metus urna scelerisque eros, id pharetra purus mauris eu magna. Aenean pharetra dictum mattis.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin vitae nulla nulla. [Cras faucibus congue sodales](http://www.phortuin.nl). Nulla ac urna vestibulum lorem accumsan ultricies. Fusce ultrices mattis leo tempor sodales. Nulla semper consectetur porta. Cras purus velit, euismod in ultricies id, hendrerit vitae diam. Fusce volutpat semper est, sit amet ullamcorper mauris fermentum sit amet. Aliquam vehicula rutrum justo in lobortis. Suspendisse pharetra quam eu arcu imperdiet auctor. Etiam euismod, ligula id molestie feugiat, metus urna scelerisque eros, id pharetra purus mauris eu magna. Aenean pharetra dictum mattis.
 
-> Aliquam vehicula rutrum justo in lobortis. Suspendisse pharetra quam eu arcu imperdiet auctor. Etiam euismod, ligula id molestie feugiat, metus urna scelerisque eros, id pharetra purus mauris eu magna. Aenean pharetra dictum mattis.
+> Aliquam vehicula rutrum justo in lobortis. [Suspendisse pharetra quam eu arcu](/) imperdiet auctor. Etiam euismod, ligula id molestie feugiat, metus urna scelerisque eros, id pharetra purus mauris eu magna. Aenean pharetra dictum mattis.
 
 Praesent at purus quis magna placerat eleifend a eget odio. Maecenas ipsum nunc, faucibus sit amet laoreet et, varius vitae urna. Praesent imperdiet pulvinar neque, eu dapibus urna ultricies at. Pellentesque nec egestas neque. Sed in ligula elit. Donec blandit dui eget leo accumsan rhoncus. Suspendisse potenti.
 
