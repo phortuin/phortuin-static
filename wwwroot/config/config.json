@@ -5,7 +5,7 @@
           , "extension": ".markdown"
         }
       , "template": {
-            "folder": "templates"
+            "folder": "app/templates"
           , "extension": ".html"
         }
     }
