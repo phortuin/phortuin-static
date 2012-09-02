@@ -1,9 +1,9 @@
 .com { color: #93a1a1; }
-.lit { color: #195f91; }
+.lit { color: teal; }
 .pun, .opn, .clo { color: #93a1a1; }
 .fun { color: #dc322f; }
 .str, .atv { color: #D14; }
-.kwd, .prettyprint .tag { color: #1e347b; }
+.kwd, .prettyprint .tag { color: #1e347b; font-weight: bold; }
 .typ, .atn, .dec, .var { color: teal; }
 .pln { color: #48484c; }
 
@@ -25,15 +25,15 @@ ol.linenums {
 ol.linenums li {
   padding-left: 12px;
   color: #bebec5;
-  line-height: 20px;
+  line-height: 18px;
   text-shadow: 0 1px 0 #fff;
 }
 
 code,
 pre {
   padding: 0 3px 2px;
-  font-family: Monaco, Menlo, Consolas, "Courier New", monospace;
-  font-size: 12px;
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 14px;
   color: #333333;
   -webkit-border-radius: 3px;
      -moz-border-radius: 3px;
@@ -51,8 +51,8 @@ pre {
   display: block;
   padding: 9.5px;
   margin: 0 0 10px;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 14px;
+  line-height: 18px;
   word-break: break-all;
   word-wrap: break-word;
   white-space: pre;
