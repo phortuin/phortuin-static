@@ -47,7 +47,6 @@
   <article class="container">
     <h1>{{title}}</h1>
     {{{content}}}
-    <pre class="prettyprint linenums">var openInBlank = function(e) {&#x000A;    var target = e ? e.target : window.event.srcElement; // IE support&#x000A;    window.open(target); // e is mouseclickevent, target is the hyperlink&#x000A;    if (typeof e.preventDefault === "function") {&#x000A;        e.preventDefault();&#x000A;    } else {&#x000A;        e.returnValue = false; // IE support&#x000A;    }&#x000A;};&#x000A;&#x000A;var externalLinks = function() {&#x000A;    var i = 0;&#x000A;    var anchors = document.getElementsByTagName("a");&#x000A;    while (i !== anchors.length) {&#x000A;        if (/https?:\/\//.test(anchors[i].getAttribute("href"))) {&#x000A;            anchors[i].addEventListener("click", openInBlank, false);&#x000A;        }&#x000A;        i++;&#x000A;    }&#x000A;};&#x000A;&#x000A;window.onload = function() {&#x000A;    externalLinks();&#x000A;};&#x000A;</pre>
     <footer>
       <p>
         <span class="date">{{date}}</span>

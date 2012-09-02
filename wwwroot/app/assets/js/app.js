@@ -12,16 +12,28 @@ var openInBlank = function(e) {
 
 var externalLinks = function() {
     var i = 0;
-    var anchors = document.getElementsByTagName("a");
-    while (i !== anchors.length) {
-        if (/https?:\/\//.test(anchors[i].getAttribute("href"))) {
-            anchors[i].addEventListener("click", openInBlank, false);
+    var anchorTags = document.getElementsByTagName("a");
+    while (i !== anchorTags.length) {
+        if (/https?:\/\//.test(anchorTags[i].getAttribute("href"))) {
+            anchorTags[i].addEventListener("click", openInBlank, false);
         }
         i++;
     }
 };
 
+var prettyPrintWrapper = function() {
+    if (typeof prettyPrint === "function") {
+        var preTags = document.getElementsByTagName("pre");
+        var i = 0;
+        while (i !== preTags.length) {
+            preTags[i].className += " prettyprint linenums";
+            i++;
+        }
+        prettyPrint();
+    }
+};
+
 window.onload = function() {
-    prettyPrint();
+    prettyPrintWrapper();
     externalLinks();
 };
