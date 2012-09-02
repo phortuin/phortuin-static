@@ -14,9 +14,23 @@
   %script{ :src => "/js/app.js" }
 
 %body
-  /%header.container
-  /  %h1
-  /    phortuin
+  %header
+    .container
+      %hgroup
+        %h1
+          %a{ :href => "/" }
+            %img{ :src => "/img/phortuin-white.png", :alt => "Phortuin" }
+      %nav
+        %ol
+          %li
+            %a{ :href => "/code" }
+              code
+          %li
+            %a{ :href => "/illustration" }
+              illustration
+          %li
+            %a{ :href => "/about" }
+              about
 
   %article.container
     %h1 {{title}}
