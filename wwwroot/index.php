@@ -9,7 +9,7 @@ require_once "lib/vendor/Mustache/Autoloader.php";
 Mustache_Autoloader::register();
 
 $request = new Request();
-$article = new Article($request);
+$article = new Article($request->route());
 
 if ($article->error()) {
     header($_SERVER["SERVER_PROTOCOL"] . " 404 Not Found");

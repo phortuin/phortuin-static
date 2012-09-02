@@ -4,11 +4,11 @@ class Article extends Document {
 
     /**
      * Article is responsible for retrieving the article including meta data
-     * @param Request
+     * @param String filename
      */
-    public function __construct(Request $request)
+    public function __construct($filename)
     {
-        $this->file = new File($request->route(), "article");
+        $this->file = new File($filename, "article");
         $this->errorFile = new File("404", "article");
     }
 
