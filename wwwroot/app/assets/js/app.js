@@ -1,3 +1,5 @@
+/*global prettyPrint */
+
 var openInBlank = function(e) {
     var target = e ? e.target : window.event.srcElement; // IE support
     window.open(target); // e is mouseclickevent, target is the hyperlink
@@ -20,5 +22,6 @@ var externalLinks = function() {
 };
 
 window.onload = function() {
+    prettyPrint();
     externalLinks();
 };
