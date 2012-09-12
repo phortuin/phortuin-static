@@ -1,0 +1,50 @@
+!!!
+/[if IE 7] <html class="no-js ie7" lang="en">
+/[if IE 8] <html class="no-js ie8" lang="en">
+<!--[if (gt IE 8)]><!--> <html lang="en" class="no-js"><!--[endif]-->
+
+%head
+  %title {{title}}
+  %meta{ :charset => "utf-8" }
+  %meta{ :content => "IE=edge,chrome=1", "http-equiv" => "X-UA-Compatible"}
+  %meta{ :content => "width=device-width,initial-scale=1", :name => "viewport"}
+  %link{ :rel => "stylesheet", :type => "text/css", :href => "/css/fonts.css" }
+  %link{ :rel => "stylesheet", :type => "text/css", :href => "/css/prettify.css" }
+  %link{ :rel => "stylesheet", :type => "text/css", :href => "/css/styles.css" }
+  %link{ :rel => "author", :href => "humans.txt" }
+  %script{ :src => "/js/header-ck.js", :type => "text/javascript" }
+
+%body
+  %header
+    .container
+      %hgroup
+        %h1
+          %a{ :href => "/" }
+            %img{ :src => "/img/phortuin-white.png", :alt => "Phortuin" }
+      %nav
+        %ol
+          %li
+            %a{ :href => "/code" }
+              code
+          %li
+            %a{ :href => "/illustration" }
+              illustration
+          %li
+            %a{ :href => "/about" }
+              about
+
+  %article.container
+    %h1 {{title}}
+    {{{content}}}
+
+    {{#images}}
+    %figure
+      %a{ :href => "{{full}}", :rel => "all", :title => "{{title}}" }
+        %img{ :src => "{{thumb}}", :alt => "Image" }
+      %figcaption
+        {{title}}
+    {{/images}}
+
+  %script{ :src => "/js/footer-ck.js", :type => "text/javascript" }
+
+</html>
