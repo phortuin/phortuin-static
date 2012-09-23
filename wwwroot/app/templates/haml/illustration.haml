@@ -37,13 +37,14 @@
     %h1 {{title}}
     {{{content}}}
 
-    {{#images}}
-    %figure
-      %a{ :href => "{{full}}", :rel => "all", :title => "{{title}}" }
-        %img{ :src => "{{thumb}}", :alt => "Image" }
-      %figcaption
-        {{title}}
-    {{/images}}
+    %section.images
+      {{#images}}
+      %figure
+        %a{ :href => "{{full}}", :rel => "all", :title => "{{title}}" }
+          %img{ :src => "{{thumb}}", :alt => "Image" }
+        %figcaption
+          {{title}}
+      {{/images}}
 
   %script{ :src => "/js/footer-ck.js", :type => "text/javascript" }
 

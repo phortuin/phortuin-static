@@ -47,16 +47,18 @@
   <article class='container'>
     <h1>{{title}}</h1>
     {{{content}}}
-    {{#images}}
-    <figure>
-      <a href='{{full}}' rel='all' title='{{title}}'>
-        <img alt='Image' src='{{thumb}}'>
-      </a>
-      <figcaption>
-        {{title}}
-      </figcaption>
-    </figure>
-    {{/images}}
+    <section class='images'>
+      {{#images}}
+      <figure>
+        <a href='{{full}}' rel='all' title='{{title}}'>
+          <img alt='Image' src='{{thumb}}'>
+        </a>
+        <figcaption>
+          {{title}}
+        </figcaption>
+      </figure>
+      {{/images}}
+    </section>
   </article>
   <script src='/js/footer-ck.js' type='text/javascript'></script>
 </body>
