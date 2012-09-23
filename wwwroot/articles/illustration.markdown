@@ -3,18 +3,18 @@
   , "template" : "illustration"
   , "images" : [
         {
-            "full": "/img/moslimboos_full.jpg"
-          , "thumb": "/img/moslimboos_thumb.jpg"
+            "full": "moslimboos_full.jpg"
+          , "thumb": "moslimboos_thumb.jpg"
           , "title": "Moslimboos"
         }
       ,        {
-            "full": "/img/finish_full.jpg"
-          , "thumb": "/img/finish_thumb.jpg"
+            "full": "finish_full.jpg"
+          , "thumb": "finish_thumb.jpg"
           , "title": "Finish"
         }
         ,        {
-            "full": "/img/zusjes_full.jpg"
-          , "thumb": "/img/zusjes_thumb.jpg"
+            "full": "zusjes_full.jpg"
+          , "thumb": "zusjes_thumb.jpg"
           , "title": "Zusjes"
         }
     ]
