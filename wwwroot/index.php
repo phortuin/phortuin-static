@@ -1,6 +1,6 @@
 <?php
 
-define("PATH_ROOT", realpath(dirname(__FILE__)));
+define("PATH_ROOT", $_SERVER['DOCUMENT_ROOT']);
 define("PATH_CONFIG", PATH_ROOT . DIRECTORY_SEPARATOR . "config" . DIRECTORY_SEPARATOR . "config.json");
 
 require_once "lib/init.php";
