@@ -9,5 +9,5 @@
           , "extension": ".html"
         }
     }
-  , "default_template": "default"
+  , "default_template": "article"
 }

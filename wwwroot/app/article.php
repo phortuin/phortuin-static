@@ -14,13 +14,15 @@ class Article extends Document {
 
     /**
      * Render the article
+     * The main layout template is rendered using the article's template as a partial
      * @return String
      */
     public function render()
     {
+        $layout = new Template("layout");
         list($template, $article) = $this->parseContent();
-        $mustache = new Mustache_Engine;
-        return $mustache->render($template->rawContent(), $article);
+        $mustache = new Mustache_Engine(array("partials" => array("content" => $template->rawContent())));
+        return $mustache->render($layout->rawContent(), $article);
     }
 
     /**
