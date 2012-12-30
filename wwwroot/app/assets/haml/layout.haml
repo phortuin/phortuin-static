@@ -17,12 +17,14 @@
   %script{ :src => "/assets/js/header-ck.js", :type => "text/javascript" }
 
 %body
-  %header
-    .container
-      %hgroup
-        %h1
-          %a{ :href => "/" }
-            %img{ :src => "/assets/images/phortuin-white.png", :alt => "Phortuin" }
+  .container
+
+    {{> content}}
+
+    %header
+      %h1
+        %a{ :href => "/" }
+          %img{ :src => "/assets/images/phortuin-teal.png", :alt => "Phortuin" }
       %nav
         %ol
           %li
@@ -32,10 +34,46 @@
             %a{ :href => "/illustration" }
               illustration
           %li
+            %a{ :href => "/reviews" }
+              reviews
+          %li
             %a{ :href => "/about" }
               about
 
-  {{> content}}
+    %aside
+      .inner
+        %h3
+          My ratings
+        %p
+          %br
+          &#9734;&#9734;&#9734;&#9734;&#9734;
+          %br
+          So bad, it makes Uwe Boll cringe. Watch only if you want to know what the fuss is about.
+          %br
+          %br
+          &#9733;&#9734;&#9734;&#9734;&#9734;
+          %br
+          Terribly flawed. May have one or two interesting scenes; otherwise avoid.
+          %br
+          %br
+          &#9733;&#9733;&#9734;&#9734;&#9734;
+          %br
+          Like junk food: every once in a while you crave for it, but feel bad afterwards.
+          %br
+          %br
+          &#9733;&#9733;&#9733;&#9734;&#9734;
+          %br
+          OK. Worth watching if you're a fan, but definitely could be better.
+          %br
+          %br
+          &#9733;&#9733;&#9733;&#9733;&#9734;
+          %br
+          Not perfect, but very recommendable movie in- and outside of genre.
+          %br
+          %br
+          &#9733;&#9733;&#9733;&#9733;&#9733;
+          %br
+          Leaves a lasting impression. Not to be missed.
 
   %script{ :src => "/assets/js/footer-ck.js", :type => "text/javascript" }
 

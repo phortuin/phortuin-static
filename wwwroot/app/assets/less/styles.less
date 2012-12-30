@@ -4,11 +4,16 @@
 @white: #fff;
 @smoke: #eee;
 @teal: #0ac;
+@yellow: #ffcc1e;
 @grey: #999;
+@darkgrey: #555;
 
-.shade(@opacity: 0.4, @distance: 0.2em, @size: 0.8em) { -moz-box-shadow: 0 @distance @size 0 rgba(0, 0, 0, @opacity); -webkit-box-shadow: 0 @distance @size 0 rgba(0, 0, 0, @opacity); box-shadow: 0 @distance @size 0 rgba(0, 0, 0, @opacity); }
+.background(@image, @repeat: no-repeat) { background: transparent url("../images/@{image}") center center @repeat; }
+.background-repeat-y(@image) { .background(@image, repeat-y); }
+.shadow(@opacity: 0.4, @distance: 0.2em, @size: 0.8em, @style: "") { -moz-box-shadow: ~"@{style}" 0 @distance @size 0 rgba(0, 0, 0, @opacity); -webkit-box-shadow: ~"@{style}" 0 @distance @size 0 rgba(0, 0, 0, @opacity); box-shadow: ~"@{style}" 0 @distance @size 0 rgba(0, 0, 0, @opacity); }
+.innershadow(@opacity: 0.4, @distance: 0.2em, @size: 0.8em) { .shadow(@opacity, @distance, @size, inset); }
 .transition(@speed: 0.1) { -webkit-transition: all ~"@{speed}s" ease-in; -o-transition: all ~"@{speed}s" ease-in; -moz-transition: all ~"@{speed}s" ease-in; -ms-transition: all ~"@{speed}s" ease-in; -kthtml-transition: all ~"@{speed}s" ease-in; transition: all ~"@{speed}s" ease-in; }
-.rounded (@radius: 0.2em) { border-radius: @radius; -webkit-border-radius: @radius; -moz-border-radius: @radius; }
+.rounded (@radius: 0.4em) { border-radius: @radius; -webkit-border-radius: @radius; -moz-border-radius: @radius; }
 
 article, aside, details, figcaption, figure, footer, header, hgroup, nav, section { display: block; }
 audio, canvas, video { display: inline-block; *display: inline; *zoom: 1; }
@@ -17,11 +22,17 @@ audio:not([controls]) { display: none; }
 
 html { font-size: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; overflow-y: scroll; }
 body, html { margin: 0; }
-h1 { margin: 0; }
-p { margin: 0 0 1em; }
+body { font: normal 1em/1.5em "PlutoSansCondRegular"; .background-repeat-y("bg.gif"); color: @black; margin: 3em 0 5em; }
+h1, h2, h3 { margin: 0; margin: 0.75em 0; }
+h1, h3 { text-transform: uppercase; }
+h1 { font: normal 2em/1.5em "PlutoSansHeavy"; color: @teal; }
+h2 { font: normal 1.5em/1.5em "PlutoSansCondMedium"; }
+h3 { font: normal 1.333em/1.5em "PlutoSansMedium"; }
 a { color: @teal; }
+p { margin: 0 0 1em; font-size: 1.25em; line-height: 1.5em; }
 figure { margin: 0; padding: 0; border: none; }
 img { display: block; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
 
 .container { width: 48em; margin: 0 auto; padding: 0 1em; }
 
@@ -29,37 +40,36 @@ img { display: block; }
 .container:after, .clearfix:after { clear: both; }
 .container, .clearfix { *zoom: 1; }
 
-body { font: normal 1em/1.5em "PlutoSansCondRegular"; color: @black ; padding-bottom: 5em; }
+header, aside { margin-left: 36em; padding-left: 2em; width: 12em; }
 
-p { font-size: 1.25em; line-height: 1.5em; }
-header { background: @black;
-    h1 { margin: 0.5em 0 0.6875em; }
-    .container { position: relative; }
-    nav { position: absolute; right: 1em; bottom: 1em;
-        ol, ul { list-style: none; margin: 0; padding: 0; }
-        li { float: left;
-            a { display: block; padding: 0 1em 0.1875em; color: @smoke; text-decoration: none; text-transform: uppercase; font-family: "PlutoSansHeavy";
-                &:hover { color: @teal; border-bottom-color: @teal;  }
-            }
-        }
-    }
-
+header { margin-top: 0.6em;
+  h1 { font-size: 1em; margin-bottom: 3em; 
+    img { width: 10em; height: 3.125em; }
+  }
+  nav { margin-bottom: 3em; }
+  li { 
+    a { display: block; text-decoration: none; text-transform: uppercase; font-family: "PlutoSansHeavy"; color: @darkgrey; }
+  }
 }
-
 
 blockquote { border-left: 0.5em solid #ddd; padding-left: 1em; color: #777; }
 
-article {
-    h1 { font: normal 2em/3em "PlutoSansHeavy"; color: @teal; text-transform: uppercase; margin-top: 1.5em; }
-    footer { background: @smoke; padding: 0.5em 1em;
-        p { margin: 0; }
-        span.tags { background: @teal; color: @white; padding: 0.25em; border-radius: 0.25em; }
-        span.date { color: @teal;}
-    }
-    .images { margin-left: -1.5em; }
-    figure { .rounded; .transition(0.05); float: left; margin-left: 1.5em; padding: 0.5em; border: 1px solid @grey;
-        &:hover { .shade; .transition(0.1); }
-        img { width: 13.875em; height: 13.875em; }
-        figcaption { font-family: "PlutoSansCondLight"; padding-top: 0.7em; line-height: 1.3em; font-size: 0.8em; text-transform: uppercase; }
-    }
+article { width: 32em; float: left; 
+  a { color: @teal; }
+  footer { background: @smoke; .rounded; padding: 0.5em 1em;
+    p { margin: 0; }
+    span.tags { background: @teal; color: @white; padding: 0.25em; border-radius: 0.25em; }
+    span.date { color: @teal; }
+  }
+  .images { margin-left: -1.5em; }
+  figure { .rounded; .transition(0.05); float: left; margin-left: 1.5em; padding: 0.5em; border: 1px solid @grey;
+    &:hover { .shadow; .transition(0.1); }
+    img { width: 13.875em; height: 13.875em; }
+    figcaption { font-family: "PlutoSansCondLight"; padding-top: 0.7em; line-height: 1.3em; font-size: 0.8em; text-transform: uppercase; }
+  }
+}
+
+aside { color: @darkgrey; font-family: "PlutoSansCondLight";
+  .inner { font-size: 0.75em; }
+  a { color: @darkgrey; }
 }
