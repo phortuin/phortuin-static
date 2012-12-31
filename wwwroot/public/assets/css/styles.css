@@ -255,12 +255,6 @@ figure {
 img {
   display: block;
 }
-ol,
-ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
 .container {
   width: 48em;
   margin: 0 auto;
@@ -292,7 +286,7 @@ header {
 }
 header h1 {
   font-size: 1em;
-  margin-bottom: 3em;
+  margin-bottom: 2.3125em;
 }
 header h1 img {
   width: 10em;
@@ -301,12 +295,27 @@ header h1 img {
 header nav {
   margin-bottom: 3em;
 }
+header ol,
+header ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 header li a {
   display: block;
+  -webkit-transition: all 0.1s ease-in;
+  -o-transition: all 0.1s ease-in;
+  -moz-transition: all 0.1s ease-in;
+  -ms-transition: all 0.1s ease-in;
+  -kthtml-transition: all 0.1s ease-in;
+  transition: all 0.1s ease-in;
   text-decoration: none;
   text-transform: uppercase;
   font-family: "PlutoSansHeavy";
   color: #555555;
+}
+header li a:hover {
+  color: #00aacc;
 }
 blockquote {
   border-left: 0.5em solid #ddd;
