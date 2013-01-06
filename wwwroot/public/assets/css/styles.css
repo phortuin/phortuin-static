@@ -215,7 +215,7 @@ html {
 }
 body {
   font: normal 1em/1.5em "PlutoSansCondRegular";
-  background: transparent url("../images/bg.gif") center center repeat-y;
+  background: transparent url("../images/bg.jpg") center center repeat-y;
   color: #333333;
   margin: 3em 0 5em;
 }
@@ -259,6 +259,7 @@ img {
   width: 48em;
   margin: 0 auto;
   padding: 0 1em;
+  position: relative;
 }
 .container:before,
 .clearfix:before,
@@ -279,21 +280,34 @@ header,
 aside {
   margin-left: 36em;
   padding-left: 2em;
-  width: 12em;
 }
 header {
-  margin-top: 0.6em;
+  position: absolute;
+  margin-top: 0.5em;
 }
 header h1 {
+  position: absolute;
+  margin-left: -51em;
   font-size: 1em;
-  margin-bottom: 2.3125em;
 }
 header h1 img {
-  width: 10em;
-  height: 3.125em;
+  border-radius: 4em;
+  -webkit-border-radius: 4em;
+  -moz-border-radius: 4em;
+  transform: rotate(-5deg);
+  -ms-transform: rotate(-5deg);
+  -moz-transform: rotate(-5deg);
+  -webkit-transform: rotate(-5deg);
+  -o-transform: rotate(-5deg);
+  width: 6em;
+  height: 1.875em;
+  padding: 2.5625em 0.5em;
+  margin-top: 0.5em;
+  background: #00aacc;
+  font-size: 1.2em;
 }
 header nav {
-  margin-bottom: 3em;
+  margin: 2em 0 36em;
 }
 header ol,
 header ul {
@@ -389,6 +403,8 @@ article figure figcaption {
   text-transform: uppercase;
 }
 aside {
+  margin-top: 12em;
+  width: 12em;
   color: #555555;
   font-family: "PlutoSansCondLight";
 }

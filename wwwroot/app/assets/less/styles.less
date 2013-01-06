@@ -14,6 +14,7 @@
 .innershadow(@opacity: 0.4, @distance: 0.2em, @size: 0.8em) { .shadow(@opacity, @distance, @size, inset); }
 .transition(@speed: 0.1) { -webkit-transition: all ~"@{speed}s" ease-in; -o-transition: all ~"@{speed}s" ease-in; -moz-transition: all ~"@{speed}s" ease-in; -ms-transition: all ~"@{speed}s" ease-in; -kthtml-transition: all ~"@{speed}s" ease-in; transition: all ~"@{speed}s" ease-in; }
 .rounded (@radius: 0.4em) { border-radius: @radius; -webkit-border-radius: @radius; -moz-border-radius: @radius; }
+.rotate(@degrees: 2deg) { transform:rotate(@degrees); -ms-transform:rotate(@degrees); -moz-transform:rotate(@degrees); -webkit-transform:rotate(@degrees); -o-transform:rotate(@degrees); }
 
 article, aside, details, figcaption, figure, footer, header, hgroup, nav, section { display: block; }
 audio, canvas, video { display: inline-block; *display: inline; *zoom: 1; }
@@ -22,7 +23,7 @@ audio:not([controls]) { display: none; }
 
 html { font-size: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; overflow-y: scroll; }
 body, html { margin: 0; }
-body { font: normal 1em/1.5em "PlutoSansCondRegular"; .background-repeat-y("bg.gif"); color: @black; margin: 3em 0 5em; }
+body { font: normal 1em/1.5em "PlutoSansCondRegular"; .background-repeat-y("bg.jpg"); color: @black; margin: 3em 0 5em; }
 h1, h2, h3 { margin: 0; margin: 0.75em 0; }
 h1, h3 { text-transform: uppercase; }
 h1 { font: normal 2em/1.5em "PlutoSansHeavy"; color: @teal; }
@@ -33,19 +34,19 @@ p { margin: 0 0 1em; font-size: 1.25em; line-height: 1.5em; }
 figure { margin: 0; padding: 0; border: none; }
 img { display: block; }
 
-.container { width: 48em; margin: 0 auto; padding: 0 1em; }
+.container { width: 48em; margin: 0 auto; padding: 0 1em; position: relative; }
 
 .container:before, .clearfix:before, .container:after, .clearfix:after { content: ""; display: table; }
 .container:after, .clearfix:after { clear: both; }
 .container, .clearfix { *zoom: 1; }
 
-header, aside { margin-left: 36em; padding-left: 2em; width: 12em; }
+header, aside { margin-left: 36em; padding-left: 2em; }
 
-header { margin-top: 0.6em;
-  h1 { font-size: 1em; margin-bottom: 2.3125em; 
-    img { width: 10em; height: 3.125em; }
+header { position: absolute; margin-top: 0.5em;
+  h1 { position: absolute; margin-left: -51em; font-size: 1em; 
+    img { .rounded(4em); .rotate(-5deg); width: 6em; height: 1.875em; padding: 2.5625em 0.5em; margin-top: 0.5em; background: @teal; font-size: 1.2em; }
   }
-  nav { margin-bottom: 3em; }
+  nav { margin: 2em 0 36em; }
   ol, ul { list-style: none; margin: 0; padding: 0; }
   li { 
     a { display: block; .transition; text-decoration: none; text-transform: uppercase; font-family: "PlutoSansHeavy"; color: @darkgrey; 
@@ -71,7 +72,7 @@ article { width: 32em; float: left;
   }
 }
 
-aside { color: @darkgrey; font-family: "PlutoSansCondLight";
+aside { margin-top: 12em; width: 12em; color: @darkgrey; font-family: "PlutoSansCondLight";
   .inner { font-size: 0.75em; }
   a { color: @darkgrey; }
 }
