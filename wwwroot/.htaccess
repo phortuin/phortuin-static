@@ -15,6 +15,10 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^.+\.(txt|ico)$ /public/$0 [L]
 
 # All other requests
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteRule ^.+$ /public/$0 [L]
+
+# All other requests
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.php [L]

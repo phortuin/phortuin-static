@@ -1,8 +1,8 @@
 {
-    "title": "Games I've played"
-  , "tags": "games, other stufs"
-  , "date": "Dec 30, 2012"
+  "date": "Dec 30, 2012"
 }
+
+# Games I've played
 
 ## [Karateka](https://itunes.apple.com/nl/app/karateka/id560927460) (iOS, 2012) &#9733;&#9733;&#9734;&#9734;&#9734;
 I was looking forward to the remake of the 1982 game Karateka, because of its setting (feudal Japan) and because its author is [the man who made Prince of Persia](http://jordanmechner.com/). What bad can come from that, right? Except that it's a complete bore: imagine Infinity Blade without fighting patterns to learn, no level ups nor items - just tap to block, tap to deal damage. It's really sad though, because the environments and animations are gorgeous and I can't help to think that a great game was lost in its oversimplification.
