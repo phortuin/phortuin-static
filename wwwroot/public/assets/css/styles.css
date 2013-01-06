@@ -302,12 +302,11 @@ header h1 img {
   width: 6em;
   height: 1.875em;
   padding: 2.5625em 0.5em;
-  margin-top: 0.5em;
   background: #00aacc;
   font-size: 1.2em;
 }
 header nav {
-  margin: 2em 0 36em;
+  margin-top: 2em;
 }
 header ol,
 header ul {
@@ -340,27 +339,8 @@ article {
   width: 32em;
   float: left;
 }
-article a {
-  color: #00aacc;
-}
-article footer {
-  background: #eeeeee;
-  border-radius: 0.4em;
-  -webkit-border-radius: 0.4em;
-  -moz-border-radius: 0.4em;
-  padding: 0.5em 1em;
-}
 article footer p {
-  margin: 0;
-}
-article footer span.tags {
-  background: #00aacc;
-  color: #ffffff;
-  padding: 0.25em;
-  border-radius: 0.25em;
-}
-article footer span.date {
-  color: #00aacc;
+  margin: 2em 0 0 0;
 }
 article .images {
   margin-left: -1.5em;

@@ -1,8 +1,10 @@
 {
-    "title": "Fantastisch stuk tekst"
-  , "tags": "roman"
-  , "date": "Aug 17, 2012"
+  "date": "Aug 17, 2012"
 }
+
+---
+
+# About
 
 Hier komt tekst over hoe ik het in elkaar heb gezet en welke technieken ik gebruik, zoals adaptive-images, less, markdown, haml etc.
 
@@ -36,3 +38,11 @@ Praesent at purus quis magna placerat eleifend a eget odio. Maecenas ipsum nunc,
     window.onload = function() {
         externalLinks();
     };
+
+
+---
+
+### Contact
+
+[@phortuin on Twitter](http://twitter.com/phortuin)
+[LinkedIn](http://linkedin.com/in/phortuin)

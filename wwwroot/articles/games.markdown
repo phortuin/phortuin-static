@@ -2,6 +2,8 @@
   "date": "Dec 30, 2012"
 }
 
+---
+
 # Games I've played
 
 ## [Karateka](https://itunes.apple.com/nl/app/karateka/id560927460) (iOS, 2012) &#9733;&#9733;&#9734;&#9734;&#9734;
@@ -12,3 +14,9 @@ I had heard of the TV series and comic book but never got around to checking the
 
 ## [Knights of Pen and Paper](https://itunes.apple.com/nl/app/knights-of-pen-paper/id549248038) (iOS, 2012) &#9733;&#9733;&#9733;&#9734;&#9734;
 A by the numbers RPG, with a twist: you're actually playing at a table with a Dungeon Master and dressed up characters. The background and monsters are drawn in the background to give atmosphere and setting. Humorous, simple and well executed. A welcome change to all those complex huge 3D worlds, when all you need is good gameplay and that typical 'one more turn' feeling. Flawed and a bit buggy in some areas (sadly, no sync between devices) but otherwise great fun for little money.
+
+---
+
+### I like it
+
+[Knights of Pen and Paper](https://itunes.apple.com/nl/app/knights-of-pen-paper/id549248038) 

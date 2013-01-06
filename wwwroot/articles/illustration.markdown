@@ -1,6 +1,5 @@
 {
-    "title": "Illustration"
-  , "template" : "illustration"
+    "template" : "illustration"
   , "images" : [
         {
             "full": "moslimboos_full.jpg"
@@ -19,5 +18,9 @@
         }
     ]
 }
+
+---
+
+# Illustration
 
 I drew these. If you want one, [contact me](mailto:phortuin@gmail.com). I do storyboards as well.

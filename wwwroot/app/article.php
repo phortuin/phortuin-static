@@ -21,7 +21,7 @@ class Article extends Document {
     {
         $layout = new Template("layout");
         list($template, $article) = $this->parseContent();
-        $mustache = new Mustache_Engine(array("partials" => array("content" => $template->rawContent())));
+        $mustache = new Mustache_Engine(array("partials" => array("template" => $template->rawContent())));
         return $mustache->render($layout->rawContent(), $article);
     }
 
@@ -64,14 +64,17 @@ class Article extends Document {
 
     /**
      * Get renderable content using Markdown
+     * Content will be split up with three dashes '---' to separate the main article and an aside
      * @param Array meta data
      * @param String content the original text content from the content file
      * @return Array
      */
     private function getRenderable($meta, $content)
     {
-        $contentHTML = markdown($content);
-        return array_merge($meta, array("content" => $contentHTML));
+        list($main, $aside) = explode("---", $content);
+        $mainHTML = markdown($main);
+        $asideHTML = markdown($aside);
+        return array_merge($meta, array("main" => $mainHTML, "aside" => $asideHTML));
     }
 
 }

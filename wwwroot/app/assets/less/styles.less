@@ -44,9 +44,9 @@ header, aside { margin-left: 36em; padding-left: 2em; }
 
 header { position: absolute; margin-top: 0.5em;
   h1 { position: absolute; margin-left: -51em; font-size: 1em; 
-    img { .rounded(4em); .rotate(-5deg); width: 6em; height: 1.875em; padding: 2.5625em 0.5em; margin-top: 0.5em; background: @teal; font-size: 1.2em; }
+    img { .rounded(4em); .rotate(-5deg); width: 6em; height: 1.875em; padding: 2.5625em 0.5em; background: @teal; font-size: 1.2em; }
   }
-  nav { margin: 2em 0 36em; }
+  nav { margin-top: 2em; }
   ol, ul { list-style: none; margin: 0; padding: 0; }
   li { 
     a { display: block; .transition; text-decoration: none; text-transform: uppercase; font-family: "PlutoSansHeavy"; color: @darkgrey; 
@@ -58,11 +58,8 @@ header { position: absolute; margin-top: 0.5em;
 blockquote { border-left: 0.5em solid #ddd; padding-left: 1em; color: #777; }
 
 article { width: 32em; float: left; 
-  a { color: @teal; }
-  footer { background: @smoke; .rounded; padding: 0.5em 1em;
-    p { margin: 0; }
-    span.tags { background: @teal; color: @white; padding: 0.25em; border-radius: 0.25em; }
-    span.date { color: @teal; }
+  footer { 
+    p { margin: 2em 0 0 0; }
   }
   .images { margin-left: -1.5em; }
   figure { .rounded; .transition(0.05); float: left; margin-left: 1.5em; padding: 0.5em; border: 1px solid @grey;
