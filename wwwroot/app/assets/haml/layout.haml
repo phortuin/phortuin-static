@@ -4,7 +4,7 @@
 <!--[if (gt IE 8)]><!--> <html lang="en" class="no-js"><!--[endif]-->
 
 %head
-  %title {{title}}
+  %title Phortuin
   %meta{ :charset => "utf-8" }
   %meta{ :content => "IE=edge,chrome=1", "http-equiv" => "X-UA-Compatible"}
   %meta{ :content => "width=device-width,initial-scale=1", :name => "viewport"}
@@ -40,9 +40,11 @@
 
     {{> template}}
 
+    {{#aside}}
     %aside
       .inner
         {{{aside}}}
+    {{/aside}}
 
   %script{ :src => "/assets/js/footer-ck.js", :type => "text/javascript" }
 

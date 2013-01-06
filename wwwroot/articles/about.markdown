@@ -2,8 +2,6 @@
   "date": "Aug 17, 2012"
 }
 
----
-
 # About
 
 Hier komt tekst over hoe ik het in elkaar heb gezet en welke technieken ik gebruik, zoals adaptive-images, less, markdown, haml etc.

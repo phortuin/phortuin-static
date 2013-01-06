@@ -2,8 +2,6 @@
   "date": "Dec 30, 2012"
 }
 
----
-
 # Games I've played
 
 ## [Karateka](https://itunes.apple.com/nl/app/karateka/id560927460) (iOS, 2012) &#9733;&#9733;&#9734;&#9734;&#9734;
