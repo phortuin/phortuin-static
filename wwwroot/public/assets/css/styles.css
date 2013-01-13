@@ -291,10 +291,10 @@ header {
   margin-top: 0.5em;
 }
 header h1 {
-  margin-top: 1.25em;
+  margin-top: 1.0625em;
 }
 header nav {
-  margin-top: 6em;
+  margin-top: 5.6875em;
 }
 header ol,
 header ul {
@@ -321,10 +321,25 @@ header li a:hover {
 .logo {
   position: absolute;
   font-size: 1.2em;
+  line-height: 1em;
 }
-.logo img {
-  width: 6em;
-  height: 1.875em;
+.logo a {
+  border-radius: 0.2em;
+  -webkit-border-radius: 0.2em;
+  -moz-border-radius: 0.2em;
+  -webkit-transition: all 0.1s ease-in;
+  -o-transition: all 0.1s ease-in;
+  -moz-transition: all 0.1s ease-in;
+  -ms-transition: all 0.1s ease-in;
+  -kthtml-transition: all 0.1s ease-in;
+  transition: all 0.1s ease-in;
+  display: block;
+  padding: 0.75em 0.5em 0.5em;
+  color: #ffffff;
+  background-color: #555555;
+}
+.logo a:hover {
+  background-color: #00aacc;
 }
 blockquote {
   border-left: 0.5em solid #ddd;
