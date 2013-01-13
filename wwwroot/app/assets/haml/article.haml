@@ -5,5 +5,7 @@
     {{#date}}
     %footer
       %p
-        Last updated on {{date}}
+        %a{ :href => "http://phortuin.nl/{{slug}}", :class => "ph" }
+          ph
+        {{date}}
     {{/date}}

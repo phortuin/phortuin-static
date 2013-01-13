@@ -3,6 +3,7 @@
 @black: #333;
 @white: #fff;
 @smoke: #eee;
+@heavysmoke: #bbb; 
 @teal: #0ac;
 @yellow: #ffcc1e;
 @grey: #999;
@@ -55,16 +56,16 @@ header { position: absolute; margin-top: 0.5em;
   }
 }
 
-.logo { position: absolute; font-size: 1.2em; line-height: 1em;
-  a { .rounded(0.2em); .transition; display: block; padding: 0.75em 0.5em 0.5em; color: @white; background-color: @darkgrey;
-    &:hover { background-color: @teal; }
-  }
+.ph { .rounded(0.2em); .transition; display: inline-block; padding: 0.75em 0.5em 0.5em; color: @white; background-color: @darkgrey; text-decoration: none; font-family: "PlutoSansHeavy"; 
+  &:hover { background-color: @teal; }
 }
+.logo { position: absolute; font-size: 1.2em; line-height: 1em; }
 
 blockquote { border-left: 0.5em solid #ddd; padding-left: 1em; color: #777; }
 
 article { width: 32em; float: left; 
-  footer { 
+  footer { font-family: "PlutoSansCondLight"; text-transform: uppercase; font-size: 0.8em; color: @grey;
+    .ph { line-height: 1.1em; margin-right: 0.5em; background: @heavysmoke; }
     p { margin: 2em 0 0 0; }
   }
   .images { margin-left: -1.5em; }

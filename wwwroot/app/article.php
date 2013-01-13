@@ -74,7 +74,7 @@ class Article extends Document {
         list($main, $aside) = explode("---", $content);
         $mainHTML = markdown($main);
         $asideHTML = markdown($aside);
-        return array_merge($meta, array("main" => $mainHTML, "aside" => $asideHTML));
+        return array_merge($meta, array("main" => $mainHTML, "aside" => $asideHTML, "slug" => $this->file->getFilename()));
     }
 
 }

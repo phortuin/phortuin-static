@@ -41,4 +41,13 @@ class File {
         return PATH_ROOT . DIRECTORY_SEPARATOR . $this->type["folder"] . DIRECTORY_SEPARATOR . $this->filename . $this->type["extension"];
     }
 
+    /**
+     * Get file name
+     * @return String
+     */
+    public function getFilename()
+    {
+        return $this->filename;
+    }
+
 }
