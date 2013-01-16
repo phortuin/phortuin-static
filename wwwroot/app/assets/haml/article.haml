@@ -1,5 +1,11 @@
 .content
   %article
+    %h1
+      {{title}}
+      
+    %figure
+      %img{ :src => "/content/images/{{image}}", :alt => "{{image}}" }
+
     {{{main}}}
 
     {{#date}}

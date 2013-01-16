@@ -24,7 +24,7 @@ audio:not([controls]) { display: none; }
 
 html { font-size: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; overflow-y: scroll; }
 body, html { margin: 0; }
-body { font: normal 1em/1.5em "PlutoSansCondRegular"; .background-repeat-y("bg.jpg"); color: @black; margin: 3em 0 5em; }
+body { font: normal 1em/1.5em "PlutoSansCondRegular"; .background-repeat-y("bg.gif"); color: @black; margin: 3em 0 5em; }
 h1, h2, h3 { margin: 0; margin: 0.75em 0;
   a { text-decoration: none; }
 }
@@ -64,15 +64,18 @@ header { position: absolute; margin-top: 0.5em;
 blockquote { border-left: 0.5em solid #ddd; padding-left: 1em; color: #777; }
 
 article { width: 32em; float: left; 
+  figure { margin: 0 3em 2em 1em; }
+  img { width: 28em; }
   footer { font-family: "PlutoSansCondLight"; text-transform: uppercase; font-size: 0.8em; color: @grey;
     .ph { line-height: 1.1em; margin-right: 0.5em; background: @heavysmoke; }
     p { margin: 2em 0 0 0; }
   }
-  .images { margin-left: -1.5em; }
-  figure { .rounded; .transition(0.05); float: left; margin-left: 1.5em; padding: 0.5em; border: 1px solid @grey;
-    &:hover { .shadow; .transition(0.1); }
-    img { width: 13.875em; height: 13.875em; }
-    figcaption { font-family: "PlutoSansCondLight"; padding-top: 0.7em; line-height: 1.3em; font-size: 0.8em; text-transform: uppercase; }
+  .images { margin-left: -1.5em; 
+    figure { .rounded; .transition(0.05); float: left; margin-left: 1.5em; padding: 0.5em; border: 1px solid @grey;
+      &:hover { .shadow; .transition(0.1); }
+      img { width: 13.875em; height: 13.875em; }
+      figcaption { font-family: "PlutoSansCondLight"; padding-top: 0.7em; line-height: 1.3em; font-size: 0.8em; text-transform: uppercase; }
+    }
   }
 }
 

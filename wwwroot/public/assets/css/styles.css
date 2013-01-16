@@ -215,7 +215,7 @@ html {
 }
 body {
   font: normal 1em/1.5em "PlutoSansCondRegular";
-  background: transparent url("../images/bg.jpg") center center repeat-y;
+  background: transparent url("../images/bg.gif") center center repeat-y;
   color: #333333;
   margin: 3em 0 5em;
 }
@@ -352,6 +352,12 @@ article {
   width: 32em;
   float: left;
 }
+article figure {
+  margin: 0 3em 2em 1em;
+}
+article img {
+  width: 28em;
+}
 article footer {
   font-family: "PlutoSansCondLight";
   text-transform: uppercase;
@@ -369,7 +375,7 @@ article footer p {
 article .images {
   margin-left: -1.5em;
 }
-article figure {
+article .images figure {
   border-radius: 0.4em;
   -webkit-border-radius: 0.4em;
   -moz-border-radius: 0.4em;
@@ -384,7 +390,7 @@ article figure {
   padding: 0.5em;
   border: 1px solid #999999;
 }
-article figure:hover {
+article .images figure:hover {
   -moz-box-shadow:  0 0.2em 0.8em 0 rgba(0, 0, 0, 0.4);
   -webkit-box-shadow:  0 0.2em 0.8em 0 rgba(0, 0, 0, 0.4);
   box-shadow:  0 0.2em 0.8em 0 rgba(0, 0, 0, 0.4);
@@ -395,11 +401,11 @@ article figure:hover {
   -kthtml-transition: all 0.1s ease-in;
   transition: all 0.1s ease-in;
 }
-article figure img {
+article .images figure img {
   width: 13.875em;
   height: 13.875em;
 }
-article figure figcaption {
+article .images figure figcaption {
   font-family: "PlutoSansCondLight";
   padding-top: 0.7em;
   line-height: 1.3em;
