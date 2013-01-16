@@ -4,7 +4,7 @@
   "title": "The new retro"
 }
 
-What is up with this 'new retro' look? I'm not talking about all the pixel 'art' apparently nobody is getting tired of in 99% of iPhone games (I get that it's a perfect blend of affordability and style for independent game manufacturers). I'm talking about the style of games like 2011's Superbrothers: Sword & Sworcery, Limbo and more recently, the (so far) fantastic Kentucky Route Zero. They seem inspired by games like Another World, which had a very unique style that so far very few games have adopted or improved upon.
+What is up with this 'new retro' look? I'm not talking about all the pixel 'art' apparently nobody is getting tired of in 99% of iPhone games - I'm talking about the style of games like 2011's Superbrothers: Sword & Sworcery, Limbo and more recently, the (so far) fantastic Kentucky Route Zero. They seem inspired by games like Another World, which had a very unique style that so far very few games have adopted or improved upon.
 
 What these games have in common is that they have essentially very simple graphics, but the graphics are in no way simplistic.  Their style goes beyond displaying your dude, monsters and a map or level to play in - it sets a very distinct atmosphere, an environment at least as important as the story and gameplay. The same goes for music: chip tunes are back, but are only a copy of what used to be the only way to render sound. In these new retro games, music and sound effects are beautifully composed and enhance atmosphere even further.
 
