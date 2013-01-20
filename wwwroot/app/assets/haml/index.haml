@@ -1,0 +1,13 @@
+.content
+  %article
+    {{#title}}
+    %h1
+      {{title}}
+    {{/title}}
+
+    {{#image}}
+    %figure.small
+      %img{ :src => "/content/images/{{image}}", :alt => "{{image}}" }
+    {{/image}}
+
+    {{{main}}}

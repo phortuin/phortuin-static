@@ -260,6 +260,11 @@ figure {
 img {
   display: block;
 }
+em,
+strong {
+  font-weight: normal;
+  font-style: normal;
+}
 .container {
   width: 48em;
   margin: 0 auto;
@@ -355,8 +360,12 @@ article {
 article figure {
   margin: 0 3em 2em 1em;
 }
-article img {
+article figure img {
   width: 28em;
+}
+article figure.small img {
+  width: 14em;
+  margin: 0 auto;
 }
 article footer {
   font-family: "PlutoSansCondLight";
@@ -411,6 +420,21 @@ article .images figure figcaption {
   line-height: 1.3em;
   font-size: 0.8em;
   text-transform: uppercase;
+}
+article p em,
+article p strong {
+  font-size: 0.75em;
+  padding: 0.25em 0.5em;
+}
+article p em {
+  color: #999999;
+}
+article p strong {
+  background: #00aacc;
+  color: #ffffff;
+  border-radius: 0.25em;
+  -webkit-border-radius: 0.25em;
+  -moz-border-radius: 0.25em;
 }
 aside {
   margin-top: 16em;
