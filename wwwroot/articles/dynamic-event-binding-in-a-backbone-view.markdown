@@ -9,7 +9,7 @@ your website. You use a common navigation view and pass a CSS selector to know
 where the clickable bits are.
 
 Typically, event bindings in a Backbone View work like the example below. The `events` hash is
-automatically interpreted in the view's constructor by the [delegateEvents](http://backbonejs.org/#View-delegateEvents) function. 
+automatically interpreted in the view's constructor by the [delegateEvents →](http://backbonejs.org/#View-delegateEvents) function. 
 
     App.NavigationView = Backbone.View.extend({
         initialize: function(options) {
@@ -55,4 +55,7 @@ All done!
 ### ASIDE
 
 If you have a mix of dynamic and predefined events, you can simply use the existing `this.events`
- literal. Or, if you want to extend the existing events object, use Underscore's `_.clone` and `_.defaults` methods.
+literal. Or, if you want to extend the existing `events` hash, use Underscore's `_.clone` and `_.defaults` methods.  
+[See docs →](http://underscorejs.org/#defaults)
+
+Alternatively, you can pass the entire `events` hash as a parameter when creating the view, but this would suggest knowledge of the desired type of event and the view's internal event handling functions.
