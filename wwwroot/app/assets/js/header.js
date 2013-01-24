@@ -1,4 +1,4 @@
-/*global prettyPrint */
+// @codekit-prepend "libs/modernizr-2.6.1.min.js"
 
 var openInBlank = function(e) {
     var target = e ? e.target : window.event.srcElement; // IE support
@@ -21,19 +21,6 @@ var externalLinks = function() {
     }
 };
 
-var prettyPrintWrapper = function() {
-    if (typeof prettyPrint === "function") {
-        var preTags = document.getElementsByTagName("pre");
-        var i = 0;
-        while (i !== preTags.length) {
-            preTags[i].className += " prettyprint linenums";
-            i++;
-        }
-        prettyPrint();
-    }
-};
-
 window.onload = function() {
-    prettyPrintWrapper();
     externalLinks();
 };

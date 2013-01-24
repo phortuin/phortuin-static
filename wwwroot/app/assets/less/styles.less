@@ -1,3 +1,5 @@
+@import "vendor/fonts.less";
+@import "vendor/prism.less";
 @import "colorbox.less";
 
 @black: #333;
@@ -65,7 +67,7 @@ header { position: absolute; margin-top: 0.5em;
 blockquote { border-left: 0.5em solid #ddd; padding-left: 1em; color: #777; }
 
 article { width: 32em; float: left; 
-  figure { margin: 0 3em 2em 1em;
+  figure { margin: 0 3em 2em 1em; height: 22em;
     img { width: 28em; }
     &.small img { width: 14em; margin: 0 auto; }
   }
@@ -89,3 +91,5 @@ aside { margin-top: 16em; width: 12em; color: @darkgrey; font-family: "PlutoSans
   .inner { font-size: 0.75em; }
   a { color: @darkgrey; }
 }
+
+pre+p { margin-top: 1em; }
