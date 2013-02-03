@@ -1,15 +1,27 @@
 <div class='content'>
-  <article>
-    {{#title}}
-    <h1>
-      {{title}}
-    </h1>
-    {{/title}}
-    {{#image}}
-    <figure class='small'>
-      <img alt='{{image}}' src='/content/images/{{image}}'>
-    </figure>
-    {{/image}}
+  <article class='index'>
+    {{#featured}}
+    <div class='featured'>
+      <figure>
+        <a href='/{{featured.slug}}'>
+          <img alt='{{featured.title}}' src='/content/images/{{featured.image}}'>
+        </a>
+      </figure>
+      <h1>
+        <a href='/{{featured.slug}}'>
+          {{featured.title}}
+        </a>
+      </h1>
+      <p>
+        {{featured.content}}
+        <em>
+          Posted in
+          <a href='/{{featured.tag}}'>{{featured.tag}}</a>
+          on {{featured.date}}
+        </em>
+      </p>
+      {{/featured}}
+    </div>
     {{{main}}}
   </article>
 </div>

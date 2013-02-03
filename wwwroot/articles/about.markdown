@@ -1,46 +1,21 @@
 {
-  "date": "Aug 17, 2012"
+  "date": "Feb 3, 2013"
 }
 
-# About whatever is here in the title that I write
+# About
 
-Hier komt tekst over hoe ik het in elkaar heb gezet en welke technieken ik gebruik, zoals adaptive-images, less, markdown, haml etc.
+I am a front end developer living in Amsterdam and currently working with [Mobypicture](http://mobypicture.com). I also illustrate and write. I combine these skills on this website and in doing so I can prove that I exist.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin vitae nulla nulla. [Cras faucibus congue sodales](http://www.phortuin.nl). Nulla ac urna vestibulum lorem accumsan ultricies. Fusce ultrices mattis leo tempor sodales. Nulla semper consectetur porta. Cras purus velit, euismod in ultricies id, hendrerit vitae diam. Fusce volutpat semper est, sit amet ullamcorper mauris fermentum sit amet. Aliquam vehicula rutrum justo in lobortis. Suspendisse pharetra quam eu arcu imperdiet auctor. Etiam euismod, ligula id molestie feugiat, metus urna scelerisque eros, id pharetra purus mauris eu magna. Aenean pharetra dictum mattis.
+This site was built with a very custom bit of PHP that renders [Mustache](http://mustache.github.com/) templates using an unholy combination of Markdown and handwritten JSON. I use Lea Verou's excellent [Prism](http://prismjs.com) for syntax highlighting and [CodeKit](http://incident57.com/codekit/) to compile assets. I try to keep page requests and byte size low and load some libs from [cdnjs](http://cdnjs.com/) which is cool. Also there is a bit of stuff going on with responsive images but I haven't really tested it well.
 
-> Aliquam vehicula rutrum justo in lobortis. [Suspendisse pharetra quam eu arcu](/) imperdiet auctor. Etiam euismod, ligula id molestie feugiat, metus urna scelerisque eros, id pharetra purus mauris eu magna. Aenean pharetra dictum mattis.
+I wish I could say this site is a static build with Yeoman or Brunch that I pushed with Git to my very hip Node.js whatever whatever, but I'm more of a blues than a jazz person.
 
-Praesent at purus quis magna placerat eleifend a eget odio. Maecenas ipsum nunc, faucibus sit amet laoreet et, varius vitae urna. Praesent imperdiet pulvinar neque, eu dapibus urna ultricies at. Pellentesque nec egestas neque. Sed in ligula elit. Donec blandit dui eget leo accumsan rhoncus. Suspendisse potenti.
+The font is a friendly sans by Hannes von Döhren called [Pluto Sans](http://www.myfonts.com/fonts/hvdfonts/pluto-sans/), used in various configurations. I bought this font. If this makes you feel ashamed about not paying for fonts you use, I understand.
 
-    var openInBlank = function(e) {
-        var target = e ? e.target : window.event.srcElement; // IE support
-        window.open(target); // e is mouseclickevent, target is the hyperlink
-        if (typeof e.preventDefault === "function") {
-            e.preventDefault();
-        } else {
-            e.returnValue = false; // IE support
-        }
-    };
-
-    var externalLinks = function() {
-        var i = 0;
-        var anchors = document.getElementsByTagName("a");
-        while (i !== anchors.length) {
-            if (/https?:\/\//.test(anchors[i].getAttribute("href"))) {
-                anchors[i].addEventListener("click", openInBlank, false);
-            }
-            i++;
-        }
-    };
-
-    window.onload = function() {
-        externalLinks();
-    };
-
+Thank you for visiting my site. Contact info is on the right.
 
 ---
 
 ### Contact
 
-[@phortuin on Twitter](http://twitter.com/phortuin)
-[LinkedIn](http://linkedin.com/in/phortuin)
+You can find me as [@phortuin](http://twitter.com/phortuin) on Twitter; I am on [LinkedIn](http://linkedin.com/in/phortuin) and there is [email](mailto:phortuin@gmail.com).

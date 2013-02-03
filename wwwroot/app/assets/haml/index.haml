@@ -1,13 +1,20 @@
 .content
-  %article
-    {{#title}}
-    %h1
-      {{title}}
-    {{/title}}
-
-    {{#image}}
-    %figure.small
-      %img{ :src => "/content/images/{{image}}", :alt => "{{image}}" }
-    {{/image}}
+  %article.index
+    {{#featured}}
+    .featured
+      %figure
+        %a{ :href => "/{{featured.slug}}" }
+          %img{ :src => "/content/images/{{featured.image}}", :alt => "{{featured.title}}" }
+      %h1
+        %a{ :href => "/{{featured.slug}}" }
+          {{featured.title}}
+      %p
+        {{featured.content}}
+        %em
+          Posted in
+          %a{ :href => "/{{featured.tag}}" }<
+            {{featured.tag}}
+          on {{featured.date}}
+      {{/featured}}
 
     {{{main}}}

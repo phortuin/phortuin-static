@@ -2,7 +2,8 @@
   %article
     {{#title}}
     %h1
-      {{title}}
+      %a{ :href => "{{slug}}" }
+        {{title}}
     {{/title}}
 
     {{#image}}
@@ -13,7 +14,7 @@
     {{{main}}}
 
     {{#date}}
-    %footer
+    .footer
       %p
         %a{ :href => "http://phortuin.nl/{{slug}}", :class => "ph" }
           ph

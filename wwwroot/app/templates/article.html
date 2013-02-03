@@ -2,7 +2,9 @@
   <article>
     {{#title}}
     <h1>
-      {{title}}
+      <a href='{{slug}}'>
+        {{title}}
+      </a>
     </h1>
     {{/title}}
     {{#image}}
@@ -12,14 +14,14 @@
     {{/image}}
     {{{main}}}
     {{#date}}
-    <footer>
+    <div class='footer'>
       <p>
         <a class='ph' href='http://phortuin.nl/{{slug}}'>
           ph
         </a>
         {{date}}
       </p>
-    </footer>
+    </div>
     {{/date}}
   </article>
 </div>

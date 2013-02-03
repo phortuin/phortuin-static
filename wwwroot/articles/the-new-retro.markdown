@@ -1,7 +1,11 @@
 {
   "date": "Jan 13, 2013",
   "image": "plumber.gif",
-  "title": "The new retro"
+  "title": "The new retro",
+  "next": {
+    "slug": "dynamic-event-binding-in-backbone-view",
+    "title": "Dynamic event binding in a Backbone view"
+  }
 }
 
 What is up with this 'new retro' look? I'm not talking about all the pixel 'art' apparently nobody is getting tired of in 99% of iPhone games - I'm talking about the style of games like 2011's Superbrothers: Sword & Sworcery, Limbo and more recently, the (so far) fantastic Kentucky Route Zero. They seem inspired by games like Another World, which had a very unique style that so far very few games have adopted or improved upon.

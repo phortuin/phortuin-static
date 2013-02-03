@@ -1,14 +1,19 @@
 {
     "template": "index"
-  , "image": "plumber.gif"
+  , "featured": { 
+        "image": "plumber.gif"
+      , "title": "The new retro"
+      , "slug": "the-new-retro"
+      , "content": "On the new visual style of independent games and why it's awesome."
+      , "tag": "articles"
+      , "date": "February 3, 2013"
+    }
 }
 
-## [The new retro](/the-new-retro)
-
-On the new visual style of independent games and why it's awesome  
-**article** *Jan 17, 2013*
+## [Dynamic event binding in a Backbone view](/dynamic-event-binding-in-a-backbone-view)
+Using `delegateEvents` to bind events dynamically.  
+*Posted in [Code](/code) on January 14, 2013*
 
 ## [Hashless routing with Backbone](/hashless-routing-with-backbone)
-
-How to use Backbone's routing without hashes  
-**code** *Feb 1, 2013*
+Setting up routing with multiple-page-apps.  
+*Posted in [Code](/code) on January 14, 2013*
