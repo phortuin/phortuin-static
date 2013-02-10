@@ -17,3 +17,9 @@ Using `delegateEvents` to bind events dynamically.
 ## [Hashless routing with Backbone](/hashless-routing-with-backbone)
 Setting up routing with multiple-page-apps.  
 *Posted in [Code](/code) on January 14, 2013*
+
+---
+
+### The critics said:
+
+"Whenever Michelle and I have the time, we check out Phortuin's website. Being part of his world fills us with hope and energy for weeks to come." - Barack Obama
