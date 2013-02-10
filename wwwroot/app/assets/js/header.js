@@ -1,4 +1,4 @@
-// @codekit-prepend "libs/modernizr-2.6.1.min.js"
+// @codekit-prepend "libs/html5shiv.js"
 
 var openInBlank = function(e) {
     var target = e ? e.target : window.event.srcElement; // IE support

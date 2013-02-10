@@ -1,22 +1,21 @@
-.content
-  %article
-    {{#title}}
-    %h1
-      %a{ :href => "{{slug}}" }
-        {{title}}
-    {{/title}}
+%article
+  {{#title}}
+  %h1
+    %a{ :href => "{{slug}}" }
+      {{title}}
+  {{/title}}
 
-    {{#image}}
-    %figure
-      %img{ :src => "/content/images/{{image}}", :alt => "{{image}}" }
-    {{/image}}
+  {{#image}}
+  %figure
+    %img{ :src => "/content/images/{{image}}", :alt => "{{image}}" }
+  {{/image}}
 
-    {{{main}}}
+  {{{main}}}
 
-    {{#date}}
-    .footer
-      %p
-        %a{ :href => "http://phortuin.nl/{{slug}}", :class => "ph" }
-          ph
-        {{date}}
-    {{/date}}
+  {{#date}}
+  .footer
+    %p
+      %a{ :href => "http://phortuin.nl/{{slug}}", :class => "ph" }
+        ph
+      {{date}}
+  {{/date}}

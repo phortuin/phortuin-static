@@ -1,27 +1,25 @@
-<div class='content'>
-  <article>
-    {{#title}}
-    <h1>
-      <a href='{{slug}}'>
-        {{title}}
+<article>
+  {{#title}}
+  <h1>
+    <a href='{{slug}}'>
+      {{title}}
+    </a>
+  </h1>
+  {{/title}}
+  {{#image}}
+  <figure>
+    <img alt='{{image}}' src='/content/images/{{image}}'>
+  </figure>
+  {{/image}}
+  {{{main}}}
+  {{#date}}
+  <div class='footer'>
+    <p>
+      <a class='ph' href='http://phortuin.nl/{{slug}}'>
+        ph
       </a>
-    </h1>
-    {{/title}}
-    {{#image}}
-    <figure>
-      <img alt='{{image}}' src='/content/images/{{image}}'>
-    </figure>
-    {{/image}}
-    {{{main}}}
-    {{#date}}
-    <div class='footer'>
-      <p>
-        <a class='ph' href='http://phortuin.nl/{{slug}}'>
-          ph
-        </a>
-        {{date}}
-      </p>
-    </div>
-    {{/date}}
-  </article>
-</div>
+      {{date}}
+    </p>
+  </div>
+  {{/date}}
+</article>
