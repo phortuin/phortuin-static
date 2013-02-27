@@ -1,14 +1,14 @@
 %article
+  {{#image}}
+  %figure
+    %img{ :src => "/content/images/{{image}}", :alt => "{{image}}" }
+  {{/image}}
+
   {{#title}}
   %h1
     %a{ :href => "{{slug}}" }
       {{title}}
   {{/title}}
-
-  {{#image}}
-  %figure
-    %img{ :src => "/content/images/{{image}}", :alt => "{{image}}" }
-  {{/image}}
 
   {{{main}}}
 

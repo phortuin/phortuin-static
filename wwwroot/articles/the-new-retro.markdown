@@ -1,6 +1,6 @@
 {
   "date": "Jan 13, 2013",
-  "image": "plumber.gif",
+  "image": "3000.png",
   "title": "The new retro",
   "next": {
     "slug": "dynamic-event-binding-in-backbone-view",

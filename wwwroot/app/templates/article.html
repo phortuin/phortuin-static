@@ -1,4 +1,9 @@
 <article>
+  {{#image}}
+  <figure>
+    <img alt='{{image}}' src='/content/images/{{image}}'>
+  </figure>
+  {{/image}}
   {{#title}}
   <h1>
     <a href='{{slug}}'>
@@ -6,11 +11,6 @@
     </a>
   </h1>
   {{/title}}
-  {{#image}}
-  <figure>
-    <img alt='{{image}}' src='/content/images/{{image}}'>
-  </figure>
-  {{/image}}
   {{{main}}}
   {{#date}}
   <div class='footer'>
