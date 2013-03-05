@@ -14,7 +14,8 @@
     document.cookie='resolution='+Math.max(screen.width,screen.height)+("devicePixelRatio" in window ? ","+devicePixelRatio : ",1")+'; path=/';
   %script{ :src => "/assets/js/header.min.js", :type => "text/javascript" }
 
-%body{ :class => "language-javascript" }
+%body{ :class => "language-javascript {{template}}" }
+
   .container
 
     %header
@@ -34,7 +35,6 @@
               About
 
     {{> template}}
-
 
     {{#aside}}
     %aside

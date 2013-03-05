@@ -47,13 +47,14 @@ strong { color: @black; }
 .container:after, .clearfix:after { clear: both; }
 .container, .clearfix { *zoom: 1; }
 
-header { background: @black; padding: 0 9999em; margin: 0 -9999em;
-  h1 { margin: 0; padding: 1em 0; 
+header { background: @black; padding: 0.125em 9999em 0; margin: 0 -9999em; 
+  h1 { margin: 0; padding: 0.5em 0; 
     a { color: @white; }
   }
-  ol, ul { list-style: none; margin: 0; padding: 0; }
-  nav { position: absolute; right: 0; top: 0; padding-top: 0.75em; text-align: right; }
-  li { 
+  ol, ul { list-style: none; margin: 0; padding: 1em 0 0; }
+  nav { position: absolute; right: 2em; top: 0.5em; }
+  li { float: left; padding-left: 1em;
+    &:first-child { padding-left: 0; }
     a { display: block; .transition; text-decoration: none; text-transform: uppercase; font-family: "PlutoSansHeavy"; color: @white; 
       &:hover { color: @teal; }
     }
@@ -109,7 +110,7 @@ aside { display: none; font-family: "PlutoSansCondLight"; color: @black; backgro
   .inner { }
 }
 
-.disclaimer { margin: 0 -9999em; padding: 2em 9999em; background: @black; font-family: "PlutoSansHeavy"; text-transform: uppercase; font-size: 0.8em;
+.disclaimer { margin: 0 -9999em; padding: 1em 9999em; background: @black; font-family: "PlutoSansHeavy"; text-transform: uppercase; font-size: 0.8em;
   p { margin: 0; color: @smoke; 
     a { color: @smoke; text-decoration: none; .transition; 
       &:hover { color: @teal; }
