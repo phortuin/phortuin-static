@@ -30,10 +30,10 @@ body { font: normal 1em/1.5em "PlutoSansCondRegular"; color: @black; background:
 h1, h2, h3 { margin: 0; margin: 0;
   a { text-decoration: none; }
 }
-h1, h3 { text-transform: uppercase; }
+h1 { text-transform: uppercase; }
 h1 { font: normal 2em/1.5em "PlutoSansHeavy"; color: @teal; }
 h2 { font: normal 1.5em/1.5em "PlutoSansCondBold"; }
-h3 { font: normal 1.333em/1.5em "PlutoSansMedium"; }
+h3 { font: normal 1.25em/1.5em "PlutoSansCondRegular"; }
 a { color: @teal; }
 p { margin: 0 0 1em; font-size: 1.25em; line-height: 1.5em; }
 figure { margin: 0; padding: 0; border: none; }
@@ -96,15 +96,14 @@ article { font-size: 1.25em; padding: 0; margin: 0 auto 2em;
     .featured { padding: 0 9999em 1em; margin: 0 -9999em 2em;
       img { height: 12em; }
       h1 { margin-bottom: 0; font-size: 2.5em; padding-top: 0.25em; }
-      p { font-size: 1.25em; text-align: center; color: @white; margin-top: 0;
+      p { font-size: 1.25em; text-align: center; color: @white; margin-top: 0; font-family: "PlutoSansCondRegular"; 
         em { color: @white; font-size: 0.8em; }
       }
     }
-    h2 { margin: 0; }
-    p { font-size: 1em; 
-      em { display: block; color: @grey;
-        a { text-transform: capitalize; }
-      }
+
+    h2 { margin: 0 0 1em; font: 1em/1.5em "PlutoSansCondRegular"; text-transform: uppercase; color: @grey; }
+    p { font-size: 1em; font-family: "PlutoSansCondLight"; 
+      em { display: block; font-size: 0.8375em; text-transform: uppercase; color: @grey;}
     }
   }
 }

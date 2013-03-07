@@ -9,9 +9,18 @@
     }
 }
 
-## [Dynamic event binding in a Backbone view](/dynamic-event-binding-in-a-backbone-view)
-Using `delegateEvents` to bind events dynamically.  
+## Recommended reading
+
+### [Style over content](/style-over-content)
+*Posted March 7, 2013*
+While designing the site that is before you, I thought up the concept of having an 'aside' to each article. Usually, while writing or figuring out what to write, all kinds of thoughts come up that are literally asides. [Continue reading](/bla)
+
+### [Dynamic event binding in a Backbone view](/dynamic-event-binding-in-a-backbone-view)
 *Posted January 14, 2013*
+When reusing a common view in Backbone, you probably want to pass parameters
+for various uses. In this example, I say you have several navigation areas on
+your website. You use a common navigation view and pass a CSS selector to know
+where the clickable bits are. [Continue reading](/bla)
 
 ---
 
