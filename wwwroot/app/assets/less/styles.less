@@ -47,18 +47,21 @@ strong { color: @black; }
 .container:after, .clearfix:after { clear: both; }
 .container, .clearfix { *zoom: 1; }
 
-header { background: @black; padding: 0.125em 2em; margin: 2em -2em 0; 
-  h1 { margin: 0; padding: 0.5em 0; 
+header { background: @teal; padding: 1.5rem 9999em 2.5rem; margin: 0 -9999em; 
+  .topbar { background: @black; padding: 0.125rem 1.5rem; margin: 0 -1.5rem 0; position: relative; }
+  h1 { margin: 0; padding: 1rem 0 0; 
     a { color: @white; }
   }
-  ol, ul { list-style: none; margin: 0; padding: 1em 0 0; }
-  nav { position: absolute; right: 2em; top: 2.5em; }
+  h2 { font: normal 1em/1em "PlutoSansCondRegular"; color: @white; padding: 0.25rem 0 1rem; margin: 0; }
+  ol, ul { list-style: none; margin: 0; padding: 1rem 0 0; }
+  nav { position: absolute; right: 2rem; bottom: 1rem; }
   li { float: left; padding-left: 1em;
     &:first-child { padding-left: 0; }
-    a { display: block; .transition; text-decoration: none; text-transform: uppercase; font-family: "PlutoSansHeavy"; color: @white; 
+    a { display: block; .transition; text-decoration: none; text-transform: uppercase; font-family: "PlutoSansHeavy"; color: @white; line-height: 1.25em;
       &:hover { color: @teal; }
     }
   }
+  .arrow { position: absolute; left: 50%; margin-left: -2.5rem; width: 5rem; height: 2.5rem; background: url("/assets/images/arrow.png") left top no-repeat; }
 }
 
 .ph { .transition; display: inline-block; padding: 0.75em 0.5em 0.5em; color: @white; background-color: @darkgrey; text-decoration: none; font-family: "PlutoSansHeavy"; 
@@ -92,7 +95,7 @@ article { font-size: 1.25em; padding: 0; margin: 0 auto 2em;
   &.index { 
     .featured { padding: 0 9999em 1em; margin: 0 -9999em 2em;
       img { height: 12em; }
-      h1 { margin-bottom: 0; }
+      h1 { margin-bottom: 0; font-size: 2.5em; padding-top: 0.25em; }
       p { font-size: 1.25em; text-align: center; color: @white; margin-top: 0;
         em { color: @white; font-size: 0.8em; }
       }

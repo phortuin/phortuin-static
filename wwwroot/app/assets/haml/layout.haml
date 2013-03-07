@@ -19,20 +19,24 @@
   .container
 
     %header
-      %h1.logo
-        %a{ :href => "/" }
-          Phortuin
-      %nav
-        %ol
-          %li
-            %a{ :href => "/" }
-              Articles
-          %li
-            %a{ :href => "/illustration" }
-              illustration
-          %li
-            %a{ :href => "/about" }
-              About
+      .topbar
+        %h1.logo
+          %a{ :href => "/" }
+            Phortuin
+        %h2
+          The personal website of Anne Fortuin
+        %nav
+          %ol
+            %li
+              %a{ :href => "/" }
+                Articles
+            %li
+              %a{ :href => "/illustration" }
+                illustration
+            %li
+              %a{ :href => "/about" }
+                About
+      %span.arrow
 
     {{> template}}
 

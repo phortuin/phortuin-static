@@ -23,4 +23,8 @@ var externalLinks = function() {
 
 window.onload = function() {
     externalLinks();
+    // if page = article
+    // setTimeout(function() {
+    //     window.scrollTo(0, 102);
+    // }, 0);
 };
