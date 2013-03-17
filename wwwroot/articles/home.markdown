@@ -1,5 +1,6 @@
 {
     "template": "index"
+  , "title": "Phortuin"
   , "featured": { 
         "image": "3000.png"
       , "title": "The new retro"

@@ -1,8 +1,7 @@
 {
+  "title": "About",
   "date": "Feb 3, 2013"
 }
-
-# About
 
 I am a front end developer living in Amsterdam and currently working with [Mobypicture](http://mobypicture.com). I also illustrate and write. I combine these skills on this website and in doing so I can prove that I exist.
 
