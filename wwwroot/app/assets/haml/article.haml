@@ -10,12 +10,16 @@
       {{title}}
   {{/title}}
 
+  %p
+    %em.date
+      {{date}}
+
   {{{main}}}
 
-  {{#date}}
-  .footer
-    %p
-      %a{ :href => "http://phortuin.nl/{{slug}}", :class => "ph" }
-        ph
-      {{date}}
-  {{/date}}
+  / {{#date}}
+  / .footer
+  /   %p
+  /     %a{ :href => "http://phortuin.nl/{{slug}}", :class => "ph" }
+  /       ph
+  /     {{date}}
+  / {{/date}}

@@ -15,14 +15,3 @@ What these games have in common is that they have essentially very simple graphi
 We all have witnessed the firepower of the fully armed and operational Unreal/Frostbite/Crytek graphics and we were awestruck. But yesterday, I was staring at a kitchen sink in Kentucky Route Zero, which might as well have been hanging in a museum. To me, visuals like these are an evolution of 90s pixel graphics that is so much more interesting than the road we've been on since Doom: to render a world more realistically than the real world.
 
 But seriously, stop with the lo fi games. We get it, you grew up with Pitfall. You're awesome. Now hire a decent graphic artist.
----
-
-### ASIDE
-
-There are a lot of handheld, or casual games that have done other interesting things with pixel graphics, by the way. 
-
-Llamasoft's GoatUp for instance, is somewhat psychedelic - but also an evolution of their own art style from 30 years ago. And the excellent Punch Quest combines old fashioned 2D sprites with flashy, colorized special effects that suggest depth and make the 2D environment much more dynamic.
-
-Also, games like FEZ, Perfect Cell and Rocket Riot have interesting 'new retro' aspects, mostly because of their 2.5D visuals.
-
-You should check all of these out and get inspired.

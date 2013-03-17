@@ -26,7 +26,7 @@ audio:not([controls]) { display: none; }
 
 html { font-size: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; overflow-y: scroll; }
 body, html { margin: 0; }
-body { font: normal 1em/1.5em "PlutoSansCondRegular"; color: @black; background: @white; overflow-x: hidden; }
+body { font: normal 1em/1.5em "PlutoSansCondLight"; color: @black; background: @white; overflow-x: hidden; }
 h1, h2, h3 { margin: 0; margin: 0;
   a { text-decoration: none; }
 }
@@ -78,7 +78,7 @@ article { font-size: 1.25em; padding: 0; margin: 0 auto 2em;
   }
   h1, figure, .featured { background: @teal; }
   h1 { font-size: 3em; text-align: center; padding: 0.5em 9999em; margin: 0 -9999em; line-height: 1.2em; 
-        text-shadow: -0.125em 0.125em rgba(255,24,0,0.3), 0.125em -0.125em rgba(0,255,176,0.5);
+        text-shadow: -0.125em 0.125em rgba(255,24,0,0.3), 0.125em -0.125em rgba(0,255,176,0.5); color: @white;
     a { color: @white; }
   }
   .footer { font-family: "PlutoSansCondLight"; text-transform: uppercase; font-size: 0.8em; color: @grey;
@@ -99,27 +99,27 @@ article { font-size: 1.25em; padding: 0; margin: 0 auto 2em;
       p { font-size: 1.25em; text-align: center; color: @white; margin-top: 0; font-family: "PlutoSansCondRegular"; 
         em { color: @white; font-size: 0.8em; }
       }
+      h2 { color: @white; padding: 0; margin: 0; text-align: center; }
     }
 
     h2 { margin: 0 0 1em; font: 1em/1.5em "PlutoSansCondRegular"; text-transform: uppercase; color: @grey; }
-    p { font-size: 1em; font-family: "PlutoSansCondLight"; 
-      em { display: block; font-size: 0.8375em; text-transform: uppercase; color: @grey;}
-    }
+    p { font-size: 1em; font-family: "PlutoSansCondLight"; }
   }
+  &.index p em, p em.date { display: block; font-size: 0.8375em; text-transform: uppercase; color: @grey; }
 }
 
 aside { display: none; font-family: "PlutoSansCondLight"; color: @black; background: @yellow; padding: 1em 9999em; margin: 0 -9999em;
   .inner { }
 }
 
-.disclaimer { padding: 1em 0; background: @white; font-family: "PlutoSansCondRegular"; font-size: 0.8em;
-  p { margin: 0; color: @black; 
-    a { color: @black; text-decoration: none; .transition; 
-      &:hover { color: @teal; }
+.disclaimer { padding: 3rem 2rem 1rem; margin: 0 -2rem 1.5rem; background: @smoke; font-family: "PlutoSansCondLight"; font-size: 0.8em;
+  p { margin: 0; color: @grey; 
+    a { text-decoration: none; .transition; 
+      &:hover { color: @black; }
     }
   }
-  p.social { float: right; 
-    a { display: inline-block; padding-left: 1em;  
+  p.social { float: right; font-size: 1.5em; 
+    a { display: inline-block; padding-left: 0.5rem;  
       
     }
   }
