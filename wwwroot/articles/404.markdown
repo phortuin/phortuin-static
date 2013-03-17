@@ -1,7 +1,5 @@
 {
-    
+    "title": "It's not here"
 }
-
-# It's not here
 
 The page you were looking for doesn't exist anymore or was never here in the first place. You can try again or go to the [index](/).
