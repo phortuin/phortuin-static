@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!--[if IE 7]> <html class="no-js ie7" lang="en"> <![endif]-->
+<!--[if IE 8]> <html class="no-js ie8" lang="en"> <![endif]-->
+<!--[if (gt IE 8)]><!--> <html lang="en" class="no-js"><!--[endif]-->
+<head>
+  <title>Dynamic event binding in a Backbone View</title>
+  <meta charset='utf-8'>
+  <meta content='IE=edge,chrome=1' http-equiv='X-UA-Compatible'>
+  <meta content='width=device-width,initial-scale=1' name='viewport'>
+  <link href='/assets/css/styles.css' rel='stylesheet' type='text/css'>
+  <link href='humans.txt' rel='author'>
+  <script>
+    //<![CDATA[
+      document.cookie='resolution='+Math.max(screen.width,screen.height)+("devicePixelRatio" in window ? ","+devicePixelRatio : ",1")+'; path=/';
+    //]]>
+  </script>
+  <script src='/assets/js/header.min.js' type='text/javascript'></script>
+</head>
+<body class='language-javascript article'>
+  <div class='container'>
+    <header>
+      <div class='topbar'>
+        <h1 class='logo'>
+          <a href='/'>
+            Phortuin
+          </a>
+        </h1>
+        <h2>
+          The personal website of Anne Fortuin
+        </h2>
+        <nav>
+          <ol>
+            <li>
+              <a href='/'>
+                Articles
+              </a>
+            </li>
+            <li>
+              <a href='/illustration'>
+                illustration
+              </a>
+            </li>
+            <li>
+              <a href='/about'>
+                About
+              </a>
+            </li>
+          </ol>
+        </nav>
+      </div>
+      <span class='arrow'></span>
+    </header>
+    <article>
+      <h1>
+        <a href='dynamic-event-binding-in-a-backbone-view'>
+          Dynamic event binding in a Backbone View
+        </a>
+      </h1>
+      <p>
+        <em class='date'>
+          Jan 23, 2013
+        </em>
+      </p>
+      <p>When reusing a common view in Backbone, you probably want to pass parameters
+for various uses. In this example, I say you have several navigation areas on
+your website. You use a common navigation view and pass a CSS selector to know
+where the clickable bits are.</p>
+
+<p>Typically, event bindings in a Backbone View work like the example below. The <code>events</code> hash is
+automatically interpreted in the view's constructor by the <a href="http://backbonejs.org/#View-delegateEvents">delegateEvents →</a> function. </p>
+
+<pre><code>App.NavigationView = Backbone.View.extend({
+    initialize: function(options) {
+        // ...
+    },
+    events: {
+        "click nav a": "handleClick"
+    },
+    handleClick: function(event) {
+        // Do stuff
+    }
+});
+</code></pre>
+
+<p>In our case, the selector <code>nav a</code> is passed in the options object to the view's <code>initialize</code> function.</p>
+
+<pre><code>var navigationView = new App.NavigationView({
+    navSelector: "nav a"
+});
+</code></pre>
+
+<p>What if you want to use this parameter in the <code>events</code> hash? You can't, because it existed way before initializing. Besides that, the hash notation prevents using a string expression. Behold:</p>
+
+<pre><code>events: {
+    "click " + something.navSelector + : "bacon"
+}
+</code></pre>
+
+<p>I don't even know what that is.</p>
+
+<p>So, skip the auto-executing events hash. We create a fresh <code>events</code> object during initialization and define its properties using
+array notation. Then, we rebind event listeners using <code>delegateEvents</code>.</p>
+
+<pre><code>App.NavigationView = Backbone.View.extend({
+    initialize: function(options) {
+        var events = {};
+        events["click " + options.navSelector] = "handleClick";
+        this.delegateEvents(events);
+    }
+});
+</code></pre>
+
+<p>All done!</p>
+
+      <!--  -->
+      <!-- .footer -->
+      <!-- %p -->
+      <!-- %a{ :href => "http://phortuin.nl/dynamic-event-binding-in-a-backbone-view", :class => "ph" } -->
+      <!-- ph -->
+      <!-- Jan 23, 2013 -->
+      <!--  -->
+    </article>
+    <aside>
+      <div class='inner'>
+        <h3>ASIDE</h3>
+
+<p>If you have a mix of dynamic and predefined events, you can simply use the existing <code>this.events</code>
+literal. Or, if you want to extend the existing <code>events</code> hash, use Underscore's <code>_.clone</code> and <code>_.defaults</code> methods.<br />
+<a href="http://underscorejs.org/#defaults">See docs →</a></p>
+
+<p>Alternatively, you can pass the entire <code>events</code> hash as a parameter when creating the view, but this would suggest knowledge of the desired type of event and the view's internal event handling functions.</p>
+
+      </div>
+    </aside>
+    <div class='disclaimer'>
+      <p class='social'>
+        <a class='icon-twitter' href='http://twitter.com/phortuin'></a>
+        <a class='icon-linkedin' href='http://linkedin.com/in/phortuin'></a>
+        <a class='icon-feed' href='/feed'></a>
+      </p>
+      <p>
+        All content
+        <a href='http://creativecommons.org/licenses/by/3.0/deed'>CC BY</a>
+        Anne Fortuin, 2013
+      </p>
+    </div>
+  </div>
+  <script src='/assets/js/vendor/prism.js' type='text/javascript'></script>
+</body>
+</html>
