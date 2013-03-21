@@ -30,11 +30,19 @@ if (array_key_exists("build", $_GET)) {
     echo "Finished.";
 } else {
     $request = new Request();
-    $article = new Article($request->route());
+    switch ($request->getType()) {
+        case "rss":
+            $page = new RSS();
+            break;
+        case "article":
+            $page = new Article($request->getDocument());
+            break;
+    }
 
-    if ($article->error()) {
+    if (!$page->file->exists()) {
         header($_SERVER["SERVER_PROTOCOL"] . " 404 Not Found");
     }
 
-    echo $article->render();
+    $page->file->setHeader();
+    echo $page->render();
 }

@@ -1,0 +1,15 @@
+{
+    "title": "Phortuin.nl",
+    "url": "http://phortuin-static.dev/",
+    "language": "en",
+    "description": "The personal website of Anne Fortuin, front end developer at @mobypicture, living in Amsterdam",
+    "articles": [
+        { 
+            "title": "The new retro"
+          , "slug": "the-new-retro"
+          , "description": "On the new visual style of independent games and why it's awesome."
+          , "date": "Tue, 27 Dec 2011 00:00:00 +0100"
+          , "image": "3000.png"
+        }
+    ]
+}

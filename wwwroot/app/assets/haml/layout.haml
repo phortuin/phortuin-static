@@ -10,6 +10,7 @@
   %meta{ :content => "width=device-width,initial-scale=1", :name => "viewport"}
   %link{ :rel => "stylesheet", :type => "text/css", :href => "/assets/css/styles.css" }
   %link{ :rel => "author", :href => "humans.txt" }
+  %link{ :rel => "alternate", :type => "application/rss+xml", :title => "RSS", :href => "/rss" }
   :javascript
     document.cookie='resolution='+Math.max(screen.width,screen.height)+("devicePixelRatio" in window ? ","+devicePixelRatio : ",1")+'; path=/';
   %script{ :src => "/assets/js/header.min.js", :type => "text/javascript" }
@@ -50,7 +51,7 @@
       %p.social
         %a{ :class => "icon-twitter", :href => "http://twitter.com/phortuin" }
         %a{ :class => "icon-linkedin", :href => "http://linkedin.com/in/phortuin" }
-        %a{ :class => "icon-feed", :href => "/feed" }
+        %a{ :class => "icon-feed", :href => "/rss" }
       %p
         All content
         %a{ :href => "http://creativecommons.org/licenses/by/3.0/deed" }<

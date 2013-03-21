@@ -9,17 +9,41 @@ class Request {
     public function __construct($uri = null)
     { 
         $this->uri = $uri ?: $this->getURI();
+        $this->setRoute();
     }
 
     /**
-     * Get content 'route' based on request URI. First slash is removed and
-     * concurrent slashes are replaced by underscores.
-     * Eg.: /project/x -> project_x
+     * Get type
      * @return String
      */
-    public function route()
+    public function getType()
     {
-        return str_replace("/", "_", $this->uri);
+        return $this->type;
+    }
+
+    /**
+     * Get document name (more or less equal to the request)
+     * @return String
+     */
+    public function getDocument()
+    {
+        return $this->document;
+    }
+
+    /**
+     * Very basic routing based on request URI and config/config.json
+     */
+    private function setRoute()
+    {
+        $request = str_replace("/", "_", $this->uri);
+        $type = "";
+        foreach(Config::get("routes") as $route) {
+            if (array_key_exists($request, $route)) {
+                $type = $route[$request];
+            }
+        }
+        $this->type = ($type) ? $type : Config::get("defaultType");
+        $this->document = $request;
     }
 
     /**

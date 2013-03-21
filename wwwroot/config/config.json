@@ -3,6 +3,7 @@
         "article": {
             "folder": "articles"
           , "extension": ".markdown"
+          , "contentType": "text/html"
         }
       , "template": {
             "folder": "app/templates"
@@ -11,7 +12,17 @@
       , "rss": {
           "folder": "app/templates"
         , "extension": ".xml"
+        , "contentType": "text/xml"
+        }
+      , "config": {
+          "folder": "config"
+        , "extension": ".json"
       }
-    }
-  , "default_template": "article"
+    },
+    "routes": [
+        {"rss": "rss"},
+        {"*": "article"}
+    ]
+  , "defaultTemplate": "article"
+  , "defaultType": "article"
 }

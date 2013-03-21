@@ -1,39 +1,40 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>
-      Phortuin.nl
+      {{title}}
     </title>
     <link>
-      http://phortuin.nl
+      {{url}}
     </link>
-    <description></description>
+    <description>
+      {{description}}
+    </description>
     <language>
-      en-us
+      {{language}}
     </language>
-    <copyright>
-      CC BY Anne Fortuin
-    </copyright>
-    <lastBuildDsate>
-      Tue, 27 Dec 2011 00:00:00 +0100
-    </lastBuildDsate>
-    <atom:link href="http://phortuin.nl/feed" rel="self" type="application/rss+xml"></atom:link>
+    <atom:link href="{{url}}" rel="self" type="application/rss+xml"></atom:link>
+    {{#articles}}
     <item>
       <title>
-        Bla
+        {{title}}
       </title>
       <link>
-        http://phortuin.nl/bla
+        {{url}}{{slug}}
       </link>
       <guid>
-        http://phortuin.nl/bla
+        {{url}}{{slug}}
       </guid>
       <description>
-        bla bla
+        <![CDATA[
+            {{description}}
+        ]]>
       </description>
       <pubDate>
-        Tue, 27 Dec 2011 00:00:00 +0100
+        {{date}}
       </pubDate>
+      <media:content medium="image" url="{{url}}content/images/{{image}}"></media:content>
     </item>
+    {{/articles}}
   </channel>
 </rss>

@@ -26,15 +26,6 @@ class Article {
     }
 
     /**
-     * Very basic error checking
-     * @return Boolean
-     */
-    public function error()
-    {
-        return !$this->file->exists();
-    }
-
-    /**
      * Parse content
      * @return Array containing template object and renderable content array
      */
@@ -71,7 +62,7 @@ class Article {
         if (array_key_exists("template", $meta)) {
             return $meta["template"];
         } else {
-            return Config::get("default_template");
+            return Config::get("defaultTemplate");
         }
     }
 

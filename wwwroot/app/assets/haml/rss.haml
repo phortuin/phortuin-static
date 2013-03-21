@@ -1,26 +1,27 @@
 !!! XML
-%rss{ :version => "2.0", :"xmlns:atom" => "http://www.w3.org/2005/Atom"  }
+%rss{ :version => "2.0", :"xmlns:atom" => "http://www.w3.org/2005/Atom", :"xmlns:media" => "http://search.yahoo.com/mrss/" }
     %channel
         %title
-            Phortuin.nl
+            {{title}}
         %link
-            http://phortuin.nl
+            {{url}}
         %description
+            {{description}}
         %language
-            en-us
-        %copyright
-            CC BY Anne Fortuin
-        %lastBuildDsate
-            Tue, 27 Dec 2011 00:00:00 +0100
-        %atom:link{ :href => "http://phortuin.nl/feed", :rel => "self", :type => "application/rss+xml"}
+            {{language}}
+        %atom:link{ :href => "{{url}}", :rel => "self", :type => "application/rss+xml"}
+        {{#articles}}
         %item
             %title
-                Bla
+                {{title}}
             %link
-                http://phortuin.nl/bla
+                {{url}}{{slug}}
             %guid
-                http://phortuin.nl/bla
+                {{url}}{{slug}}
             %description
-                bla bla
+                :cdata
+                    {{description}}
             %pubDate
-                Tue, 27 Dec 2011 00:00:00 +0100
+                {{date}}
+            %media:content{ :url => "{{url}}content/images/{{image}}", :medium => "image" }
+        {{/articles}}

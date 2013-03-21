@@ -21,5 +21,4 @@ class Template {
         return file_get_contents($this->file->path());
     }
 
-
 }

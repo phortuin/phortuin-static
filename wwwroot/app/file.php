@@ -42,6 +42,14 @@ class File {
     }
 
     /**
+     * Set content type header
+     */
+    public function setHeader()
+    {
+        header("Content-type: " . $this->type["contentType"]);
+    }
+
+    /**
      * Get file name
      * @return String
      */
