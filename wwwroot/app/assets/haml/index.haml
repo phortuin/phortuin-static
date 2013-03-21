@@ -9,9 +9,19 @@
         %a{ :href => "/{{featured.slug}}" }
           {{featured.title}}
       %p
-        {{featured.content}}
+        {{featured.description}}
         %em
           Posted {{featured.date}}
       {{/featured}}
 
-    {{{main}}}
+    %h2 Recommended reading
+
+    {{#articles}}
+    %h3
+      %a{ :href => "/{{slug}}" }
+        {{title}}
+    %p
+      %em
+        Posted {{date}}
+      {{description}}
+    {{/articles}}

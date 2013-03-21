@@ -31,6 +31,9 @@ if (array_key_exists("build", $_GET)) {
 } else {
     $request = new Request();
     switch ($request->getType()) {
+        case "index":
+            $page = new Index();
+            break;
         case "rss":
             $page = new RSS();
             break;

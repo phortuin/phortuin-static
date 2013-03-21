@@ -13,13 +13,26 @@
         </a>
       </h1>
       <p>
-        {{featured.content}}
+        {{featured.description}}
         <em>
           Posted {{featured.date}}
         </em>
       </p>
       {{/featured}}
     </div>
-    {{{main}}}
+    <h2>Recommended reading</h2>
+    {{#articles}}
+    <h3>
+      <a href="/{{slug}}">
+        {{title}}
+      </a>
+    </h3>
+    <p>
+      <em>
+        Posted {{date}}
+      </em>
+      {{description}}
+    </p>
+    {{/articles}}
   </article>
 </div>

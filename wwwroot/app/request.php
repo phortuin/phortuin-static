@@ -55,7 +55,7 @@ class Request {
     {
         $requestURI = $_SERVER["REQUEST_URI"];
         if ($requestURI === "/") {
-            return "home";
+            return "index";
         } else {
             return substr($requestURI, 1);
         }

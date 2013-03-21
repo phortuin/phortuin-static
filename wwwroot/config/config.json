@@ -10,9 +10,9 @@
           , "extension": ".html"
         }
       , "rss": {
-          "folder": "app/templates"
-        , "extension": ".xml"
-        , "contentType": "text/xml"
+            "folder": "app/templates"
+          , "extension": ".xml"
+          , "contentType": "text/xml"
         }
       , "config": {
           "folder": "config"
@@ -21,7 +21,7 @@
     },
     "routes": [
         {"rss": "rss"},
-        {"*": "article"}
+        {"index": "index"}
     ]
   , "defaultTemplate": "article"
   , "defaultType": "article"

@@ -9,7 +9,7 @@ class Article {
     public function __construct($filename)
     {
         $this->file = new File($filename, "article");
-        $this->errorFile = new File("404", "article");
+        $this->errorFile = new File("404", "page");
     }
 
     /**

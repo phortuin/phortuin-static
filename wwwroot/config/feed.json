@@ -8,7 +8,16 @@
             "title": "The new retro"
           , "slug": "the-new-retro"
           , "description": "On the new visual style of independent games and why it's awesome."
-          , "date": "Tue, 27 Dec 2011 00:00:00 +0100"
+          , "isoDate": "Thu, 21 Mar 2013 00:00:00 +0100"
+          , "date": "March 21, 2013"
+          , "image": "3000.png"
+        },
+        {
+            "title": "Another article"
+          , "slug": "the-new-retro"
+          , "description": "Blah blah blah blah blah die fucking blah"
+          , "isoDate": "Thu, 21 Mar 2013 00:00:00 +0100"
+          , "date": "March 19, 2013"
           , "image": "3000.png"
         }
     ]
