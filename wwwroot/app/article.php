@@ -1,6 +1,6 @@
 <?php
 
-class Article extends Document {
+class Article {
 
     /**
      * Article is responsible for retrieving the article including meta data
@@ -31,7 +31,7 @@ class Article extends Document {
      */
     public function error()
     {
-        return !$this->exists();
+        return !$this->file->exists();
     }
 
     /**
@@ -46,6 +46,19 @@ class Article extends Document {
         $template = new Template($this->templateName($meta));
         $article = $this->getRenderable($meta, $content);
         return array($template, $article);
+    }
+
+    /**
+     * Get raw content
+     * @return String
+     */
+    public function rawContent()
+    {
+        if ($this->file->exists()) {
+            return file_get_contents($this->file->path());
+        } else {
+            return file_get_contents($this->errorFile->path());
+        }
     }
 
     /**

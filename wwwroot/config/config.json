@@ -8,6 +8,10 @@
             "folder": "app/templates"
           , "extension": ".html"
         }
+      , "rss": {
+          "folder": "app/templates"
+        , "extension": ".xml"
+      }
     }
   , "default_template": "article"
 }

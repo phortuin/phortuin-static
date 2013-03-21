@@ -1,6 +1,6 @@
 <?php
 
-class Template extends Document {
+class Template {
 
     /**
      * Template is responsible for retrieving the template in which content is rendered
@@ -10,7 +10,16 @@ class Template extends Document {
     {
         $this->name = $name;
         $this->file = new File($name, "template");
-        $this->errorFile = new File("404", "template");
     }
+
+    /**
+     * Get raw content
+     * @return String
+     */
+    public function rawContent()
+    {
+        return file_get_contents($this->file->path());
+    }
+
 
 }
