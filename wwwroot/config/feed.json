@@ -8,14 +8,16 @@
             "title": "The new retro"
           , "slug": "the-new-retro"
           , "description": "On the new visual style of independent games and why it's awesome."
+          , "intro": "While designing the site that is before you, I thought up the concept of having an 'aside' to each article. Usually, while writing or figuring out what to write, all kinds of thoughts come up that are literally asides."
           , "isoDate": "Thu, 21 Mar 2013 00:00:00 +0100"
           , "date": "March 21, 2013"
           , "image": "3000.png"
         },
         {
-            "title": "Another article"
+            "title": "Dynamic event binding in a Backbone view"
           , "slug": "the-new-retro"
           , "description": "Blah blah blah blah blah die fucking blah"
+          , "intro": "When reusing a common view in Backbone, you probably want to pass parameters for various uses. In this example, I say you have several navigation areas on your website. You use a common navigation view and pass a CSS selector to know where the clickable bits are."
           , "isoDate": "Thu, 21 Mar 2013 00:00:00 +0100"
           , "date": "March 19, 2013"
           , "image": "3000.png"
