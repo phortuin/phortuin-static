@@ -31,12 +31,33 @@ class Article {
      */
     private function parseContent()
     {
-        $contentParts = explode("\n\n", $this->rawContent());
-        $meta = json_decode(array_shift($contentParts), true);
-        $content = implode("\n\n", $contentParts);
+        list($meta, $content) = $this->getMetaAndContent();
         $template = new Template($this->templateName($meta));
         $article = $this->getRenderable($meta, $content);
         return array($template, $article);
+    }
+
+    /**
+     * Get meta info and content from article source
+     * @return Array
+     */
+    private function getMetaAndContent()
+    {
+        $contentParts = explode("\n\n", $this->rawContent());
+        $meta = json_decode(array_shift($contentParts), true);
+        $content = implode("\n\n", $contentParts);
+        return array($meta, $content);
+    }
+
+    /**
+     * Get properties (meta info) from article
+     * @return Array
+     */
+    public function getProperties() {
+        list($meta, $content) = $this->getMetaAndContent();
+        $meta["slug"] = $this->file->getFilename();
+        $meta["template"] = $this->templateName($meta);
+        return $meta;
     }
 
     /**
@@ -81,9 +102,7 @@ class Article {
         return array_merge($meta, 
             array(
                 "main" => $mainHTML,
-                "aside" => $asideHTML,
-                "slug" => $this->file->getFilename(),
-                "template" => $this->templateName($meta)
+                "aside" => $asideHTML
             )
         );
     }

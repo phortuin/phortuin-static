@@ -8,6 +8,15 @@ require_once "lib/vendor/markdown.php";
 require_once "lib/vendor/Mustache/Autoloader.php";
 Mustache_Autoloader::register();
 
+/**
+ * For printing easily readable stuff during dev/debug
+ */
+function pre($text) {
+    echo "<pre>";
+    print_r($text);
+    echo "</pre>";
+}
+
 if (array_key_exists("build", $_GET)) {
     $dir = dir("articles") or die ("no folder");
     $files = array();
@@ -19,14 +28,23 @@ if (array_key_exists("build", $_GET)) {
     }
     $dir->close();
 
+    $feed = new File("feed", "config");
+    $feedProperties = json_decode(file_get_contents($feed->path()), true);
+    $feedProperties["articles"] = array();
+
     foreach ($files as $file) {
         $file = str_replace(".markdown", "", $file);
         $request = new Request($file);
-        $article = new Article($request->route());
-        $handle = fopen("public/$file.html", "w");
-        fwrite($handle, $article->render());
-        echo "Wrote article: $file<br/>";
+        $article = new Article($request->getDocument());
+        $feedProperties["articles"][] = $article->getProperties();
+        // $handle = fopen("public/$file.html", "w");
+        // fwrite($handle, $article->render());
+        // echo "Wrote article: $file<br/>";
     }
+    
+    // build RSS based on feedproperties
+    // build index based on feedproperties
+    pre($feedProperties);
     echo "Finished.";
 } else {
     $request = new Request();
