@@ -4,9 +4,10 @@ class RSS {
 
     /**
      * RSS is responsible for retrieving and displaying the RSS feed
-     * @param String name
+     * @param $feed, Array with feed parameters
      */
-    public function __construct() {
+    public function __construct($feed = array()) {
+        $this->feed = $feed;
         $this->file = new File("rss", "rss");
     }
 
@@ -17,18 +18,7 @@ class RSS {
     public function render()
     {
         $mustache = new Mustache_Engine();
-        $feed = $this->getFeed();
-        return $mustache->render($this->rawContent(), $feed);
-    }
-
-    /**
-     * Get feed; a json file in config folder
-     * @return Array
-     */
-    private function getFeed()
-    {
-        $feed = new File("feed", "config");
-        return json_decode(file_get_contents($feed->path()));
+        return $mustache->render($this->rawContent(), $this->feed);
     }
 
     /**

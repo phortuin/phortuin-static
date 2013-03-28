@@ -29,7 +29,8 @@ if (array_key_exists("build", $_GET)) {
     $dir->close();
 
     $feed = new File("feed", "config");
-    $feedProperties = json_decode(file_get_contents($feed->path()), true);
+    $feedProperties = array();
+    $feedProperties["meta"] = json_decode(file_get_contents($feed->path()), true);
     $feedProperties["articles"] = array();
 
     foreach ($files as $file) {
@@ -44,6 +45,12 @@ if (array_key_exists("build", $_GET)) {
     
     // build RSS based on feedproperties
     // build index based on feedproperties
+
+    $rss = new RSS($feedProperties);
+
+    $handle = fopen("public/rss.xml", "w");
+    fwrite($handle, $rss->render());
+
     pre($feedProperties);
     echo "Finished.";
 } else {

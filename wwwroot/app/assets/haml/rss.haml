@@ -2,13 +2,13 @@
 %rss{ :version => "2.0", :"xmlns:atom" => "http://www.w3.org/2005/Atom", :"xmlns:media" => "http://search.yahoo.com/mrss/" }
     %channel
         %title
-            {{title}}
+            {{meta.title}}
         %link
-            {{url}}
+            {{meta.url}}
         %description
-            {{description}}
+            {{meta.description}}
         %language
-            {{language}}
+            {{meta.language}}
         %atom:link{ :href => "{{url}}", :rel => "self", :type => "application/rss+xml"}
         {{#articles}}
         %item
@@ -23,5 +23,7 @@
                     {{description}}
             %pubDate
                 {{isoDate}}
+            {{#image}}
             %media:content{ :url => "{{url}}content/images/{{image}}", :medium => "image" }
+            {{/image}}
         {{/articles}}

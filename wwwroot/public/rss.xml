@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>
+      Phortuin.nl
+    </title>
+    <link>
+      http://phortuin-static.dev/
+    </link>
+    <description>
+      The personal website of Anne Fortuin, front end developer at @mobypicture, living in Amsterdam
+    </description>
+    <language>
+      en
+    </language>
+    <atom:link href="" rel="self" type="application/rss+xml"></atom:link>
+    <item>
+      <title>
+        It's not here
+      </title>
+      <link>
+        404
+      </link>
+      <guid>
+        404
+      </guid>
+      <description>
+        <![CDATA[
+            
+        ]]>
+      </description>
+      <pubDate>
+        
+      </pubDate>
+    </item>
+    <item>
+      <title>
+        About
+      </title>
+      <link>
+        about
+      </link>
+      <guid>
+        about
+      </guid>
+      <description>
+        <![CDATA[
+            
+        ]]>
+      </description>
+      <pubDate>
+        
+      </pubDate>
+    </item>
+    <item>
+      <title>
+        Dynamic event binding in a Backbone View
+      </title>
+      <link>
+        dynamic-event-binding-in-a-backbone-view
+      </link>
+      <guid>
+        dynamic-event-binding-in-a-backbone-view
+      </guid>
+      <description>
+        <![CDATA[
+            
+        ]]>
+      </description>
+      <pubDate>
+        
+      </pubDate>
+    </item>
+    <item>
+      <title>
+        
+      </title>
+      <link>
+        films
+      </link>
+      <guid>
+        films
+      </guid>
+      <description>
+        <![CDATA[
+            
+        ]]>
+      </description>
+      <pubDate>
+        
+      </pubDate>
+    </item>
+    <item>
+      <title>
+        
+      </title>
+      <link>
+        games
+      </link>
+      <guid>
+        games
+      </guid>
+      <description>
+        <![CDATA[
+            
+        ]]>
+      </description>
+      <pubDate>
+        
+      </pubDate>
+    </item>
+    <item>
+      <title>
+        Phortuin
+      </title>
+      <link>
+        home
+      </link>
+      <guid>
+        home
+      </guid>
+      <description>
+        <![CDATA[
+            
+        ]]>
+      </description>
+      <pubDate>
+        
+      </pubDate>
+    </item>
+    <item>
+      <title>
+        
+      </title>
+      <link>
+        illustration
+      </link>
+      <guid>
+        illustration
+      </guid>
+      <description>
+        <![CDATA[
+            
+        ]]>
+      </description>
+      <pubDate>
+        
+      </pubDate>
+    </item>
+    <item>
+      <title>
+        The new retro
+      </title>
+      <link>
+        the-new-retro
+      </link>
+      <guid>
+        the-new-retro
+      </guid>
+      <description>
+        <![CDATA[
+            
+        ]]>
+      </description>
+      <pubDate>
+        
+      </pubDate>
+      <media:content medium="image" url="content/images/3000.png"></media:content>
+    </item>
+  </channel>
+</rss>
