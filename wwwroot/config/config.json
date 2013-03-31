@@ -1,7 +1,7 @@
 {
     "filetypes": {
         "article": {
-            "folder": "articles"
+            "folder": "tmp"
           , "extension": ".markdown"
           , "contentType": "text/html"
         }

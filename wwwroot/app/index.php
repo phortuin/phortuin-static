@@ -6,8 +6,9 @@ class Index {
      * Page is responsible for retrieving the article including meta data
      * @param String filename
      */
-    public function __construct()
+    public function __construct($feed = array())
     {
+        $this->feed = $feed;
         $this->file = new File("index", "template");
     }
 
@@ -29,9 +30,7 @@ class Index {
      */
     private function getArticles()
     {
-        $feed = new File("feed", "config");
-        $fullFeed = json_decode(file_get_contents($feed->path()), true);
-        return array("featured" => $fullFeed["articles"][0], "articles" => $fullFeed["articles"]);
+        return array("featured" => $this->feed["articles"][0], "articles" => $this->feed["articles"]);
     }
 
     /**

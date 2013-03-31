@@ -16,51 +16,13 @@
     <atom:link href="" rel="self" type="application/rss+xml"></atom:link>
     <item>
       <title>
-        It's not here
-      </title>
-      <link>
-        404
-      </link>
-      <guid>
-        404
-      </guid>
-      <description>
-        <![CDATA[
-            
-        ]]>
-      </description>
-      <pubDate>
-        
-      </pubDate>
-    </item>
-    <item>
-      <title>
-        About
-      </title>
-      <link>
-        about
-      </link>
-      <guid>
-        about
-      </guid>
-      <description>
-        <![CDATA[
-            
-        ]]>
-      </description>
-      <pubDate>
-        
-      </pubDate>
-    </item>
-    <item>
-      <title>
         Dynamic event binding in a Backbone View
       </title>
       <link>
-        dynamic-event-binding-in-a-backbone-view
+        http://phortuin-static.dev/dynamic-event-handling-in-a-backbone-view
       </link>
       <guid>
-        dynamic-event-binding-in-a-backbone-view
+        http://phortuin-static.dev/dynamic-event-handling-in-a-backbone-view
       </guid>
       <description>
         <![CDATA[
@@ -73,70 +35,13 @@
     </item>
     <item>
       <title>
-        
+        Marieke is lief &lt;3
       </title>
       <link>
-        films
+        http://phortuin-static.dev/marieke
       </link>
       <guid>
-        films
-      </guid>
-      <description>
-        <![CDATA[
-            
-        ]]>
-      </description>
-      <pubDate>
-        
-      </pubDate>
-    </item>
-    <item>
-      <title>
-        
-      </title>
-      <link>
-        games
-      </link>
-      <guid>
-        games
-      </guid>
-      <description>
-        <![CDATA[
-            
-        ]]>
-      </description>
-      <pubDate>
-        
-      </pubDate>
-    </item>
-    <item>
-      <title>
-        Phortuin
-      </title>
-      <link>
-        home
-      </link>
-      <guid>
-        home
-      </guid>
-      <description>
-        <![CDATA[
-            
-        ]]>
-      </description>
-      <pubDate>
-        
-      </pubDate>
-    </item>
-    <item>
-      <title>
-        
-      </title>
-      <link>
-        illustration
-      </link>
-      <guid>
-        illustration
+        http://phortuin-static.dev/marieke
       </guid>
       <description>
         <![CDATA[
@@ -152,10 +57,10 @@
         The new retro
       </title>
       <link>
-        the-new-retro
+        http://phortuin-static.dev/the-new-retro
       </link>
       <guid>
-        the-new-retro
+        http://phortuin-static.dev/the-new-retro
       </guid>
       <description>
         <![CDATA[

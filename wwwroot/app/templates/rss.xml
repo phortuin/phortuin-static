@@ -20,10 +20,10 @@
         {{title}}
       </title>
       <link>
-        {{url}}{{slug}}
+        {{meta.url}}{{slug}}
       </link>
       <guid>
-        {{url}}{{slug}}
+        {{meta.url}}{{slug}}
       </guid>
       <description>
         <![CDATA[
