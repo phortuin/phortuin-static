@@ -45,6 +45,7 @@ class Article {
     {
         $contentParts = explode("\n\n", $this->rawContent());
         $meta = json_decode(array_shift($contentParts), true);
+        $meta["date"] = date("M j, Y", strtotime($meta["date"]));
         $content = implode("\n\n", $contentParts);
         return array($meta, $content);
     }
@@ -57,6 +58,7 @@ class Article {
         list($meta, $content) = $this->getMetaAndContent();
         $meta["slug"] = $this->slug;
         $meta["template"] = $this->templateName($meta);
+        $meta["date"] = date("M j, Y", strtotime($meta["date"]));
         return $meta;
     }
 

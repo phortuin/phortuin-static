@@ -129,6 +129,7 @@ foreach($pages["body"]->contents as $file) {
 foreach ($feedProperties["articles"] as &$article)
 {
     $article["timestamp"] = strtotime($article["date"]);
+    $article["isotime"] = date("c", strtotime($article["date"]));
 }
 
 $sorter = new array_sorter($feedProperties["articles"], "timestamp", true);

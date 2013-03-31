@@ -31,7 +31,7 @@
         ]]>
       </description>
       <pubDate>
-        {{isoDate}}
+        {{isotime}}
       </pubDate>
       {{#image}}
       <media:content medium="image" url="{{url}}content/images/{{image}}"></media:content>
