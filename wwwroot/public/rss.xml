@@ -16,22 +16,23 @@
     <atom:link href="" rel="self" type="application/rss+xml"></atom:link>
     <item>
       <title>
-        Dynamic event binding in a Backbone View
+        The new retro
       </title>
       <link>
-        http://phortuin-static.dev/dynamic-event-handling-in-a-backbone-view
+        http://phortuin-static.dev/the-new-retro
       </link>
       <guid>
-        http://phortuin-static.dev/dynamic-event-handling-in-a-backbone-view
+        http://phortuin-static.dev/the-new-retro
       </guid>
       <description>
         <![CDATA[
-            
+            About the new retro look blabber die blab
         ]]>
       </description>
       <pubDate>
         
       </pubDate>
+      <media:content medium="image" url="content/images/3000.png"></media:content>
     </item>
     <item>
       <title>
@@ -54,13 +55,13 @@
     </item>
     <item>
       <title>
-        The new retro
+        Dynamic event binding in a Backbone View
       </title>
       <link>
-        http://phortuin-static.dev/the-new-retro
+        http://phortuin-static.dev/dynamic-event-handling-in-a-backbone-view
       </link>
       <guid>
-        http://phortuin-static.dev/the-new-retro
+        http://phortuin-static.dev/dynamic-event-handling-in-a-backbone-view
       </guid>
       <description>
         <![CDATA[
@@ -70,7 +71,6 @@
       <pubDate>
         
       </pubDate>
-      <media:content medium="image" url="content/images/3000.png"></media:content>
     </item>
   </channel>
 </rss>
