@@ -13,7 +13,7 @@
     <language>
       {{meta.language}}
     </language>
-    <atom:link href="{{url}}" rel="self" type="application/rss+xml"></atom:link>
+    <atom:link href="{{meta.url}}" rel="self" type="application/rss+xml"></atom:link>
     {{#articles}}
     <item>
       <title>

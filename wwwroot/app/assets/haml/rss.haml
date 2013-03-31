@@ -9,7 +9,7 @@
             {{meta.description}}
         %language
             {{meta.language}}
-        %atom:link{ :href => "{{url}}", :rel => "self", :type => "application/rss+xml"}
+        %atom:link{ :href => "{{meta.url}}", :rel => "self", :type => "application/rss+xml"}
         {{#articles}}
         %item
             %title
