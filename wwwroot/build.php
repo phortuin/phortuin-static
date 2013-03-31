@@ -91,19 +91,21 @@ $feedProperties = array();
 $feedProperties["meta"] = json_decode(file_get_contents($feed->path()), true);
 $feedProperties["articles"] = array();
 
+$validFiles = array("robots.txt", "humans.txt");
+
 $articles = $dropbox->metaData("articles");
 foreach($articles["body"]->contents as $file) {
     if (!$file->is_dir) {
         $fileName = basename($file->path);
         $slug = explode(".", $fileName);
         $slug = $slug[0];
-        $destinationPath = "tmp/$slug.markdown";
-        $file = $dropbox->getFile($file->path, $destinationPath);
+        $file = $dropbox->getFile($file->path);
         $request = new Request($slug);
-        $article = new Article($request->getDocument());
+        $article = new Article($request->getDocument(), $file);
         $feedProperties["articles"][] = $article->getProperties();
         $handle = fopen("public/$slug.html", "w");
         fwrite($handle, $article->render());
+        $validFiles[] = "$slug.html";
         $log[] = "Wrote article: $slug";
     }
 }
@@ -114,12 +116,12 @@ foreach($pages["body"]->contents as $file) {
         $fileName = basename($file->path);
         $slug = explode(".", $fileName);
         $slug = $slug[0];
-        $destinationPath = "tmp/$slug.markdown";
-        $file = $dropbox->getFile($file->path, $destinationPath);
+        $file = $dropbox->getFile($file->path);
         $request = new Request($slug);
-        $article = new Article($request->getDocument());
+        $article = new Article($request->getDocument(), $file);
         $handle = fopen("public/$slug.html", "w");
         fwrite($handle, $article->render());
+        $validFiles[] = "$slug.html";
         $log[] = "Wrote page: $slug";
     }
 }
@@ -139,11 +141,24 @@ $index = new Index($feedProperties);
 
 $handle = fopen("public/rss.xml", "w");
 fwrite($handle, $rss->render());
+$validFiles[] = "rss.xml";
 $log[] = "Wrote RSS";
 
 $handle = fopen("public/index.html", "w");
 fwrite($handle, $index->render());
+$validFiles[] = "index.html";
 $log[] = "Wrote index";
+
+// cleanup
+$handle = opendir("public");
+while(false !== ($file = readdir($handle))) {
+    if (is_dir("public/$file") === false) {
+        if (array_search($file, $validFiles) === false) {
+            $log[] = "Deleted $file";
+            @unlink("public/$file");
+        }
+    }
+}
 
 foreach ($log as $logLine) {
     echo "$logLine<br/>";

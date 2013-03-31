@@ -6,10 +6,10 @@ class Article {
      * Article is responsible for retrieving the article including meta data
      * @param String filename
      */
-    public function __construct($filename)
+    public function __construct($slug, $file)
     {
-        $this->file = new File($filename, "article");
-        $this->errorFile = new File("404", "page");
+        $this->slug = $slug;
+        $this->file = $file;
     }
 
     /**
@@ -55,7 +55,7 @@ class Article {
      */
     public function getProperties() {
         list($meta, $content) = $this->getMetaAndContent();
-        $meta["slug"] = $this->file->getFilename();
+        $meta["slug"] = $this->slug;
         $meta["template"] = $this->templateName($meta);
         return $meta;
     }
@@ -66,11 +66,7 @@ class Article {
      */
     public function rawContent()
     {
-        if ($this->file->exists()) {
-            return file_get_contents($this->file->path());
-        } else {
-            return file_get_contents($this->errorFile->path());
-        }
+        return $this->file["data"];
     }
 
     /**
