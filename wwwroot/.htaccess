@@ -1,6 +1,10 @@
 RewriteEngine on
 ErrorDocument 404 /404
 
+# Domain name
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+
 # Image content
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} /content
@@ -8,55 +12,30 @@ RewriteRule ^.+\.(jpg|jpeg|gif|png)$ /lib/responsive_images.php [L]
 
 # Assets (JS, CSS, images)
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_URI} /assets
-RewriteRule ^.+$ /public/$0 [L]
+RewriteCond %{REQUEST_URI} /assets/
+RewriteRule .* /public/$0 [L]
 
 # Files in root (robots.txt, favicon)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^.+\.(txt|ico)$ /public/$0 [L]
 
-# All other requests
-# OKAY SO
-# This cost me about 3 hours, here's some explanation for future generations.
-# Case 1: request is /my-shiny-article
-# The first condition checks whether the requested URI exists as a file in a certain format.
-# Does it match this file? /root/code/myproject/public/my-shiny-article.html
-# If so, rewrite the request to /public/my-shiny-article.html
-# This rule is chained [C] to the next condition (preventing the rules to start from the top)
-# Does the request_uri start with /public? No, it doesn't; the request was /my-shiny-article
-# So, the file is displayed.
-#
-# Case 2. request is /public/my-shiny-article.html
-# Does it match /root/code/myproject/public/public/my-shiny-article.html.html? 
-# No it doesn't.
-# Does it match ^/public? Yes, it does. The request will be rewritten as /my-shiny-article.
-# Two things happen: the rules will run from the top AND because of the R=301, the URL will
-# be rewritten; nice for users, nice for search engines. 
-# So, case 2 has now been rewritten to case 1.
-#
-# Case 3. request is /blah
-# This file doesn't exist in the /root/code/myproject/public/ folder
-# Also, it doesn't match the ^/public condition. So, it falls through all rules, resulting in a 404
-# And, see the ErrorDocument directive: this will request the 404 page, which does exist.
-#
-# Case 4. request is /
-# There also isn't a /root/code/myproject/public/.html file, and it doesn't match the ^/public condition
-# But it does match the final rewriterule: ^$, meaning an empty string. This is our homepage.
-# 
-# Finally, we also redirect any request matching public/? to the homepage.
-#
-# Note, that without the [C] flag, rules would go from the top and request would be /public/my-shiny-article.html, 
-# matching the second condition resulting in an endless loop.
-RewriteCond %{DOCUMENT_ROOT}/public/%{REQUEST_URI}.html -f
-RewriteRule ^.*$ /public/$0.html [L,C]
-RewriteCond %{REQUEST_URI} ^/public
-RewriteRule ^public/(.+).html$ /$1 [R=301,L]
+# Rewrites for RSS and root (index)
 RewriteRule ^rss(.xml)?$ /public/rss.xml [L,C]
 RewriteRule ^public/rss.xml$ /rss [R=301,L]
 RewriteRule ^$ /public/index.html [L]
 RewriteRule ^public/?$ / [R=301,L]
 
-# All other requests
-# RewriteCond %{REQUEST_FILENAME} !-f
-# RewriteCond %{REQUEST_FILENAME} !-d
-# RewriteRule . /index.php [L]
+# If request is not an existing file and doesnt start with /public
+# rewrite to a hopefully existing html page in public folder
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !^/public
+RewriteRule (.*) public/$0.html [L]
+
+# Lots of work into getting this one. Finally asked around on Serverfault
+# Source: http://serverfault.com/questions/497064/can-mod-rewrite-distinguish-between-user-request-and-internal-redirect/497179?noredirect=1#497179
+# Thanks to the domain name redirect, I also figured out you can use the RewriteCond
+# match in RewriteRule replace, using %n instead of $n
+# Source: http://support.open-realty.org/showthread.php?27163-.htaccess-rewrite-rules-for-URL-with-or-without-quot-www-quot
+# The only confusing thing is that /public/doesnt-exist.html will 301 to /doesnt-exist and then show the 404 page
+RewriteCond %{THE_REQUEST} GET\ /public/(.+)\.html
+RewriteRule ^ /%1 [R=301,L]
