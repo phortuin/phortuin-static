@@ -1,7 +1,4 @@
 <!DOCTYPE html>
-<!--[if IE 7]> <html class="no-js ie7" lang="en"> <![endif]-->
-<!--[if IE 8]> <html class="no-js ie8" lang="en"> <![endif]-->
-<!--[if (gt IE 8)]><!--> <html lang="en" class="no-js"><!--[endif]-->
 <head>
   <title>Marieke is lief &lt;3</title>
   <meta charset="utf-8">
@@ -16,10 +13,13 @@
   <script src="/assets/js/header.min.js" type="text/javascript"></script>
 </head>
 <body class="language-javascript ">
+  <div class="cover" style="background-image: url('/content/images/');">
+    <div class="overlay"></div>
+  </div>
   <div class="container">
     <header>
       <div class="topbar">
-        <h1 class="logo">
+        <h1>
           <a href="/">
             Phortuin
           </a>
@@ -29,16 +29,12 @@
         </h2>
         <nav>
           <ol>
-            <li>
-              <a href="/">
-                Articles
-              </a>
-            </li>
-            <li>
-              <a href="/illustration">
-                illustration
-              </a>
-            </li>
+            <!-- %li -->
+            <!-- %a{ :href => "/" } -->
+            <!-- Articles -->
+            <!-- %li -->
+            <!-- %a{ :href => "/illustration" } -->
+            <!-- illustration -->
             <li>
               <a href="/about">
                 About
@@ -55,28 +51,13 @@
           Marieke is lief &lt;3
         </a>
       </h1>
-      <p>
-        <em class="date">
-          Feb 1, 2013
-        </em>
+      <p class="date">
+        Feb 1, 2013
       </p>
       <p>Marieke is heel er glief!!</p>
 
-      <!--  -->
-      <!-- .footer -->
-      <!-- %p -->
-      <!-- %a{ :href => "http://phortuin.nl/", :class => "ph" } -->
-      <!-- ph -->
-      <!-- Feb 1, 2013 -->
-      <!--  -->
     </article>
-    <aside>
-      <div class="inner">
-        
-
-      </div>
-    </aside>
-    <div class="disclaimer">
+    <footer>
       <p class="social">
         <a class="icon-twitter" href="http://twitter.com/phortuin"></a>
         <a class="icon-linkedin" href="http://linkedin.com/in/phortuin"></a>
@@ -87,8 +68,7 @@
         <a href="http://creativecommons.org/licenses/by/3.0/deed">CC BY</a>
         Anne Fortuin, 2013
       </p>
-    </div>
+    </footer>
   </div>
   <script src="/assets/js/vendor/prism.js" type="text/javascript"></script>
 </body>
-</html>

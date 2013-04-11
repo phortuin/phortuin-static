@@ -1,24 +1,19 @@
 <div class="content">
   <article class="index">
-    {{#featured}}
-    <div class="featured">
-      <figure>
-        <a href="/{{featured.slug}}">
-          <img alt="{{featured.title}}" src="/content/images/{{featured.image}}">
-        </a>
-      </figure>
+    {{#hero}}
+    <div class="hero">
       <h1>
-        <a href="/{{featured.slug}}">
-          {{featured.title}}
+        <a href="/{{hero.slug}}">
+          {{hero.title}}
         </a>
       </h1>
       <p>
-        {{featured.description}}
-        <em>
-          Posted {{featured.date}}
-        </em>
+        {{hero.description}}
       </p>
-      {{/featured}}
+      <p class="date">
+        Posted {{hero.date}}
+      </p>
+      {{/hero}}
     </div>
     <h2>Recommended reading</h2>
     {{#articles}}
@@ -27,10 +22,10 @@
         {{title}}
       </a>
     </h3>
+    <p class="date">
+      Posted {{date}}
+    </p>
     <p>
-      <em>
-        Posted {{date}}
-      </em>
       {{intro}}
     </p>
     {{/articles}}

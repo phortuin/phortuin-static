@@ -1,18 +1,15 @@
 .content
   %article.index
-    {{#featured}}
-    .featured
-      %figure
-        %a{ :href => "/{{featured.slug}}" }
-          %img{ :src => "/content/images/{{featured.image}}", :alt => "{{featured.title}}" }
+    {{#hero}}
+    .hero
       %h1
-        %a{ :href => "/{{featured.slug}}" }
-          {{featured.title}}
+        %a{ :href => "/{{hero.slug}}" }
+          {{hero.title}}
       %p
-        {{featured.description}}
-        %em
-          Posted {{featured.date}}
-      {{/featured}}
+        {{hero.description}}
+      %p.date
+        Posted {{hero.date}}
+      {{/hero}}
 
     %h2 Recommended reading
 
@@ -20,8 +17,8 @@
     %h3
       %a{ :href => "/{{slug}}" }
         {{title}}
+    %p.date
+      Posted {{date}}
     %p
-      %em
-        Posted {{date}}
       {{intro}}
     {{/articles}}

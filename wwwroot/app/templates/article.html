@@ -1,9 +1,4 @@
 <article>
-  {{#image}}
-  <figure>
-    <img alt="{{image}}" src="/content/images/{{image}}">
-  </figure>
-  {{/image}}
   {{#title}}
   <h1>
     <a href="{{slug}}">
@@ -11,17 +6,8 @@
     </a>
   </h1>
   {{/title}}
-  <p>
-    <em class="date">
-      {{date}}
-    </em>
+  <p class="date">
+    {{date}}
   </p>
   {{{main}}}
-  <!-- {{#date}} -->
-  <!-- .footer -->
-  <!-- %p -->
-  <!-- %a{ :href => "http://phortuin.nl/{{slug}}", :class => "ph" } -->
-  <!-- ph -->
-  <!-- {{date}} -->
-  <!-- {{/date}} -->
 </article>

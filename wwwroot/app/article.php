@@ -94,13 +94,10 @@ class Article {
      */
     private function getRenderable($meta, $content)
     {
-        list($main, $aside) = explode("---", $content);
-        $mainHTML = markdown($main);
-        $asideHTML = markdown($aside);
+        $mainHTML = markdown($content);
         return array_merge($meta, 
             array(
                 "main" => $mainHTML,
-                "aside" => $asideHTML
             )
         );
     }

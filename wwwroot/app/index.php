@@ -30,8 +30,8 @@ class Index {
      */
     private function getArticles()
     {
-        $featured = array_shift($this->feed["articles"]);
-        return array("featured" => $featured, "articles" => $this->feed["articles"]);
+        $hero = array_shift($this->feed["articles"]);
+        return array("hero" => $hero, "articles" => $this->feed["articles"]);
     }
 
     /**

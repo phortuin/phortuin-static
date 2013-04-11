@@ -1,8 +1,4 @@
 !!!
-/[if IE 7] <html class="no-js ie7" lang="en">
-/[if IE 8] <html class="no-js ie8" lang="en">
-<!--[if (gt IE 8)]><!--> <html lang="en" class="no-js"><!--[endif]-->
-
 %head
   %title {{title}} 
   %meta{ :charset => "utf-8" }
@@ -17,23 +13,26 @@
 
 %body{ :class => "language-javascript {{template}}" }
 
-  .container
+  .cover{ :style => "background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');" }
+    .overlay
 
+  .container
+  
     %header
       .topbar
-        %h1.logo
+        %h1
           %a{ :href => "/" }
             Phortuin
         %h2
           The personal website of Anne Fortuin
         %nav
           %ol
-            %li
-              %a{ :href => "/" }
-                Articles
-            %li
-              %a{ :href => "/illustration" }
-                illustration
+            / %li
+            /   %a{ :href => "/" }
+            /     Articles
+            / %li
+            /   %a{ :href => "/illustration" }
+            /     illustration
             %li
               %a{ :href => "/about" }
                 About
@@ -41,13 +40,7 @@
 
     {{> template}}
 
-    {{#aside}}
-    %aside
-      .inner
-        {{{aside}}}
-    {{/aside}}
-
-    .disclaimer
+    %footer
       %p.social
         %a{ :class => "icon-twitter", :href => "http://twitter.com/phortuin" }
         %a{ :class => "icon-linkedin", :href => "http://linkedin.com/in/phortuin" }
@@ -59,6 +52,3 @@
         Anne Fortuin, 2013
 
   %script{ :src => "/assets/js/vendor/prism.js", :type => "text/javascript" }
-
-
-</html>

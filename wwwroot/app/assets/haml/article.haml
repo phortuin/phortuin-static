@@ -1,25 +1,11 @@
 %article
-  {{#image}}
-  %figure
-    %img{ :src => "/content/images/{{image}}", :alt => "{{image}}" }
-  {{/image}}
-
   {{#title}}
   %h1
     %a{ :href => "{{slug}}" }
       {{title}}
   {{/title}}
 
-  %p
-    %em.date
-      {{date}}
+  %p.date
+    {{date}}
 
   {{{main}}}
-
-  / {{#date}}
-  / .footer
-  /   %p
-  /     %a{ :href => "http://phortuin.nl/{{slug}}", :class => "ph" }
-  /       ph
-  /     {{date}}
-  / {{/date}}

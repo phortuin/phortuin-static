@@ -18,113 +18,83 @@
 .transition(@speed: 0.1) { -webkit-transition: all ~"@{speed}s" ease-in; -o-transition: all ~"@{speed}s" ease-in; -moz-transition: all ~"@{speed}s" ease-in; -ms-transition: all ~"@{speed}s" ease-in; -kthtml-transition: all ~"@{speed}s" ease-in; transition: all ~"@{speed}s" ease-in; }
 .rounded (@radius: 0.4em) { border-radius: @radius; -webkit-border-radius: @radius; -moz-border-radius: @radius; }
 .rotate(@degrees: 2deg) { transform:rotate(@degrees); -ms-transform:rotate(@degrees); -moz-transform:rotate(@degrees); -webkit-transform:rotate(@degrees); -o-transform:rotate(@degrees); }
+.font-heavy { font-family: "PlutoSansHeavy", sans-serif; }
+.font-bold { font-family: "PlutoSansCondBold", sans-serif; }
+.font-regular { font-family: "PlutoSansCondRegular", sans-serif; }
+.font-light { font-family: "PlutoSansCondLight", sans-serif; }
+* { font-weight: normal; }
 
 article, aside, details, figcaption, figure, footer, header, hgroup, nav, section { display: block; }
 audio, canvas, video { display: inline-block; *display: inline; *zoom: 1; }
 audio:not([controls]) { display: none; }
 [hidden] { display: none; }
 
-html { font-size: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; overflow-y: scroll; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
 body, html { margin: 0; }
-body { font: normal 1em/1.5em "PlutoSansCondLight"; color: @black; background: @white; overflow-x: hidden; }
-h1, h2, h3 { margin: 0; margin: 0;
+body { font-weight: normal; font-size: 1em; line-height: 1.5em; .font-light; color: @black; background: @white; }
+h1, h2, h3 { margin: 0; margin: 0; line-height: 1.5em; 
   a { text-decoration: none; }
 }
 h1 { text-transform: uppercase; }
-h1 { font: normal 2em/1.5em "PlutoSansHeavy"; color: @teal; }
-h2 { font: normal 1.5em/1.5em "PlutoSansCondBold"; }
-h3 { font: normal 1em/1.5em "PlutoSansCondRegular"; }
+h1 { font-size: 2em; .font-heavy; color: @teal; }
+h2 { font-size: 1.5em; .font-bold; }
+h3 { font-size: 1em; .font-regular; }
 a { color: @teal; }
-p { margin: 0 0 1em; font-size: 1.25em; line-height: 1.5em; }
+p { margin: 0 0 1em; line-height: 1.5em; }
 figure { margin: 0; padding: 0; border: none; }
 img { display: block; }
 em, strong { font-weight: normal; font-style: normal; }
 strong { color: @black; }
+pre+p { margin-top: 1em; }
 
 .container { width: 52em; margin: 0 auto; padding: 0 2em; position: relative; }
+.cover { position: absolute; width: 100%; height: 40em; background-position: center top; background-color: @teal; background-repeat: no-repeat; background-size: cover; }
+.overlay { box-shadow: inset 0 -14em 16rem 1rem rgba(0,0,0,0.7); width: 100%; height: 100%; }
+.hero { padding-top: 14em; padding-bottom: 6em;
+  h1 { margin-bottom: 0; font-size: 2.5em; padding-top: 0.25em; }
+  h2 { color: @white; padding: 0; margin: 0; text-align: center; }
+  p { font-size: 1.25em; text-align: center; color: @white; margin: 0; .font-regular;
+    &.date { color: @white; }
+  }
+}
+.topbar { position: relative; padding: 0.125rem 1.5rem; margin: 0 -1.5rem 0; background: @black; }
 
-.container:before, .clearfix:before, .container:after, .clearfix:after { content: ""; display: table; }
-.container:after, .clearfix:after { clear: both; }
-.container, .clearfix { *zoom: 1; }
-
-header { background: @teal; padding: 1.5rem 9999em 2.5rem; margin: 0 -9999em; 
-  .topbar { background: @black; padding: 0.125rem 1.5rem; margin: 0 -1.5rem 0; position: relative; }
-  h1 { margin: 0; padding: 1rem 0 0; 
+header { padding: 1.5rem 0 2.5rem; 
+  h1 { margin: 0; padding: 1rem 0 0; line-height: 1em;
     a { color: @white; }
   }
-  h2 { font: normal 1em/1em "PlutoSansCondRegular"; color: @white; padding: 0.25rem 0 1rem; margin: 0; }
-  ol, ul { list-style: none; margin: 0; padding: 1rem 0 0; }
+  h2 { padding: 0.25rem 0 1rem; margin: 0; .font-regular; font-size: 1em; line-height: 1em; color: @white; }
   nav { position: absolute; right: 2rem; bottom: 1rem; }
-  li { float: left; padding-left: 1em;
+  ol, ul { list-style: none; margin: 0; padding: 1rem 0 0; }
+  li { float: left; padding-left: 1rem;
     &:first-child { padding-left: 0; }
-    a { display: block; .transition; text-decoration: none; text-transform: uppercase; font-family: "PlutoSansHeavy"; color: @white; line-height: 1.25em;
+    a { display: block; .transition; text-decoration: none; text-transform: uppercase; .font-heavy; color: @white; line-height: 1.25em;
       &:hover { color: @teal; }
     }
   }
   .arrow { position: absolute; left: 50%; margin-left: -2.5rem; width: 5rem; height: 2.5rem; background: url("/assets/images/arrow.png") left top no-repeat; }
 }
 
-.ph { .transition; display: inline-block; padding: 0.75em 0.5em 0.5em; color: @white; background-color: @darkgrey; text-decoration: none; font-family: "PlutoSansHeavy"; 
-  &:hover { background-color: @teal; }
-}
-.logo { line-height: 1em; }
-
-blockquote { border-left: 0.5em solid #ddd; padding-left: 1em; color: #777; }
-
-article { font-size: 1.25em; padding: 0; margin: 0 auto 2em;
-  h1+p, figure+p { margin-top: 2em; }
-  figure { margin: 0 -9999em; padding: 2em 9999em 1em; 
-    img { margin: 0 auto; display: block; height: 20em; }
-  }
-  h1, figure, .featured { background: @teal; }
-  h1 { font-size: 3em; text-align: center; padding: 0.5em 9999em; margin: 0 -9999em; line-height: 1.2em; 
-        text-shadow: -0.125em 0.125em rgba(255,24,0,0.3), 0.125em -0.125em rgba(0,255,176,0.5); color: @white;
+article { font-size: 1.25em; padding: 0; margin: 0 auto 2rem;
+  h1+p, figure+p { margin-top: 2rem; }
+  h1 { margin: 0; padding-top: 24.5rem; padding-bottom: 1.5rem; font-size: 3em; text-align: center; line-height: 1.2em; text-shadow: -0.125em 0.125em rgba(255,24,0,0.3), 0.125em -0.125em rgba(0,255,176,0.5); color: @white;
     a { color: @white; }
   }
-  .footer { font-family: "PlutoSansCondLight"; text-transform: uppercase; font-size: 0.8em; color: @grey;
-    .ph { line-height: 1.1em; margin-right: 0.5em; background: @heavysmoke; }
-    p { margin: 2em 0 0 0; }
+  h2 { margin-bottom: 1rem; font-size: 1em; line-height: 1.5em; .font-regular; text-transform: uppercase; color: @grey; }
+  p.date { text-transform: uppercase; color: @grey; }
+  &.index {
+    p.date { display: block; font-size: 0.8375em; margin: 0; }
+    .hero p.date { font-size: 1em; }
   }
-  .images { margin-left: -1.5em; 
-    figure { .rounded; .transition(0.05); float: left; margin-left: 1.5em; padding: 0.5em; border: 1px solid @grey;
-      &:hover { .shadow; .transition(0.1); }
-      img { width: 13.875em; height: 13.875em; }
-      figcaption { font-family: "PlutoSansCondLight"; padding-top: 0.7em; line-height: 1.3em; font-size: 0.8em; text-transform: uppercase; }
-    }
-  }
-  &.index { 
-    .featured { padding: 0 9999em 1em; margin: 0 -9999em 2em;
-      img { height: 12em; }
-      h1 { margin-bottom: 0; font-size: 2.5em; padding-top: 0.25em; }
-      p { font-size: 1.25em; text-align: center; color: @white; margin-top: 0; font-family: "PlutoSansCondRegular"; 
-        em { color: @white; font-size: 0.8em; }
-      }
-      h2 { color: @white; padding: 0; margin: 0; text-align: center; }
-    }
-
-    h2 { margin: 0 0 1em; font: 1em/1.5em "PlutoSansCondRegular"; text-transform: uppercase; color: @grey; }
-    p { font-size: 1em; font-family: "PlutoSansCondLight"; }
-  }
-  &.index p em, p em.date { display: block; font-size: 0.8375em; text-transform: uppercase; color: @grey; }
 }
 
-aside { display: none; font-family: "PlutoSansCondLight"; color: @black; background: @yellow; padding: 1em 9999em; margin: 0 -9999em;
-  .inner { }
-}
-
-.disclaimer { padding: 3rem 2rem 1rem; margin: 0 -2rem 1.5rem; background: @smoke; font-family: "PlutoSansCondLight"; font-size: 0.8em;
+footer { padding: 3rem 2rem 1rem; margin: 0 -2rem 1.5rem; background: @smoke; .font-light;
   p { margin: 0; color: @grey; 
     a { text-decoration: none; .transition; 
       &:hover { color: @black; }
     }
   }
-  p.social { float: right; font-size: 1.5em; 
-    a { display: inline-block; padding-left: 0.5rem;  
-      
-    }
+  .social { float: right; font-size: 1.25em; 
+    a { display: inline-block; padding-left: 0.5rem; }
   }
-
 }
-
-
-pre+p { margin-top: 1em; }

@@ -55,8 +55,3 @@ RewriteRule ^rss(.xml)?$ /public/rss.xml [L,C]
 RewriteRule ^public/rss.xml$ /rss [R=301,L]
 RewriteRule ^$ /public/index.html [L]
 RewriteRule ^public/?$ / [R=301,L]
-
-# All other requests
-# RewriteCond %{REQUEST_FILENAME} !-f
-# RewriteCond %{REQUEST_FILENAME} !-d
-# RewriteRule . /index.php [L]
