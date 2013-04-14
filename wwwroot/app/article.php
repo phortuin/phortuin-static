@@ -98,6 +98,7 @@ class Article {
         return array_merge($meta, 
             array(
                 "main" => $mainHTML,
+                "template" => "article"
             )
         );
     }

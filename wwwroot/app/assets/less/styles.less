@@ -48,8 +48,9 @@ strong { color: @black; }
 pre+p { margin-top: 1em; }
 
 .container { width: 52em; margin: 0 auto; padding: 0 2em; position: relative; }
-.cover { position: absolute; width: 100%; height: 40em; background-position: center top; background-color: @teal; background-repeat: no-repeat; background-size: cover; }
-.overlay { box-shadow: inset 0 -14em 16rem 1rem rgba(0,0,0,0.7); width: 100%; height: 100%; }
+.cover { position: absolute; width: 100%; height: 40em; background-position: center center; background-color: @teal; background-repeat: no-repeat; background-size: cover; }
+.overlay { box-shadow: inset 0 -4rem 16rem 14rem #0ac; -moz-box-shadow: inset 0 -4rem 16rem 14rem #0ac; -webkit-box-shadow: inset 0 -4rem 16rem 14rem #0ac; width: 100%; height: 100%; }
+body.article .overlay { display: none; }
 .hero { padding-top: 17.5rem; padding-bottom: 7.5rem;
   h1 { margin-bottom: 0; font-size: 2.5em; padding-top: 0.625rem; }
   h2 { color: @white; padding: 0; margin: 0; text-align: center; }
@@ -81,7 +82,7 @@ article { font-size: 1.25em; padding: 0; margin: 0 auto 2rem;
     a { color: @white; }
   }
   h2 { margin-bottom: 1rem; font-size: 1em; line-height: 1.5em; .font-regular; text-transform: uppercase; color: @grey; }
-  p.date { text-transform: uppercase; color: @grey; }
+  p.date { text-transform: uppercase; color: @grey; .font-regular;}
   &.index {
     p.date { display: block; font-size: 0.8375em; margin: 0; }
     .hero p.date { font-size: 1em; }
