@@ -16,6 +16,26 @@
     <atom:link href="http://phortuin-static.dev/" rel="self" type="application/rss+xml"></atom:link>
     <item>
       <title>
+        Style over content
+      </title>
+      <link>
+        http://phortuin-static.dev/style-over-content
+      </link>
+      <guid>
+        http://phortuin-static.dev/style-over-content
+      </guid>
+      <description>
+        <![CDATA[
+            Sometimes content needs style to get better.
+        ]]>
+      </description>
+      <pubDate>
+        2013-04-14T00:00:00+02:00
+      </pubDate>
+      <media:content medium="image" url="content/images/style.png"></media:content>
+    </item>
+    <item>
+      <title>
         The new retro
       </title>
       <link>
@@ -33,44 +53,6 @@
         2013-03-31T00:00:00+01:00
       </pubDate>
       <media:content medium="image" url="content/images/3000.png"></media:content>
-    </item>
-    <item>
-      <title>
-        Marieke is lief &lt;3
-      </title>
-      <link>
-        http://phortuin-static.dev/marieke
-      </link>
-      <guid>
-        http://phortuin-static.dev/marieke
-      </guid>
-      <description>
-        <![CDATA[
-            
-        ]]>
-      </description>
-      <pubDate>
-        2013-02-01T00:00:00+01:00
-      </pubDate>
-    </item>
-    <item>
-      <title>
-        Dynamic event binding in a Backbone View
-      </title>
-      <link>
-        http://phortuin-static.dev/dynamic-event-handling-in-a-backbone-view
-      </link>
-      <guid>
-        http://phortuin-static.dev/dynamic-event-handling-in-a-backbone-view
-      </guid>
-      <description>
-        <![CDATA[
-            A highly customisable application can prevent greatly from dynamic event handling
-        ]]>
-      </description>
-      <pubDate>
-        2013-01-01T00:00:00+01:00
-      </pubDate>
     </item>
   </channel>
 </rss>
