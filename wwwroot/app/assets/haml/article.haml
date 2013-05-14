@@ -9,3 +9,10 @@
     {{date}}
 
   {{{main}}}
+
+  {{#imageCredits}}
+  %p.credits
+    Image credits: 
+    %a{ :href => "{{imageSource}}" }
+      {{{imageCredits}}}
+  {{/imageCredits}}

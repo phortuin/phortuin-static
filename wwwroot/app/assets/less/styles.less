@@ -22,7 +22,7 @@
 .font-bold { font-family: "PlutoSansCondBold", sans-serif; }
 .font-regular { font-family: "PlutoSansCondRegular", sans-serif; }
 .font-light { font-family: "PlutoSansCondLight", sans-serif; }
-* { font-weight: normal; }
+h1, h2, h3, h4, h5, h6, strong, b { font-weight: normal; }
 
 article, aside, details, figcaption, figure, footer, header, hgroup, nav, section { display: block; }
 audio, canvas, video { display: inline-block; *display: inline; *zoom: 1; }
@@ -82,11 +82,12 @@ article { font-size: 1.25em; padding: 0; margin: 0 auto 2rem;
     a { color: @white; }
   }
   h2 { margin-bottom: 1rem; font-size: 1em; line-height: 1.5em; .font-regular; text-transform: uppercase; color: @grey; }
-  p.date { text-transform: uppercase; color: @grey; .font-regular;}
+  .date { text-transform: uppercase; color: @grey; .font-regular;}
   &.index {
-    p.date { display: block; font-size: 0.8375em; margin: 0; }
-    .hero p.date { font-size: 1em; }
+    .date { display: block; font-size: 0.8375em; margin: 0; }
+    .hero .date { font-size: 1em; }
   }
+  .credits { font-size: 0.8em; color: @grey; }
 }
 
 footer { padding: 3rem 2rem 1rem; margin: 0 -2rem 1.5rem; background: @smoke; .font-light;
