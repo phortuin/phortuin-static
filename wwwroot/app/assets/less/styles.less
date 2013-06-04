@@ -4,11 +4,12 @@
 @black: #333;
 @white: #fff;
 @smoke: #eee;
-@heavysmoke: #bbb; 
+@heavysmoke: #bbb;
 @teal: #0ac;
 @yellow: #ffb000;
 @red: #ff1800;
-@grey: #999;
+@grey: #888;
+@greyonsmoke: #999;
 @darkgrey: #555;
 
 .background(@image, @repeat: no-repeat) { background: transparent url("../images/@{image}") center center @repeat; }
@@ -22,6 +23,7 @@
 .font-bold { font-family: "PlutoSansCondBold", sans-serif; }
 .font-regular { font-family: "PlutoSansCondRegular", sans-serif; }
 .font-light { font-family: "PlutoSansCondLight", sans-serif; }
+.font-serif { font-family: "PT Serif", serif; }
 h1, h2, h3, h4, h5, h6, strong, b { font-weight: normal; }
 
 article, aside, details, figcaption, figure, footer, header, hgroup, nav, section { display: block; }
@@ -31,8 +33,8 @@ audio:not([controls]) { display: none; }
 
 html { font-size: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
 body, html { margin: 0; }
-body { font-weight: normal; font-size: 1em; line-height: 1.5em; .font-light; color: @black; background: @white; }
-h1, h2, h3 { margin: 0; margin: 0; line-height: 1.5em; 
+body { font-weight: normal; font-size: 1em; line-height: 1.5em; .font-regular; color: @black; background: @white; }
+h1, h2, h3 { margin: 0; margin: 0; line-height: 1.5em;
   a { text-decoration: none; }
 }
 h1 { text-transform: uppercase; }
@@ -40,7 +42,7 @@ h1 { font-size: 2em; .font-heavy; color: @teal; }
 h2 { font-size: 1.5em; .font-bold; }
 h3 { font-size: 1em; .font-regular; }
 a { color: @teal; }
-p { margin: 0 0 1em; line-height: 1.5em; }
+p { margin: 0 0 1em; line-height: 1.6875em; }
 figure { margin: 0; padding: 0; border: none; }
 img { display: block; }
 em, strong { font-weight: normal; font-style: normal; }
@@ -60,7 +62,7 @@ body.article .overlay { display: none; }
 }
 .topbar { position: relative; padding: 0.125rem 1.5rem; margin: 0 -1.5rem 0; background: @black; }
 
-header { padding: 1.5rem 0 2.5rem; 
+header { padding: 1.5rem 0 2.5rem;
   h1 { margin: 0; padding: 1rem 0 0; line-height: 1em;
     a { color: @white; }
   }
@@ -77,26 +79,30 @@ header { padding: 1.5rem 0 2.5rem;
 }
 
 article { font-size: 1.25em; padding: 0; margin: 0 auto 2rem;
-  h1+p, figure+p { margin-top: 2rem; }
-  h1 { margin: 0; padding-top: 24.5rem; padding-bottom: 1.5rem; font-size: 3em; text-align: center; line-height: 1.2em; text-shadow: -0.125em 0.125em rgba(255,24,0,0.3), 0.125em -0.125em rgba(0,255,176,0.5); color: @white;
-    a { color: @white; }
-  }
+  p { .font-serif; }
+  p.description { font-style: italic; font-size: 1.25em; color: #08a; }
+  figure+p { margin-top: 2rem; }
+  .main { padding: 1.5rem 0; }
+  h1 { margin: 0; padding-top: 34rem; line-height: 1em; font-size: 2.5em; }
   h2 { margin-bottom: 1rem; font-size: 1em; line-height: 1.5em; .font-regular; text-transform: uppercase; color: @grey; }
-  .date { text-transform: uppercase; color: @grey; .font-regular;}
   &.index {
+    h1 { padding-bottom: 1.5rem; font-size: 3em; text-align: center; line-height: 1.2em; text-shadow: -0.125em 0.125em rgba(255,24,0,0.3), 0.125em -0.125em rgba(0,255,176,0.5);
+        a { color: @white; }
+    }
     .date { display: block; font-size: 0.8375em; margin: 0; }
     .hero .date { font-size: 1em; }
   }
-  .credits { font-size: 0.8em; color: @grey; }
+  .credits, .date { font-size: 0.8em; color: @grey; .font-light; }
+  .credits { margin-bottom: 0; }
 }
 
 footer { padding: 3rem 2rem 1rem; margin: 0 -2rem 1.5rem; background: @smoke; .font-light;
-  p { margin: 0; color: @grey; 
-    a { text-decoration: none; .transition; 
+  p { margin: 0; color: @greyonsmoke;
+    a { text-decoration: none; .transition;
       &:hover { color: @black; }
     }
   }
-  .social { float: right; font-size: 1.25em; 
+  .social { float: right; font-size: 1.25em;
     a { display: inline-block; padding-left: 0.5rem; }
   }
 }

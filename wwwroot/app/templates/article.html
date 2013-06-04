@@ -6,10 +6,12 @@
     </a>
   </h1>
   {{/title}}
-  <p class="date">
-    {{date}}
+  <p class="description">
+    {{description}}
   </p>
-  {{{main}}}
+  <div class="main">
+    {{{main}}}
+  </div>
   {{#imageCredits}}
   <p class="credits">
     Image credits:
@@ -18,4 +20,7 @@
     </a>
   </p>
   {{/imageCredits}}
+  <p class="date">
+    Published on {{date}}
+  </p>
 </article>

@@ -5,14 +5,18 @@
       {{title}}
   {{/title}}
 
-  %p.date
-    {{date}}
+  %p.description
+    {{description}}
 
-  {{{main}}}
+  .main
+    {{{main}}}
 
   {{#imageCredits}}
   %p.credits
-    Image credits: 
+    Image credits:
     %a{ :href => "{{imageSource}}" }
       {{{imageCredits}}}
   {{/imageCredits}}
+
+  %p.date
+    Published on {{date}}
