@@ -1,22 +1,31 @@
 %article
-  {{#title}}
-  %h1
-    %a{ :href => "{{slug}}" }
-      {{title}}
-  {{/title}}
+  %header{ :style => "background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');" }
 
-  %p.description
-    {{description}}
+  .content.container
+    {{#title}}
+    %h1
+      %a{ :href => "{{slug}}" }
+        {{title}}
+    {{/title}}
 
-  .main
-    {{{main}}}
+    %p.description
+      {{description}}
 
-  {{#imageCredits}}
-  %p.credits
-    Image credits:
-    %a{ :href => "{{imageSource}}" }
-      {{{imageCredits}}}
-  {{/imageCredits}}
+    .meta
+      %span.icon-clock
+      5 minute read
+      %span.icon-image
+      Promotional material from the the movie “Tashan” &copy; Yash Raj Films
 
-  %p.date
-    Published on {{date}}
+    .main
+      {{{main}}}
+
+    {{#imageCredits}}
+    %p.credits
+      Image credits:
+      %a{ :href => "{{imageSource}}" }
+        {{{imageCredits}}}
+    {{/imageCredits}}
+
+    %p.date
+      Published on {{date}}

@@ -37,13 +37,7 @@
     -webkit-font-smoothing: antialiased;
 }
 
-/* Use the following CSS code if you want to have a class per icon */
-/*
-Instead of a list of all class selectors,
-you can use the generic selector below, but it's slower:
-[class*="icon-"] {
-*/
-.icon-twitter, .icon-linkedin, .icon-feed {
+.icon-twitter, .icon-linkedin, .icon-feed, .icon-image, .icon-clock {
     font-family: 'icomoon';
     speak: none;
     font-style: normal;
@@ -61,4 +55,10 @@ you can use the generic selector below, but it's slower:
 }
 .icon-feed:before {
     content: "\e002";
+}
+.icon-image:before {
+    content: "\e003";
+}
+.icon-clock:before {
+    content: "\e005";
 }

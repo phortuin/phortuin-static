@@ -4,7 +4,7 @@
   %meta{ :charset => "utf-8" }
   %meta{ :content => "IE=edge,chrome=1", "http-equiv" => "X-UA-Compatible"}
   %meta{ :content => "width=device-width,initial-scale=1", :name => "viewport"}
-  %link{ :rel => "stylesheet", :type => "text/css", :href => "http://fonts.googleapis.com/css?family=PT+Serif:400,700,400italic,700italic" }
+  %link{ :rel => "stylesheet", :type => "text/css", :href => "http://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" }
   %link{ :rel => "stylesheet", :type => "text/css", :href => "/assets/css/styles.css" }
   %link{ :rel => "author", :href => "humans.txt" }
   %link{ :rel => "alternate", :type => "application/rss+xml", :title => "RSS", :href => "/rss" }
@@ -14,44 +14,39 @@
 
 %body{ :class => "language-javascript {{template}}" }
 
-  .cover{ :style => "background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');" }
-    .overlay
+  %header.container.siteheader
+    .topbar
+      %h1
+        %a{ :href => "/" }
+          Phortuin
+      %h2
+        The personal website of Anne Fortuin
+      %nav
+        %ol
+          / %li
+          /   %a{ :href => "/" }
+          /     Articles
+          / %li
+          /   %a{ :href => "/illustration" }
+          /     illustration
+          %li
+            %a{ :href => "/about" }
+              About
+    %span.arrow
 
-  .container
+  {{> template}}
 
-    %header
-      .topbar
-        %h1
-          %a{ :href => "/" }
-            Phortuin
-        %h2
-          The personal website of Anne Fortuin
-        %nav
-          %ol
-            / %li
-            /   %a{ :href => "/" }
-            /     Articles
-            / %li
-            /   %a{ :href => "/illustration" }
-            /     illustration
-            %li
-              %a{ :href => "/about" }
-                About
-      %span.arrow
-
-    {{> template}}
-
-    %footer
-      %p.social
-        %a{ :class => "icon-twitter", :href => "http://twitter.com/phortuin" }
-        %a{ :class => "icon-linkedin", :href => "http://linkedin.com/in/phortuin" }
-        %a{ :class => "icon-feed", :href => "/rss" }
-      %p
-        All content
-        %a{ :href => "http://creativecommons.org/licenses/by/3.0/deed" }<
-          CC BY
-        Anne Fortuin, unless stated otherwise.
-        %a{ :href => "/about" }
-          About this site
+  %footer.container.sitefooter
+    %p.social
+      %a{ :class => "icon-twitter", :href => "http://twitter.com/phortuin" }
+      %a{ :class => "icon-linkedin", :href => "http://linkedin.com/in/phortuin" }
+      %a{ :class => "icon-feed", :href => "/rss" }
+    %p
+      All content
+      %a{ :href => "http://creativecommons.org/licenses/by/3.0/deed" }<
+        CC BY
+      Anne Fortuin, unless stated otherwise.
+      %a{ :href => "/about" }
+        About this site
 
   %script{ :src => "/assets/js/vendor/prism.js", :type => "text/javascript" }

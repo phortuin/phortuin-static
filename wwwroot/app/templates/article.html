@@ -1,26 +1,35 @@
 <article>
-  {{#title}}
-  <h1>
-    <a href="{{slug}}">
-      {{title}}
-    </a>
-  </h1>
-  {{/title}}
-  <p class="description">
-    {{description}}
-  </p>
-  <div class="main">
-    {{{main}}}
+  <header style="background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');"></header>
+  <div class="content container">
+    {{#title}}
+    <h1>
+      <a href="{{slug}}">
+        {{title}}
+      </a>
+    </h1>
+    {{/title}}
+    <p class="description">
+      {{description}}
+    </p>
+    <div class="meta">
+      <span class="icon-clock"></span>
+      5 minute read
+      <span class="icon-image"></span>
+      Promotional material from the the movie “Tashan” &copy; Yash Raj Films
+    </div>
+    <div class="main">
+      {{{main}}}
+    </div>
+    {{#imageCredits}}
+    <p class="credits">
+      Image credits:
+      <a href="{{imageSource}}">
+        {{{imageCredits}}}
+      </a>
+    </p>
+    {{/imageCredits}}
+    <p class="date">
+      Published on {{date}}
+    </p>
   </div>
-  {{#imageCredits}}
-  <p class="credits">
-    Image credits:
-    <a href="{{imageSource}}">
-      {{{imageCredits}}}
-    </a>
-  </p>
-  {{/imageCredits}}
-  <p class="date">
-    Published on {{date}}
-  </p>
 </article>

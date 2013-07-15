@@ -1,31 +1,39 @@
 @import "vendor/fonts.less";
-@import "vendor/prism.less";
 
 @black: #333;
 @white: #fff;
 @smoke: #eee;
 @heavysmoke: #bbb;
-@teal: #0ac;
-@yellow: #ffb000;
-@red: #ff1800;
 @grey: #888;
 @greyonsmoke: #999;
 @darkgrey: #555;
 
-.background(@image, @repeat: no-repeat) { background: transparent url("../images/@{image}") center center @repeat; }
-.background-repeat-y(@image) { .background(@image, repeat-y); }
-.shadow(@opacity: 0.4, @distance: 0.2em, @size: 0.8em, @style: "") { -moz-box-shadow: ~"@{style}" 0 @distance @size 0 rgba(0, 0, 0, @opacity); -webkit-box-shadow: ~"@{style}" 0 @distance @size 0 rgba(0, 0, 0, @opacity); box-shadow: ~"@{style}" 0 @distance @size 0 rgba(0, 0, 0, @opacity); }
-.innershadow(@opacity: 0.4, @distance: 0.2em, @size: 0.8em) { .shadow(@opacity, @distance, @size, inset); }
-.transition(@speed: 0.1) { -webkit-transition: all ~"@{speed}s" ease-in; -o-transition: all ~"@{speed}s" ease-in; -moz-transition: all ~"@{speed}s" ease-in; -ms-transition: all ~"@{speed}s" ease-in; -kthtml-transition: all ~"@{speed}s" ease-in; transition: all ~"@{speed}s" ease-in; }
-.rounded (@radius: 0.4em) { border-radius: @radius; -webkit-border-radius: @radius; -moz-border-radius: @radius; }
-.rotate(@degrees: 2deg) { transform:rotate(@degrees); -ms-transform:rotate(@degrees); -moz-transform:rotate(@degrees); -webkit-transform:rotate(@degrees); -o-transform:rotate(@degrees); }
-.font-heavy { font-family: "PlutoSansHeavy", sans-serif; }
-.font-bold { font-family: "PlutoSansCondBold", sans-serif; }
-.font-regular { font-family: "PlutoSansCondRegular", sans-serif; }
-.font-light { font-family: "PlutoSansCondLight", sans-serif; }
-.font-serif { font-family: "PT Serif", serif; }
-h1, h2, h3, h4, h5, h6, strong, b { font-weight: normal; }
+@accent: #0ac;
 
+@sansregular: "PlutoSansCondRegular", sans-serif;
+@bodyfont: "Droid Serif", serif;
+@headingfont: "PlutoSansHeavy", sans-serif;
+@subheadingfont: "PlutoSansCondBold", sans-serif;
+
+@larger: 1.25em;
+@smaller: 0.875em;
+@lineheight: 1.6rem;
+@baseline: @lineheight * @larger; // first value determines the length unit; rem in this case
+
+.transition(@speed: 0.5s) { transition: all @speed; -moz-transition: all @speed; -webkit-transition: all @speed; -o-transition: all @speed; -webkit-transform-style: preserve-3d; }
+.grid {
+    background-image: -moz-linear-gradient(top, rgba(0,0,0,0) 95%, rgba(0,0,0,0.3) 100%); /* FF3.6+ */
+    background-image: -webkit-gradient(linear, left top, left bottom, color-stop(95%,rgba(0,0,0,0)), color-stop(100%,rgba(0,0,0,0.3))); /* Chrome,Safari4+ */
+    background-image: -webkit-linear-gradient(top, rgba(0,0,0,0) 95%,rgba(0,0,0,0.3) 100%); /* Chrome10+,Safari5.1+ */
+    background-image: -o-linear-gradient(top, rgba(0,0,0,0) 95%, rgba(0,0,0,0.3) 100%); /* Opera11.10+ */
+    background-image: -ms-linear-gradient(top, rgba(0,0,0,0) 95%,rgba(0,0,0,0.3) 100%); /* IE10+ */
+    background-image: linear-gradient(top, rgba(0,0,0,0.3) 95%,rgba(0,0,0,0.3) 100%); /* W3C */
+    -webkit-background-size: 100% @baseline;
+         -o-background-size: 100% @baseline;
+            background-size: 100% @baseline;
+}
+
+* { margin: 0; padding: 0; -moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box; }
 article, aside, details, figcaption, figure, footer, header, hgroup, nav, section { display: block; }
 audio, canvas, video { display: inline-block; *display: inline; *zoom: 1; }
 audio:not([controls]) { display: none; }
@@ -33,57 +41,70 @@ audio:not([controls]) { display: none; }
 
 html { font-size: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
 body, html { margin: 0; }
-body { font-weight: normal; font-size: 1em; line-height: 1.5em; .font-regular; color: @black; background: @white; }
-h1, h2, h3 { margin: 0; margin: 0; line-height: 1.5em;
+body { font: normal 1em @sansregular; color: @black; background: @white; .grid; line-height: @baseline; }
+h1, h2, h3, h4, h5, h6, p { margin-bottom: @baseline; padding: 0; }
+h1, h2, h3 {
   a { text-decoration: none; }
 }
-h1 { text-transform: uppercase; }
-h1 { font-size: 2em; .font-heavy; color: @teal; }
-h2 { font-size: 1.5em; .font-bold; }
-h3 { font-size: 1em; .font-regular; }
-a { color: @teal; }
-p { margin: 0 0 1em; line-height: 1.6875em; }
+h1 { font: normal 1.5em @headingfont; text-transform: uppercase; color: @accent; line-height: @baseline; }
+h2 { font: normal 1.25em @subheadingfont; line-height: @baseline; }
+a { color: @accent; }
+p { margin: 0 0 @baseline; line-height: @baseline; }
 figure { margin: 0; padding: 0; border: none; }
 img { display: block; }
-em, strong { font-weight: normal; font-style: normal; }
-strong { color: @black; }
-pre+p { margin-top: 1em; }
 
-.container { width: 52em; margin: 0 auto; padding: 0 2em; position: relative; }
-.cover { position: absolute; width: 100%; height: 40em; background-position: center center; background-color: @teal; background-repeat: no-repeat; background-size: cover; }
-.overlay { box-shadow: inset 0 -4rem 16rem 14rem #0ac; -moz-box-shadow: inset 0 -4rem 16rem 14rem #0ac; -webkit-box-shadow: inset 0 -4rem 16rem 14rem #0ac; width: 100%; height: 100%; }
-body.article .overlay { display: none; }
-.hero { padding-top: 17.5rem; padding-bottom: 7.5rem;
-  h1 { margin-bottom: 0; font-size: 2.5em; padding-top: 0.625rem; }
-  h2 { color: @white; padding: 0; margin: 0; text-align: center; }
-  p { font-size: 1.25em; text-align: center; color: @white; margin: 0; .font-regular;
-    &.date { color: @white; }
+.container { width: 52em; margin: 0 auto; position: relative; }
+
+.siteheader { padding: @baseline 0; margin-bottom: @lineheight;
+  h1 { font-size: 2em; margin: 0; line-height: (1 + 2/3) * @lineheight;
+    a { color: @white; }
+  }
+  h2 { margin: 0; font-family: @bodyfont; font-style: italic; font-size: @smaller; color: @white; line-height: 0.5 * @lineheight }
+  .topbar { position: relative; padding: (5/6)*@lineheight @lineheight @lineheight; margin: 0 -@lineheight 0; background: @black; }
+  .arrow { position: absolute; left: 50%; margin-left: -2.5rem; width: 5rem; height: 2.5rem; background: url("/assets/images/arrow.png") left top no-repeat; }
+  nav { position: absolute; right: @baseline; bottom: @lineheight; }
+  ol, ul { list-style: none; }
+  li { float: left; padding-left: @baseline;
+    &:first-child { padding-left: 0; }
+    a { display: block; .transition; text-decoration: none; text-transform: uppercase; font-family: @headingfont; color: @white; line-height: 0.75em;
+      &:hover { color: @accent; }
+    }
   }
 }
-.topbar { position: relative; padding: 0.125rem 1.5rem; margin: 0 -1.5rem 0; background: @black; }
 
-header { padding: 1.5rem 0 2.5rem;
+article {
+  p { font-family: @bodyfont; font-size: @larger; line-height: 1.6; } // dit overal doorvoeren? hmz
+}
+
+/*.cover { position: absolute; width: 100%; height: 40em; background-position: center center; background-color: @teal; background-repeat: no-repeat; background-size: cover; }*/
+/*.overlay { box-shadow: inset 0 -4rem 16rem 14rem #0ac; -moz-box-shadow: inset 0 -4rem 16rem 14rem #0ac; -webkit-box-shadow: inset 0 -4rem 16rem 14rem #0ac; width: 100%; height: 100%; }*/
+
+/*body.article .overlay { display: none; }*/
+/*.hero { padding-top: 17.5rem; padding-bottom: 7.5rem;*/
+  /*h1 { margin-bottom: 0; font-size: 2.5em; padding-top: 0.625rem; }*/
+  /*h2 { color: @white; padding: 0; margin: 0; text-align: center; }*/
+  /*p { font-size: 1.25em; text-align: center; color: @white; margin: 0; .font-regular;*/
+    /*&.date { color: @white; }*/
+  /*}*/
+/*}*/
+
+
+
+
+/*header { padding: 1.5rem 0 2.5rem;
   h1 { margin: 0; padding: 1rem 0 0; line-height: 1em;
     a { color: @white; }
   }
-  h2 { padding: 0.25rem 0 1rem; margin: 0; .font-regular; font-size: 1em; line-height: 1em; color: @white; }
-  nav { position: absolute; right: 2rem; bottom: 1rem; }
-  ol, ul { list-style: none; margin: 0; padding: 1rem 0 0; }
-  li { float: left; padding-left: 1rem;
-    &:first-child { padding-left: 0; }
-    a { display: block; .transition; text-decoration: none; text-transform: uppercase; .font-heavy; color: @white; line-height: 1.25em;
-      &:hover { color: @teal; }
-    }
-  }
-  .arrow { position: absolute; left: 50%; margin-left: -2.5rem; width: 5rem; height: 2.5rem; background: url("/assets/images/arrow.png") left top no-repeat; }
+  h2 { padding: 0.25rem 0 1rem; margin: 0; .font-serif; font-style: italic; font-size: 1em; line-height: 1em; color: @white; }
+
 }
 
 article { font-size: 1.25em; padding: 0; margin: 0 auto 2rem;
   p { .font-serif; }
-  p.description { font-style: italic; font-size: 1.25em; color: #08a; }
+  p.description { font-style: italic; font-size: 1.25em; color: @teal; }
   figure+p { margin-top: 2rem; }
   .main { padding: 1.5rem 0; }
-  h1 { margin: 0; padding-top: 34rem; line-height: 1em; font-size: 2.5em; }
+  h1 { margin: 0; line-height: 1em; font-size: 2.5em; }
   h2 { margin-bottom: 1rem; font-size: 1em; line-height: 1.5em; .font-regular; text-transform: uppercase; color: @grey; }
   &.index {
     h1 { padding-bottom: 1.5rem; font-size: 3em; text-align: center; line-height: 1.2em; text-shadow: -0.125em 0.125em rgba(255,24,0,0.3), 0.125em -0.125em rgba(0,255,176,0.5);
@@ -106,3 +127,4 @@ footer { padding: 3rem 2rem 1rem; margin: 0 -2rem 1.5rem; background: @smoke; .f
     a { display: inline-block; padding-left: 0.5rem; }
   }
 }
+*/
