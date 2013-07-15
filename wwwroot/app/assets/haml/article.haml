@@ -1,5 +1,5 @@
 %article
-  %header{ :style => "background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');" }
+  %header.cover{ :style => "background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');" }
 
   .content.container
     {{#title}}
@@ -8,14 +8,13 @@
         {{title}}
     {{/title}}
 
-    %p.description
+    %h2
       {{description}}
 
     .meta
-      %span.icon-clock
-      5 minute read
-      %span.icon-image
-      Promotional material from the the movie “Tashan” &copy; Yash Raj Films
+      5 minute read.
+
+
 
     .main
       {{{main}}}

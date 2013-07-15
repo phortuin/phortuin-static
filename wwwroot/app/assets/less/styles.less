@@ -17,8 +17,8 @@
 
 @larger: 1.25em;
 @smaller: 0.875em;
-@lineheight: 1.6rem;
-@baseline: @lineheight * @larger; // first value determines the length unit; rem in this case
+@lineheight: 1.6;
+@baseline: 1rem * @lineheight * @larger; // first value determines the length unit; rem in this case
 
 .transition(@speed: 0.5s) { transition: all @speed; -moz-transition: all @speed; -webkit-transition: all @speed; -o-transition: all @speed; -webkit-transform-style: preserve-3d; }
 .grid {
@@ -41,26 +41,27 @@ audio:not([controls]) { display: none; }
 
 html { font-size: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
 body, html { margin: 0; }
-body { font: normal 1em @sansregular; color: @black; background: @white; .grid; line-height: @baseline; }
+body { font: normal 1em @sansregular; color: @black; background: @white; line-height: @lineheight * @larger; /*.grid;*/ }
 h1, h2, h3, h4, h5, h6, p { margin-bottom: @baseline; padding: 0; }
 h1, h2, h3 {
   a { text-decoration: none; }
 }
-h1 { font: normal 1.5em @headingfont; text-transform: uppercase; color: @accent; line-height: @baseline; }
-h2 { font: normal 1.25em @subheadingfont; line-height: @baseline; }
+h1 { font: normal 2.5em @headingfont; text-transform: uppercase; color: @accent; line-height: @lineheight; }
+h2 { font: normal 1.25em @subheadingfont; line-height: @lineheight; }
 a { color: @accent; }
-p { margin: 0 0 @baseline; line-height: @baseline; }
+p { line-height: @lineheight; }
 figure { margin: 0; padding: 0; border: none; }
 img { display: block; }
 
 .container { width: 52em; margin: 0 auto; position: relative; }
 
-.siteheader { padding: @baseline 0; margin-bottom: @lineheight;
-  h1 { font-size: 2em; margin: 0; line-height: (1 + 2/3) * @lineheight;
+// deze moet iets groter, zie screenshots
+.siteheader { padding: @baseline 0; min-height: 6 * @baseline;
+  h1 { font-size: 2em; margin: 0; line-height: 2.5rem;
     a { color: @white; }
   }
-  h2 { margin: 0; font-family: @bodyfont; font-style: italic; font-size: @smaller; color: @white; line-height: 0.5 * @lineheight }
-  .topbar { position: relative; padding: (5/6)*@lineheight @lineheight @lineheight; margin: 0 -@lineheight 0; background: @black; }
+  h2 { margin: 0; font-family: @bodyfont; font-style: italic; font-size: @smaller; color: @white; line-height: 0.75rem; }
+  .topbar { position: relative; padding: 1.25rem 1.5rem 1.5rem; margin: 0 -1.5rem 0; background: @black; }
   .arrow { position: absolute; left: 50%; margin-left: -2.5rem; width: 5rem; height: 2.5rem; background: url("/assets/images/arrow.png") left top no-repeat; }
   nav { position: absolute; right: @baseline; bottom: @lineheight; }
   ol, ul { list-style: none; }
@@ -72,9 +73,15 @@ img { display: block; }
   }
 }
 
-article {
-  p { font-family: @bodyfont; font-size: @larger; line-height: 1.6; } // dit overal doorvoeren? hmz
+.cover { position: absolute; top: 0; z-index: -1; width: 100%; height: @baseline * 16.5; background-position: top center; background-color: @accent; background-repeat: no-repeat; background-size: cover; }
+
+article { margin-top: 12 * @baseline;
+  h1 { font-size: 2.5em * @larger; margin: 0; line-height: 1; }
+  h2 { line-height: 1.55; margin-bottom: 2.5rem; font-family: @bodyfont; font-size: @larger * @larger; color: @accent; font-style: italic; }
+  p { font-family: @bodyfont; font-size: @larger; }
+  .meta { color: @grey; }
 }
+
 
 /*.cover { position: absolute; width: 100%; height: 40em; background-position: center center; background-color: @teal; background-repeat: no-repeat; background-size: cover; }*/
 /*.overlay { box-shadow: inset 0 -4rem 16rem 14rem #0ac; -moz-box-shadow: inset 0 -4rem 16rem 14rem #0ac; -webkit-box-shadow: inset 0 -4rem 16rem 14rem #0ac; width: 100%; height: 100%; }*/

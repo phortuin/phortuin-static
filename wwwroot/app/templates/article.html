@@ -1,5 +1,5 @@
 <article>
-  <header style="background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');"></header>
+  <header class="cover" style="background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');"></header>
   <div class="content container">
     {{#title}}
     <h1>
@@ -8,14 +8,11 @@
       </a>
     </h1>
     {{/title}}
-    <p class="description">
+    <h2>
       {{description}}
-    </p>
+    </h2>
     <div class="meta">
-      <span class="icon-clock"></span>
-      5 minute read
-      <span class="icon-image"></span>
-      Promotional material from the the movie “Tashan” &copy; Yash Raj Films
+      5 minute read.
     </div>
     <div class="main">
       {{{main}}}
