@@ -1,1 +1,389 @@
-@font-face{font-family:'PlutoSansRegular';src:url('/assets/fonts/23A812_0_0.eot');src:url('/assets/fonts/23A812_0_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_0_0.woff') format('woff'),url('/assets/fonts/23A812_0_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansBold';src:url('/assets/fonts/23A812_1_0.eot');src:url('/assets/fonts/23A812_1_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_1_0.woff') format('woff'),url('/assets/fonts/23A812_1_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansBlack';src:url('/assets/fonts/23A812_2_0.eot');src:url('/assets/fonts/23A812_2_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_2_0.woff') format('woff'),url('/assets/fonts/23A812_2_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansCondBlack';src:url('/assets/fonts/23A812_3_0.eot');src:url('/assets/fonts/23A812_3_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_3_0.woff') format('woff'),url('/assets/fonts/23A812_3_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansCondBold';src:url('/assets/fonts/23A812_4_0.eot');src:url('/assets/fonts/23A812_4_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_4_0.woff') format('woff'),url('/assets/fonts/23A812_4_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansCondExLight';src:url('/assets/fonts/23A812_5_0.eot');src:url('/assets/fonts/23A812_5_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_5_0.woff') format('woff'),url('/assets/fonts/23A812_5_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansCondHeavy';src:url('/assets/fonts/23A812_6_0.eot');src:url('/assets/fonts/23A812_6_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_6_0.woff') format('woff'),url('/assets/fonts/23A812_6_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansCondLight';src:url('/assets/fonts/23A812_7_0.eot');src:url('/assets/fonts/23A812_7_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_7_0.woff') format('woff'),url('/assets/fonts/23A812_7_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansCondMedium';src:url('/assets/fonts/23A812_8_0.eot');src:url('/assets/fonts/23A812_8_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_8_0.woff') format('woff'),url('/assets/fonts/23A812_8_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansCondRegular';src:url('/assets/fonts/23A812_9_0.eot');src:url('/assets/fonts/23A812_9_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_9_0.woff') format('woff'),url('/assets/fonts/23A812_9_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansCondThin';src:url('/assets/fonts/23A812_A_0.eot');src:url('/assets/fonts/23A812_A_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_A_0.woff') format('woff'),url('/assets/fonts/23A812_A_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansExtraLight';src:url('/assets/fonts/23A812_B_0.eot');src:url('/assets/fonts/23A812_B_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_B_0.woff') format('woff'),url('/assets/fonts/23A812_B_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansHeavy';src:url('/assets/fonts/23A812_C_0.eot');src:url('/assets/fonts/23A812_C_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_C_0.woff') format('woff'),url('/assets/fonts/23A812_C_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansLight';src:url('/assets/fonts/23A812_D_0.eot');src:url('/assets/fonts/23A812_D_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_D_0.woff') format('woff'),url('/assets/fonts/23A812_D_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansMedium';src:url('/assets/fonts/23A812_E_0.eot');src:url('/assets/fonts/23A812_E_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_E_0.woff') format('woff'),url('/assets/fonts/23A812_E_0.ttf') format('truetype')}@font-face{font-family:'PlutoSansThin';src:url('/assets/fonts/23A812_F_0.eot');src:url('/assets/fonts/23A812_F_0.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/23A812_F_0.woff') format('woff'),url('/assets/fonts/23A812_F_0.ttf') format('truetype')}@font-face{font-family:'icomoon';src:url('/assets/fonts/icomoon.eot');src:url('/assets/fonts/icomoon.eot?#iefix') format('embedded-opentype'),url('/assets/fonts/icomoon.woff') format('woff'),url('/assets/fonts/icomoon.ttf') format('truetype'),url('/assets/fonts/icomoon.svg#icomoon') format('svg');font-weight:normal;font-style:normal}[data-icon]:before{font-family:'icomoon';content:attr(data-icon);speak:none;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased}.icon-twitter,.icon-linkedin,.icon-feed,.icon-image,.icon-clock{font-family:'icomoon';speak:none;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased}.icon-twitter:before{content:"\e001"}.icon-linkedin:before{content:"\e000"}.icon-feed:before{content:"\e002"}.icon-image:before{content:"\e003"}.icon-clock:before{content:"\e005"}.grid{background-image:-moz-linear-gradient(top,rgba(0,0,0,0) 95%,rgba(0,0,0,0.3) 100%);background-image:-webkit-gradient(linear,left top,left bottom,color-stop(95%,rgba(0,0,0,0)),color-stop(100%,rgba(0,0,0,0.3)));background-image:-webkit-linear-gradient(top,rgba(0,0,0,0) 95%,rgba(0,0,0,0.3) 100%);background-image:-o-linear-gradient(top,rgba(0,0,0,0) 95%,rgba(0,0,0,0.3) 100%);background-image:-ms-linear-gradient(top,rgba(0,0,0,0) 95%,rgba(0,0,0,0.3) 100%);background-image:linear-gradient(top,rgba(0,0,0,0.3) 95%,rgba(0,0,0,0.3) 100%);-webkit-background-size:100% 2rem;-o-background-size:100% 2rem;background-size:100% 2rem}*{margin:0;padding:0;-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box}article,aside,details,figcaption,figure,footer,header,hgroup,nav,section{display:block}audio,canvas,video{display:inline-block;*display:inline;*zoom:1}audio:not([controls]){display:none}[hidden]{display:none}html{font-size:100%;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}body,html{margin:0}body{font:normal 1em "PlutoSansCondRegular",sans-serif;color:#333;background:#fff;line-height:2em}h1,h2,h3,h4,h5,h6,p{margin-bottom:2rem;padding:0}h1 a,h2 a,h3 a{text-decoration:none}h1{font:normal 2.5em "PlutoSansHeavy",sans-serif;text-transform:uppercase;color:#0ac;line-height:1.6}h2{font:normal 1.25em "PlutoSansCondBold",sans-serif;line-height:1.6}a{color:#0ac}p{line-height:1.6}figure{margin:0;padding:0;border:0}img{display:block}.container{width:52em;margin:0 auto;position:relative}.siteheader{padding:2rem 0;min-height:12rem}.siteheader h1{font-size:2em;margin:0;line-height:2.5rem}.siteheader h1 a{color:#fff}.siteheader h2{margin:0;font-family:"Droid Serif",serif;font-style:italic;font-size:.875em;color:#fff;line-height:.75rem}.siteheader .topbar{position:relative;padding:1.25rem 1.5rem 1.5rem;margin:0 -1.5rem 0;background:#333}.siteheader .arrow{position:absolute;left:50%;margin-left:-2.5rem;width:5rem;height:2.5rem;background:url("/assets/images/arrow.png") left top no-repeat}.siteheader nav{position:absolute;right:2rem;bottom:1.6}.siteheader ol,.siteheader ul{list-style:none}.siteheader li{float:left;padding-left:2rem}.siteheader li:first-child{padding-left:0}.siteheader li a{display:block;transition:all .5s;-moz-transition:all .5s;-webkit-transition:all .5s;-o-transition:all .5s;-webkit-transform-style:preserve-3d;text-decoration:none;text-transform:uppercase;font-family:"PlutoSansHeavy",sans-serif;color:#fff;line-height:.75em}.siteheader li a:hover{color:#0ac}.cover{position:absolute;top:0;z-index:-1;width:100%;height:33rem;background-position:top center;background-color:#0ac;background-repeat:no-repeat;background-size:cover}article{margin-top:24rem}article h1{font-size:3.125em;margin:0;line-height:1}article h2{line-height:1.55;margin-bottom:2.5rem;font-family:"Droid Serif",serif;font-size:1.5625em;color:#0ac;font-style:italic}article p{font-family:"Droid Serif",serif;font-size:1.25em}article .meta{color:#888}
+@font-face {
+  font-family: 'PlutoSansRegular';
+  src: url('/assets/fonts/23A812_0_0.eot');
+  src: url('/assets/fonts/23A812_0_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_0_0.woff') format('woff'), url('/assets/fonts/23A812_0_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansBold';
+  src: url('/assets/fonts/23A812_1_0.eot');
+  src: url('/assets/fonts/23A812_1_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_1_0.woff') format('woff'), url('/assets/fonts/23A812_1_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansBlack';
+  src: url('/assets/fonts/23A812_2_0.eot');
+  src: url('/assets/fonts/23A812_2_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_2_0.woff') format('woff'), url('/assets/fonts/23A812_2_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansCondBlack';
+  src: url('/assets/fonts/23A812_3_0.eot');
+  src: url('/assets/fonts/23A812_3_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_3_0.woff') format('woff'), url('/assets/fonts/23A812_3_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansCondBold';
+  src: url('/assets/fonts/23A812_4_0.eot');
+  src: url('/assets/fonts/23A812_4_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_4_0.woff') format('woff'), url('/assets/fonts/23A812_4_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansCondExLight';
+  src: url('/assets/fonts/23A812_5_0.eot');
+  src: url('/assets/fonts/23A812_5_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_5_0.woff') format('woff'), url('/assets/fonts/23A812_5_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansCondHeavy';
+  src: url('/assets/fonts/23A812_6_0.eot');
+  src: url('/assets/fonts/23A812_6_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_6_0.woff') format('woff'), url('/assets/fonts/23A812_6_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansCondLight';
+  src: url('/assets/fonts/23A812_7_0.eot');
+  src: url('/assets/fonts/23A812_7_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_7_0.woff') format('woff'), url('/assets/fonts/23A812_7_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansCondMedium';
+  src: url('/assets/fonts/23A812_8_0.eot');
+  src: url('/assets/fonts/23A812_8_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_8_0.woff') format('woff'), url('/assets/fonts/23A812_8_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansCondRegular';
+  src: url('/assets/fonts/23A812_9_0.eot');
+  src: url('/assets/fonts/23A812_9_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_9_0.woff') format('woff'), url('/assets/fonts/23A812_9_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansCondThin';
+  src: url('/assets/fonts/23A812_A_0.eot');
+  src: url('/assets/fonts/23A812_A_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_A_0.woff') format('woff'), url('/assets/fonts/23A812_A_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansExtraLight';
+  src: url('/assets/fonts/23A812_B_0.eot');
+  src: url('/assets/fonts/23A812_B_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_B_0.woff') format('woff'), url('/assets/fonts/23A812_B_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansHeavy';
+  src: url('/assets/fonts/23A812_C_0.eot');
+  src: url('/assets/fonts/23A812_C_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_C_0.woff') format('woff'), url('/assets/fonts/23A812_C_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansLight';
+  src: url('/assets/fonts/23A812_D_0.eot');
+  src: url('/assets/fonts/23A812_D_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_D_0.woff') format('woff'), url('/assets/fonts/23A812_D_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansMedium';
+  src: url('/assets/fonts/23A812_E_0.eot');
+  src: url('/assets/fonts/23A812_E_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_E_0.woff') format('woff'), url('/assets/fonts/23A812_E_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'PlutoSansThin';
+  src: url('/assets/fonts/23A812_F_0.eot');
+  src: url('/assets/fonts/23A812_F_0.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/23A812_F_0.woff') format('woff'), url('/assets/fonts/23A812_F_0.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'icomoon';
+  src: url('/assets/fonts/icomoon.eot');
+  src: url('/assets/fonts/icomoon.eot?#iefix') format('embedded-opentype'), url('/assets/fonts/icomoon.woff') format('woff'), url('/assets/fonts/icomoon.ttf') format('truetype'), url('/assets/fonts/icomoon.svg#icomoon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+/* Use the following CSS code if you want to use data attributes for inserting your icons */
+[data-icon]:before {
+  font-family: 'icomoon';
+  content: attr(data-icon);
+  speak: none;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+.icon-twitter,
+.icon-linkedin,
+.icon-feed,
+.icon-image,
+.icon-clock {
+  font-family: 'icomoon';
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+.icon-twitter:before {
+  content: "\e001";
+}
+.icon-linkedin:before {
+  content: "\e000";
+}
+.icon-feed:before {
+  content: "\e002";
+}
+.icon-image:before {
+  content: "\e003";
+}
+.icon-clock:before {
+  content: "\e005";
+}
+.grid {
+  background-image: -moz-linear-gradient(top, rgba(0, 0, 0, 0) 95%, rgba(0, 0, 0, 0.3) 100%);
+  /* FF3.6+ */
+
+  background-image: -webkit-gradient(linear, left top, left bottom, color-stop(95%, rgba(0, 0, 0, 0)), color-stop(100%, rgba(0, 0, 0, 0.3)));
+  /* Chrome,Safari4+ */
+
+  background-image: -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 95%, rgba(0, 0, 0, 0.3) 100%);
+  /* Chrome10+,Safari5.1+ */
+
+  background-image: -o-linear-gradient(top, rgba(0, 0, 0, 0) 95%, rgba(0, 0, 0, 0.3) 100%);
+  /* Opera11.10+ */
+
+  background-image: -ms-linear-gradient(top, rgba(0, 0, 0, 0) 95%, rgba(0, 0, 0, 0.3) 100%);
+  /* IE10+ */
+
+  background-image: linear-gradient(top, rgba(0, 0, 0, 0.3) 95%, rgba(0, 0, 0, 0.3) 100%);
+  /* W3C */
+
+  -webkit-background-size: 100% 2em;
+  -o-background-size: 100% 2em;
+  background-size: 100% 2em;
+}
+* {
+  margin: 0;
+  padding: 0;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+nav,
+section {
+  display: block;
+}
+audio,
+canvas,
+video {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+}
+audio:not([controls]) {
+  display: none;
+}
+[hidden] {
+  display: none;
+}
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+body,
+html {
+  margin: 0;
+}
+body {
+  font: normal 1em "PlutoSansCondRegular", sans-serif;
+  color: #333333;
+  background: #ffffff;
+  line-height: 2em;
+  /*.grid;*/
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-bottom: 2em;
+  padding: 0;
+}
+h1 a,
+h2 a,
+h3 a {
+  text-decoration: none;
+}
+h1 {
+  font: normal 2.5em "PlutoSansHeavy", sans-serif;
+  text-transform: uppercase;
+  color: #00aacc;
+  line-height: 1.6;
+}
+h2 {
+  font: normal 1.25em "PlutoSansCondBold", sans-serif;
+  line-height: 1.6;
+}
+a {
+  color: #00aacc;
+}
+p {
+  line-height: 1.6;
+}
+figure {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+img {
+  display: block;
+}
+.container {
+  width: 52em;
+  margin: 0 auto;
+  position: relative;
+}
+.siteheader {
+  padding: 2em 0;
+  min-height: 12em;
+}
+.siteheader h1 {
+  font-size: 2em;
+  margin: 0;
+  line-height: 2.5rem;
+}
+.siteheader h1 a {
+  color: #ffffff;
+}
+.siteheader h2 {
+  margin: 0;
+  font-family: "Droid Serif", serif;
+  font-style: italic;
+  font-size: 0.875em;
+  color: #ffffff;
+  line-height: 0.75rem;
+}
+.siteheader .topbar {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.5rem;
+  margin: 0 -1.5rem 0;
+  background: #333333;
+}
+.siteheader .arrow {
+  position: absolute;
+  left: 50%;
+  margin-left: -2.5rem;
+  width: 5rem;
+  height: 2.5rem;
+  background: url("/assets/images/arrow.png") left top no-repeat;
+}
+.siteheader nav {
+  position: absolute;
+  right: 2em;
+  bottom: 1.6;
+}
+.siteheader ol,
+.siteheader ul {
+  list-style: none;
+}
+.siteheader li {
+  float: left;
+  padding-left: 2em;
+}
+.siteheader li:first-child {
+  padding-left: 0;
+}
+.siteheader li a {
+  display: block;
+  transition: all 0.5s;
+  -moz-transition: all 0.5s;
+  -webkit-transition: all 0.5s;
+  -o-transition: all 0.5s;
+  -webkit-transform-style: preserve-3d;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-family: "PlutoSansHeavy", sans-serif;
+  color: #ffffff;
+  line-height: 0.75em;
+}
+.siteheader li a:hover {
+  color: #00aacc;
+}
+.cover {
+  position: absolute;
+  top: 0;
+  z-index: -1;
+  width: 100%;
+  height: 33em;
+  background-position: top center;
+  background-color: #00aacc;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+article {
+  margin-top: 24em;
+}
+article h1 {
+  font-size: 3.125em;
+  margin: 0;
+  line-height: 1;
+}
+article h2 {
+  line-height: 1.55;
+  margin-bottom: 2.5rem;
+  font-family: "Droid Serif", serif;
+  font-size: 1.5625em;
+  color: #00aacc;
+  font-style: italic;
+}
+article p {
+  font-family: "Droid Serif", serif;
+  font-size: 1.25em;
+}
+article .meta {
+  color: #888888;
+}
+/*.cover { position: absolute; width: 100%; height: 40em; background-position: center center; background-color: @teal; background-repeat: no-repeat; background-size: cover; }*/
+/*.overlay { box-shadow: inset 0 -4rem 16rem 14rem #0ac; -moz-box-shadow: inset 0 -4rem 16rem 14rem #0ac; -webkit-box-shadow: inset 0 -4rem 16rem 14rem #0ac; width: 100%; height: 100%; }*/
+/*body.article .overlay { display: none; }*/
+/*.hero { padding-top: 17.5rem; padding-bottom: 7.5rem;*/
+/*h1 { margin-bottom: 0; font-size: 2.5em; padding-top: 0.625rem; }*/
+/*h2 { color: @white; padding: 0; margin: 0; text-align: center; }*/
+/*p { font-size: 1.25em; text-align: center; color: @white; margin: 0; .font-regular;*/
+/*&.date { color: @white; }*/
+/*}*/
+/*}*/
+/*header { padding: 1.5rem 0 2.5rem;
+  h1 { margin: 0; padding: 1rem 0 0; line-height: 1em;
+    a { color: @white; }
+  }
+  h2 { padding: 0.25rem 0 1rem; margin: 0; .font-serif; font-style: italic; font-size: 1em; line-height: 1em; color: @white; }
+
+}
+
+article { font-size: 1.25em; padding: 0; margin: 0 auto 2rem;
+  p { .font-serif; }
+  p.description { font-style: italic; font-size: 1.25em; color: @teal; }
+  figure+p { margin-top: 2rem; }
+  .main { padding: 1.5rem 0; }
+  h1 { margin: 0; line-height: 1em; font-size: 2.5em; }
+  h2 { margin-bottom: 1rem; font-size: 1em; line-height: 1.5em; .font-regular; text-transform: uppercase; color: @grey; }
+  &.index {
+    h1 { padding-bottom: 1.5rem; font-size: 3em; text-align: center; line-height: 1.2em; text-shadow: -0.125em 0.125em rgba(255,24,0,0.3), 0.125em -0.125em rgba(0,255,176,0.5);
+        a { color: @white; }
+    }
+    .date { display: block; font-size: 0.8375em; margin: 0; }
+    .hero .date { font-size: 1em; }
+  }
+  .credits, .date { font-size: 0.8em; color: @grey; .font-light; }
+  .credits { margin-bottom: 0; }
+}
+
+footer { padding: 3rem 2rem 1rem; margin: 0 -2rem 1.5rem; background: @smoke; .font-light;
+  p { margin: 0; color: @greyonsmoke;
+    a { text-decoration: none; .transition;
+      &:hover { color: @black; }
+    }
+  }
+  .social { float: right; font-size: 1.25em;
+    a { display: inline-block; padding-left: 0.5rem; }
+  }
+}
+*/

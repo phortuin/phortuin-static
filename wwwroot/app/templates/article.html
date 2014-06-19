@@ -1,9 +1,9 @@
 <article>
-  <header class="cover" style="background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');"></header>
-  <div class="content container">
+  <header class='cover' style="background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');"></header>
+  <div class='content container'>
     {{#title}}
     <h1>
-      <a href="{{slug}}">
+      <a href='{{slug}}'>
         {{title}}
       </a>
     </h1>
@@ -11,21 +11,21 @@
     <h2>
       {{description}}
     </h2>
-    <div class="meta">
+    <div class='meta'>
       5 minute read.
     </div>
-    <div class="main">
+    <div class='main'>
       {{{main}}}
     </div>
     {{#imageCredits}}
-    <p class="credits">
+    <p class='credits'>
       Image credits:
-      <a href="{{imageSource}}">
+      <a href='{{imageSource}}'>
         {{{imageCredits}}}
       </a>
     </p>
     {{/imageCredits}}
-    <p class="date">
+    <p class='date'>
       Published on {{date}}
     </p>
   </div>
