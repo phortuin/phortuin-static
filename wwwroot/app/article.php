@@ -68,7 +68,7 @@ class Article {
      */
     public function rawContent()
     {
-        return $this->file["data"];
+        return $this->file;
     }
 
     /**
@@ -95,7 +95,7 @@ class Article {
     private function getRenderable($meta, $content)
     {
         $mainHTML = markdown($content);
-        return array_merge($meta, 
+        return array_merge($meta,
             array(
                 "main" => $mainHTML,
                 "template" => "article"

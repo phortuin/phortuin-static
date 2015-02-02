@@ -16,43 +16,41 @@
     <atom:link href="http://phortuin-static.dev/" rel="self" type="application/rss+xml"></atom:link>
     <item>
       <title>
-        Style over content
+        Kwek kwek
       </title>
       <link>
-        http://phortuin-static.dev/style-over-content
+        http://phortuin-static.dev/testie
       </link>
       <guid>
-        http://phortuin-static.dev/style-over-content
+        http://phortuin-static.dev/testie
       </guid>
       <description>
         <![CDATA[
-            An adventure in finding the right content by creating the wrong style.
+            
         ]]>
       </description>
       <pubDate>
-        2013-04-14T00:00:00+02:00
+        2015-02-01T00:00:00+01:00
       </pubDate>
-      <media:content medium="image" url="content/images/style.jpg"></media:content>
     </item>
     <item>
       <title>
-        The new retro
+        
       </title>
       <link>
-        http://phortuin-static.dev/the-new-retro
+        http://phortuin-static.dev/build.php
       </link>
       <guid>
-        http://phortuin-static.dev/the-new-retro
+        http://phortuin-static.dev/build.php
       </guid>
       <description>
         <![CDATA[
-            On the new visual style of independent games and why it's awesome.
+            
         ]]>
       </description>
       <pubDate>
-        2013-03-31T00:00:00+01:00
+        1970-01-01T00:00:00+01:00
       </pubDate>
-      <media:content medium="image" url="content/images/3000.png"></media:content>
     </item>
   </channel>
 </rss>
