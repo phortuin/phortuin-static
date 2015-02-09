@@ -12,7 +12,6 @@ $feedProperties["articles"] = array();
 
 $validFiles = array("robots.txt", "humans.txt");
 
-
 $files = scandir(POST_FOLDER);
 foreach($files as $file) {
     if ($file != "." && $file != "..") {

@@ -3,7 +3,7 @@
 class Index {
 
     /**
-     * Page is responsible for retrieving the article including meta data
+     * Index is responsible for creating an index of articles
      * @param String filename
      */
     public function __construct($feed = array())

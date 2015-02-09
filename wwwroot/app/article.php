@@ -59,6 +59,7 @@ class Article {
         $meta["slug"] = $this->slug;
         $meta["template"] = $this->templateName($meta);
         $meta["date"] = date("M j, Y", strtotime($meta["date"]));
+        $meta["rsscontent"] = $content;
         return $meta;
     }
 
