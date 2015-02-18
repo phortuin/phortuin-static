@@ -1,6 +1,6 @@
 <?php
 
-define("POST_FOLDER", "/Users/Phortuin/Code/AFO/phortuin-static/wwwroot/articles/");
+define("POST_FOLDER", dirname(__FILE__) . "/articles/");
 date_default_timezone_set("Europe/Amsterdam");
 
 require_once "lib/bootstrap.php";
