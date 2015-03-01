@@ -1,33 +1,20 @@
-<div class="content">
-  <article class="index">
+<div class="container">
+  <ul>
     {{#hero}}
-    <div class="hero">
-      <h1>
-        <a href="/{{hero.slug}}">
-          {{hero.title}}
-        </a>
-      </h1>
-      <p>
-        {{hero.description}}
-      </p>
-      <p class="date">
-        Published on {{hero.date}}
-      </p>
-      {{/hero}}
-    </div>
-    <h2>Recommended reading</h2>
+    <li class="hero">
+      <a class="silent" href="/{{hero.slug}}">{{hero.title}}</a>
+      <time datetime="{{hero.isotime}}">
+        {{hero.readable_date}}
+      </time>
+    </li>
+    {{/hero}}
     {{#articles}}
-    <h3>
-      <a href="/{{slug}}">
-        {{title}}
-      </a>
-    </h3>
-    <p class="date">
-      Published on {{date}}
-    </p>
-    <p>
-      {{intro}}
-    </p>
+    <li>
+      <a class="silent" href="/{{slug}}">{{title}}</a>
+      <time datetime="{{isotime}}">
+        {{readable_date}}
+      </time>
+    </li>
     {{/articles}}
-  </article>
+  </ul>
 </div>

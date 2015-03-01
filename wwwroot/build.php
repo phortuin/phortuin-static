@@ -2,6 +2,7 @@
 
 define("POST_FOLDER", dirname(__FILE__) . "/articles/");
 date_default_timezone_set("Europe/Amsterdam");
+setlocale(LC_TIME, "nl_NL");
 
 require_once "lib/bootstrap.php";
 
@@ -45,11 +46,10 @@ foreach($files as $file) {
 //     }
 // }
 
-foreach ($feedProperties["articles"] as &$article)
-{
-    $article["timestamp"] = strtotime($article["date"]);
-    $article["isotime"] = date("c", strtotime($article["date"]));
-}
+// foreach ($feedProperties["articles"] as &$article)
+// {
+//     $article["timestamp"] = strtotime($article["date"]);
+// }
 
 $sorter = new array_sorter($feedProperties["articles"], "timestamp", true);
 $newArticles = $sorter->sortit();

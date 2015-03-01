@@ -1,24 +1,16 @@
-.content
-  %article.index
+.container
+  %ul
     {{#hero}}
-    .hero
-      %h1
-        %a{ :href => "/{{hero.slug}}" }
-          {{hero.title}}
-      %p
-        {{hero.description}}
-      %p.date
-        Published on {{hero.date}}
-      {{/hero}}
-
-    %h2 Recommended reading
-
+    %li.hero
+      %a{ :href => "/{{hero.slug}}", :class => "silent" }<
+        {{hero.title}}
+      %time{ :datetime => "{{hero.isotime}}" }
+        {{hero.readable_date}}
+    {{/hero}}
     {{#articles}}
-    %h3
-      %a{ :href => "/{{slug}}" }
+    %li
+      %a{ :href => "/{{slug}}", :class => "silent" }<
         {{title}}
-    %p.date
-      Published on {{date}}
-    %p
-      {{intro}}
+      %time{ :datetime => "{{isotime}}" }
+        {{readable_date}}
     {{/articles}}

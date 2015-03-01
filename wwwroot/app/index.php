@@ -31,7 +31,11 @@ class Index {
     private function getArticles()
     {
         $hero = array_shift($this->feed["articles"]);
-        return array("hero" => $hero, "articles" => $this->feed["articles"]);
+        return array(
+            "hero" => $hero,
+            "articles" => $this->feed["articles"],
+            "index" => true
+        );
     }
 
     /**

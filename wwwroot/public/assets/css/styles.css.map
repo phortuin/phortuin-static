@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../../app/assets/less/styles.less","styles.css"],"names":[],"mappings":"AAGA;EACE,qBAAA;EACA,gBAAA;ECFD","file":"styles.css","sourcesContent":["@white: #fff;\n@black: #231f20;\n\nbody {\n  background: @white;\n  color: @black;\n}\n","body {\n  background: #ffffff;\n  color: #231f20;\n}\n/*# sourceMappingURL=styles.css.map */"]}
