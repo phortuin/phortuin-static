@@ -6,19 +6,19 @@ setlocale(LC_TIME, "nl_NL");
 
 require_once "lib/bootstrap.php";
 
-$feed = new File("feed", "config");
-$feedProperties = array();
-$feedProperties["meta"] = json_decode(file_get_contents($feed->path()), true);
-$feedProperties["articles"] = array();
-
+$feedConfig = new File("feed", "config");
+$feedProperties = array(
+    "meta" => json_decode(file_get_contents($feedConfig->path()), true),
+    "articles" => array()
+);
 $validFiles = array("robots.txt", "humans.txt");
+$skipFiles = array(".", "..");
 
 $files = scandir(POST_FOLDER);
 foreach($files as $file) {
-    if ($file != "." && $file != "..") {
+    if (!in_array($file, $skipFiles)) {
         $fileName = basename($file);
-        $slug = explode(".", $fileName);
-        $slug = $slug[0];
+        $slug = array_shift(explode(".", $fileName)); // will fail with myfile.blah.txt, but you shouldnt name your files that anyway
         $file = file_get_contents(POST_FOLDER . $fileName);
         $request = new Request($slug);
         $article = new Article($request->getDocument(), $file);
@@ -30,21 +30,6 @@ foreach($files as $file) {
     }
 }
 
-// $pages = $dropbox->metaData();
-// foreach($pages["body"]->contents as $file) {
-//     if (!$file->is_dir) {
-//         $fileName = basename($file->path);
-//         $slug = explode(".", $fileName);
-//         $slug = $slug[0];
-//         $file = $dropbox->getFile($file->path);
-//         $request = new Request($slug);
-//         $article = new Article($request->getDocument(), $file);
-//         $handle = fopen("public/$slug.html", "w");
-//         fwrite($handle, $article->render());
-//         $validFiles[] = "$slug.html";
-//         $log[] = "Wrote page: $slug";
-//     }
-// }
 
 // foreach ($feedProperties["articles"] as &$article)
 // {
