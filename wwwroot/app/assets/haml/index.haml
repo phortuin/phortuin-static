@@ -14,3 +14,23 @@
       %time{ :datetime => "{{isotime}}" }
         {{readable_date}}
     {{/articles}}
+
+%footer.container
+  %p.about
+    %a{ :href => "/about" }
+      Over deze website
+
+  %p.icons
+    %a{ :href => "http://twitter.com/phortuin" }><
+      %span.icon-twitter
+    %a{ :href => "http://www.linkedin.com/in/phortuin" }><
+      %span.icon-linkedin
+    %a{ :href => "/rss" }><
+      %span.icon-feed
+
+  %p.copyright
+    %a{ :href => "http://creativecommons.org/licenses/by/3.0/deed" }<
+      Alle inhoud CC BY
+    Anne Fortuin
+    %br
+    Laatste wijziging: {{ latest_update }}

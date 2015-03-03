@@ -34,7 +34,8 @@ class Index {
         return array(
             "hero" => $hero,
             "articles" => $this->feed["articles"],
-            "index" => true
+            "index" => true,
+            "latest_update" => strftime("%e %B", strtotime($hero["date"]))
         );
     }
 

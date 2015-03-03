@@ -39,6 +39,14 @@ foreach($files as $file) {
 $sorter = new array_sorter($feedProperties["articles"], "timestamp", true);
 $newArticles = $sorter->sortit();
 
+// add reference from one article to the next
+foreach($newArticles as $key => &$article) {
+    if (isset($newArticles[$key+1])) {
+        $article["next"] = $newArticles[$key+1];
+    }
+}
+//hmmz! this feed is not used for rendering individual articles
+
 $feedProperties["articles"] = $newArticles;
 
 $rss = new RSS($feedProperties);

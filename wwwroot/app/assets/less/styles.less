@@ -148,7 +148,8 @@ body.index .siteheader, body.index main {
 article {
   header { .margin-bottom-only; }
 }
-footer { .border-top(@black); .margin-bottom(2); padding-top: @baseline / 3 * 2;
+
+footer { .margin-bottom(2); padding-top: @baseline / 3 * 2;
   .next { display: block; padding-top: @baseline / 2;
     @media @m { display: inline; float: right; padding-top: 0; }
   }
@@ -156,12 +157,27 @@ footer { .border-top(@black); .margin-bottom(2); padding-top: @baseline / 3 * 2;
     @media @m { font-size: 1.875em; }
   }
 }
+
 body.index footer {
-  a { background: none; color: @black;
-    &:hover { .underline(@black); }
+  margin-top: @baseline * 2;
+
+  a {
+    background: none;
+    color: @black;
+
+    &:hover {
+      .underline(@black);
+    }
   }
+
   .icons {
-    a:hover { background: none; }
+    a {
+      margin-right: 0.25em;
+
+      &:hover {
+        background: none;
+      }
+    }
   }
 }
 .container {
@@ -220,7 +236,7 @@ aside {
     text-transform: lowercase;
 
     &:before {
-      content: "—";
+      content: "–";
     }
   }
 
