@@ -16,7 +16,7 @@
 @lineheight: 1.45;
 @baseline: unit(@lineheight * @normal, em);
 @pagewidth: 20 * @baseline;
-@pagewidth_l: 30 * @baseline;
+@pagewidth_l: 32 * @baseline;
 @radius: 0.3125rem;
 
 @m: ~'only screen and (min-width: 768px)';
@@ -181,7 +181,6 @@ body.index footer {
   }
 }
 .container {
-  overflow: hidden;
   margin-right: auto;
   margin-left: auto;
   padding-right: 0;
@@ -220,10 +219,27 @@ aside {
 
 .main {
   margin-top: @baseline;
+  .margin-bottom(4);
 
   @media @m {
     margin-top: 0;
     margin-left: 16em;
+  }
+}
+
+footer {
+  .margin-bottom(4);
+
+  @media @m {
+    .larr {
+      float: left;
+      width: 12rem; // FIXIE, should be 12em, or other structure preferable (in aside)
+      text-align: right;
+    }
+
+    .rarr {
+      margin-left: 16rem; // AND HERE em'etjes also
+    }
   }
 }
 

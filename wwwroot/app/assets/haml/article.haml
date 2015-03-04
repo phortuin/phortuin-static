@@ -12,3 +12,16 @@
   .main
     {{{main}}}
 
+  %footer
+    / %p.larr
+    /   &larr;
+    /   %a{ :href => "/" }<
+    /     Naar overzicht
+
+    {{#next}}
+    %p.rarr
+      Lees ook
+      %a{ :href => "{{next.slug}}" }<
+        {{next.title}}
+      &rarr;
+    {{/next}}

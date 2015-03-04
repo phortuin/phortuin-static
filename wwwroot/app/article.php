@@ -12,6 +12,23 @@ class Article {
         $this->file = $file;
     }
 
+    public function getTimestamp()
+    {
+        list($meta, $content) = $this->getMetaAndContent();
+        return strtotime($meta["date"]);
+    }
+
+    public function getTitle()
+    {
+        list($meta, $content) = $this->getMetaAndContent();
+        return $meta["title"];
+    }
+
+    public function setNext($article = Article)
+    {
+        $this->next = $article;
+    }
+
     /**
      * Render the article
      * The main layout template is rendered using the article's template as a partial
@@ -96,10 +113,18 @@ class Article {
     private function getRenderable($meta, $content)
     {
         $mainHTML = markdown($content);
+        $next = null;
+        if ($this->next) {
+            $next = array(
+                "slug" => $this->next->slug,
+                "title" => $this->next->getTitle()
+            );
+        }
         return array_merge($meta,
             array(
                 "main" => $mainHTML,
-                "template" => "article"
+                "template" => "article",
+                "next" => $next
             )
         );
     }

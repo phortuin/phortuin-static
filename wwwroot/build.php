@@ -14,40 +14,46 @@ $feedProperties = array(
 $validFiles = array("robots.txt", "humans.txt");
 $skipFiles = array(".", "..");
 
+$articles = array();
+
 $files = scandir(POST_FOLDER);
 foreach($files as $file) {
     if (!in_array($file, $skipFiles)) {
         $fileName = basename($file);
         $slug = array_shift(explode(".", $fileName)); // will fail with myfile.blah.txt, but you shouldnt name your files that anyway
         $file = file_get_contents(POST_FOLDER . $fileName);
-        $request = new Request($slug);
-        $article = new Article($request->getDocument(), $file);
-        $feedProperties["articles"][] = $article->getProperties();
-        $handle = fopen("public/$slug.html", "w");
-        fwrite($handle, $article->render());
-        $validFiles[] = "$slug.html";
-        $log[] = "Wrote article: $slug";
+        $article = new Article($slug, $file);
+        $articles[] = array(
+            "slug" => $slug,
+            "timestamp" => $article->getTimestamp(),
+            "article" => $article
+        );
     }
 }
 
-
-// foreach ($feedProperties["articles"] as &$article)
-// {
-//     $article["timestamp"] = strtotime($article["date"]);
-// }
-
-$sorter = new array_sorter($feedProperties["articles"], "timestamp", true);
+$sorter = new array_sorter($articles, "timestamp", true);
 $newArticles = $sorter->sortit();
 
-// add reference from one article to the next
 foreach($newArticles as $key => &$article) {
-    if (isset($newArticles[$key+1])) {
-        $article["next"] = $newArticles[$key+1];
-    }
-}
-//hmmz! this feed is not used for rendering individual articles
 
-$feedProperties["articles"] = $newArticles;
+    // set article object to local var
+    $articleObj = $article["article"];
+
+    // set article's 'next'
+    if (isset($newArticles[$key + 1])) {
+        $articleObj->setNext($newArticles[$key + 1]["article"]);
+    }
+
+    // store feedproperties
+    $feedProperties["articles"][] = $articleObj->getProperties();
+
+    // write files
+    $slug = $articleObj->slug;
+    $handle = fopen("public/$slug.html", "w");
+    fwrite($handle, $articleObj->render());
+    $validFiles[] = "$slug.html";
+    $log[] = "Wrote article: $slug";
+}
 
 $rss = new RSS($feedProperties);
 $index = new Index($feedProperties);
