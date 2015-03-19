@@ -47,9 +47,10 @@ foreach($newArticles as $key => &$article) {
     // store feedproperties
     $feedProperties["articles"][] = $articleObj->getProperties();
 
-    // write files
+    // write files as /slug/index.html
     $slug = $articleObj->slug;
-    $handle = fopen("public/$slug.html", "w");
+    @mkdir("public/$slug");
+    $handle = fopen("public/$slug/index.html", "w");
     fwrite($handle, $articleObj->render());
     $validFiles[] = "$slug.html";
     $log[] = "Wrote article: $slug";
