@@ -1,6 +1,6 @@
 <?php
 
-define("POST_FOLDER", dirname(__FILE__) . "/articles/");
+define("POST_FOLDER", dirname(__FILE__) . "/../content/");
 date_default_timezone_set("Europe/Amsterdam");
 setlocale(LC_TIME, "nl_NL");
 
