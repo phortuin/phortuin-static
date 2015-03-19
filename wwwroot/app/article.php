@@ -112,7 +112,7 @@ class Article {
      */
     private function getRenderable($meta, $content)
     {
-        $mainHTML = markdown($content);
+        $mainHTML = Michelf\Markdown::defaultTransform($content);
         $next = null;
         if ($this->next) {
             $next = array(
