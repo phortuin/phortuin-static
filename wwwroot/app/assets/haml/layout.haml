@@ -1,18 +1,19 @@
 !!!
-%head
-  %title {{title}}
-  %meta{ :charset => "utf-8" }
-  %link{ :rel => "stylesheet", :type => "text/css", :href => "/assets/css/styles.css" }
-  %link{ :rel => "stylesheet", :type => "text/css", :href => "//cloud.webtype.com/css/31a78463-9c2e-4892-bc18-7b77e692955f.css" }
-  %link{ :rel => "author", :href => "humans.txt" }
-  %link{ :rel => "alternate", :type => "application/rss+xml", :title => "RSS", :href => "/rss" }
-  %script{ :src => "/assets/js/header.js", :type => "text/javascript" }
+%html{ :lang => "nl" }
+  %head
+    %title {{title}}
+    %meta{ :charset => "utf-8" }
+    %link{ :rel => "stylesheet", :type => "text/css", :href => "/assets/css/styles.css" }
+    %link{ :rel => "stylesheet", :type => "text/css", :href => "//cloud.webtype.com/css/31a78463-9c2e-4892-bc18-7b77e692955f.css" }
+    %link{ :rel => "author", :href => "humans.txt" }
+    %link{ :rel => "alternate", :type => "application/rss+xml", :title => "RSS", :href => "/rss" }
+    %script{ :src => "/assets/js/header.js", :type => "text/javascript" }
 
-%body{ :class=> "{{#index}}index{{/index}}"}
+  %body{ :class=> "{{#index}}index{{/index}}"}
 
-  %header{ :class => "siteheader container" }
-    %h1
-      %a{ :href => "/" }
-        %img{ :src => "/assets/images/icon.svg" }
+    %header{ :class => "siteheader container" }
+      %h1
+        %a{ :href => "/" }
+          %img{ :src => "/assets/images/icon.svg" }
 
-  {{> template}}
+    {{> template}}
