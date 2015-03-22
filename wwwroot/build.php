@@ -11,14 +11,18 @@ $feedProperties = array(
     "meta" => json_decode(file_get_contents($feedConfig->path()), true),
     "articles" => array()
 );
-$validFiles = array("robots.txt", "humans.txt");
-$skipFiles = array(".", "..");
-
+$validFiles = array(
+    "content",
+    "assets",
+    ".",
+    "..",
+    "robots.txt",
+    "humans.txt"
+);
 $articles = array();
 
-$files = scandir(POST_FOLDER);
-foreach($files as $file) {
-    if (!in_array($file, $skipFiles)) {
+foreach(scandir(POST_FOLDER) as $file) {
+    if (!in_array($file, array(".", ".."))) {
         $fileName = basename($file);
         $slug = array_shift(explode(".", $fileName)); // will fail with myfile.blah.txt, but you shouldnt name your files that anyway
         $file = file_get_contents(POST_FOLDER . $fileName);
@@ -52,7 +56,7 @@ foreach($newArticles as $key => &$article) {
     @mkdir("public/$slug");
     $handle = fopen("public/$slug/index.html", "w");
     fwrite($handle, $articleObj->render());
-    $validFiles[] = "$slug.html";
+    $validFiles[] = "$slug";
     $log[] = "Wrote article: $slug";
 }
 
@@ -72,10 +76,13 @@ $log[] = "Wrote index";
 // cleanup
 $handle = opendir("public");
 while(false !== ($file = readdir($handle))) {
-    if (is_dir("public/$file") === false) {
-        if (array_search($file, $validFiles) === false) {
-            $log[] = "Deleted $file";
-            @unlink("public/$file");
+    if (array_search($file, $validFiles) === false) {
+        $log[] = "Deleted $file";
+        if (is_dir("public/$file")) {
+            unlink("public/$file/index.html");
+            rmdir("public/$file");
+        } else {
+            unlink("public/$file");
         }
     }
 }
@@ -83,4 +90,3 @@ while(false !== ($file = readdir($handle))) {
 foreach ($log as $logLine) {
     echo "$logLine<br/>";
 }
-

@@ -1,2 +1,8 @@
 .DS_Store
 node_modules
+wwwroot/public
+
+!wwwroot/public/robots.txt
+!wwwroot/public/humans.txt
+!wwwroot/public/assets
+!wwwroot/public/content
