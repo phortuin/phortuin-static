@@ -1,11 +1,17 @@
 <div class='container'>
   <ul>
     {{#hero}}
+    <li class='italic'>
+      FEATURING:
+    </li>
     <li class='hero'>
-      <a class='silent' href='/{{hero.slug}}'>{{hero.title}}</a>
-      <time datetime='{{hero.isotime}}'>
-        {{hero.readable_date}}
-      </time>
+      <a class='silent' href='/{{hero.slug}}'>{{{hero.title}}}</a>
+    </li>
+    <li>
+      <br>
+    </li>
+    <li>
+      ALSO THIS:
     </li>
     {{/hero}}
     {{#articles}}
@@ -19,12 +25,9 @@
   </ul>
 </div>
 <footer class='container'>
-  <p class='about'>
-    <a href='/about'>
-      Over deze website
-    </a>
+  <p class='icons'><a href='http://twitter.com/phortuin'><span class='icon-twitter'></span></a><a href='http://www.linkedin.com/in/phortuin'><span class='icon-linkedin'></span></a><!-- %a{ :href => "/rss" }>< -->
+    <!-- %span.icon-feed -->
   </p>
-  <p class='icons'><a href='http://twitter.com/phortuin'><span class='icon-twitter'></span></a><a href='http://www.linkedin.com/in/phortuin'><span class='icon-linkedin'></span></a><a href='/rss'><span class='icon-feed'></span></a></p>
   <p class='copyright'>
     <a href='http://creativecommons.org/licenses/by/3.0/deed'>Alle inhoud CC BY</a>
     Anne Fortuin

@@ -3,7 +3,7 @@
     {{#title}}
     %h1
       %a{ :href => "{{slug}}" }><
-        {{title}}
+        {{{title}}}
     %p
       %time{ :datetime => "{{isotime}}" }
         {{readable_date}}
@@ -21,7 +21,7 @@
     {{#next}}
     %p.rarr
       Lees ook
-      %a{ :href => "{{next.slug}}" }<
+      %a{ :href => "/{{next.slug}}" }<
         {{next.title}}
       &rarr;
     {{/next}}

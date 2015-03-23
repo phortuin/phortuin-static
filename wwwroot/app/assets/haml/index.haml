@@ -1,11 +1,15 @@
 .container
   %ul
     {{#hero}}
+    %li.italic
+      FEATURING:
     %li.hero
       %a{ :href => "/{{hero.slug}}", :class => "silent" }<
-        {{hero.title}}
-      %time{ :datetime => "{{hero.isotime}}" }
-        {{hero.readable_date}}
+        {{{hero.title}}}
+    %li
+      %br
+    %li
+      ALSO THIS:
     {{/hero}}
     {{#articles}}
     %li
@@ -16,17 +20,13 @@
     {{/articles}}
 
 %footer.container
-  %p.about
-    %a{ :href => "/about" }
-      Over deze website
-
   %p.icons
     %a{ :href => "http://twitter.com/phortuin" }><
       %span.icon-twitter
     %a{ :href => "http://www.linkedin.com/in/phortuin" }><
       %span.icon-linkedin
-    %a{ :href => "/rss" }><
-      %span.icon-feed
+    / %a{ :href => "/rss" }><
+    /   %span.icon-feed
 
   %p.copyright
     %a{ :href => "http://creativecommons.org/licenses/by/3.0/deed" }<
