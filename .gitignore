@@ -1,6 +1,6 @@
 .DS_Store
-node_modules
 wwwroot/public
+content/*
 
 !wwwroot/public/robots.txt
 !wwwroot/public/humans.txt
