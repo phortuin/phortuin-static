@@ -8,15 +8,13 @@
         {{{hero.title}}}
     %li
       %br
-    %li
-      ALSO THIS:
+    %li.italic
+      TEVENS:
     {{/hero}}
     {{#articles}}
     %li
       %a{ :href => "/{{slug}}", :class => "silent" }<
         {{title}}
-      %time{ :datetime => "{{isotime}}" }
-        {{readable_date}}
     {{/articles}}
 
 %footer.container
