@@ -1,2 +1,10 @@
 RewriteEngine on
-ErrorDocument 404 /404.html
+# ErrorDocument 404 /404
+
+# Domain name
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+
+# Build URL
+RewriteCond %{REQUEST_URI} /b0da275520918e23dd615e2a747528f1
+RewriteRule .* build.php [L]

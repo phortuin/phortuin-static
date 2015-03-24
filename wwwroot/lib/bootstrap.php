@@ -1,7 +1,11 @@
 <?php
 
+date_default_timezone_set("Europe/Amsterdam");
+setlocale(LC_TIME, "nl_NL");
+
 define("PATH_ROOT", $_SERVER["DOCUMENT_ROOT"]);
 define("PATH_CONFIG", PATH_ROOT . DIRECTORY_SEPARATOR . "config" . DIRECTORY_SEPARATOR . "config.json");
+define("POST_FOLDER", dirname(__FILE__) . "/../../content/");
 
 /**
  * Autoloader for app/blah.php classes
@@ -123,4 +127,33 @@ class array_sorter
         }
     }
 
+}
+
+/**
+ * Slugifies text.
+ * Source: http://stackoverflow.com/questions/2955251/php-function-to-make-slug-url-string
+ */
+function slugify($text)
+{
+  // replace non letter or digits by -
+  $text = preg_replace('~[^\\pL\d]+~u', '-', $text);
+
+  // trim
+  $text = trim($text, '-');
+
+  // transliterate
+  $text = iconv('utf-8', 'us-ascii//TRANSLIT', $text);
+
+  // lowercase
+  $text = strtolower($text);
+
+  // remove unwanted characters
+  $text = preg_replace('~[^-\w]+~', '', $text);
+
+  if (empty($text))
+  {
+    return 'n-a';
+  }
+
+  return $text;
 }
