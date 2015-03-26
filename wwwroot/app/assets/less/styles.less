@@ -55,7 +55,13 @@
 
 // ELEMENT STYLES
 
-* { -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; }
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  quotes: '\201C' '\201D' '\2018' '\2019';
+}
+
 html { font-size: 68.75%;
   @media @m { font-size: 87.5%; }
   @media @l { font-size: 100%; }
@@ -98,14 +104,21 @@ img { display: block; width: 100%; border: 0; border-radius: @radius;
   &[data-altsrc] { cursor: -webkit-zoom-in; cursor: -moz-zoom-in; cursor: zoom-in; }
 }
 ul, ol { .margin-bottom; padding: 0; }
-blockquote { margin-left: -@baseline / 4 * 3; padding-left: @baseline / 2; border-left: @baseline / 4 solid @accent;
+
+blockquote {
+  margin-left: -1.6875em;
+  padding-left: 1.5em;
+  border-left: 0.1875em solid @black;
+
   p { .italic; font-size: 1em; }
   em, i { .regular; }
   strong, b { .bold-italic; }
 }
+
 q {
-  &:before { content: "“"; }
-  &:after { content: "”"; }
+  .italic;
+  display: block;
+  text-indent: -0.75em;
 }
 sup { padding: 0 @baseline / 8; font-size: @small; line-height: @baseline / 2; }
 em, i { .italic;
