@@ -6,3 +6,4 @@ content/*
 !wwwroot/public/humans.txt
 !wwwroot/public/assets
 !wwwroot/public/content
+!wwwroot/public/favicon.ico
