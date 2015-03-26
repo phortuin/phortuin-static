@@ -1,32 +1,28 @@
-<article>
-  <header class='cover' style="background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');"></header>
-  <div class='content container'>
+<article class='container'>
+  <aside>
     {{#title}}
-    <h1>
-      <a href='{{slug}}'>
-        {{title}}
-      </a>
-    </h1>
+    <h1><a href='{{slug}}'>{{{title}}}</a></h1>
+    <p>
+      <time datetime='{{isotime}}'>
+        {{readable_date}}
+      </time>
+    </p>
     {{/title}}
-    <h2>
-      {{description}}
-    </h2>
-    <div class='meta'>
-      5 minute read.
-    </div>
-    <div class='main'>
-      {{{main}}}
-    </div>
-    {{#imageCredits}}
-    <p class='credits'>
-      Image credits:
-      <a href='{{imageSource}}'>
-        {{{imageCredits}}}
-      </a>
-    </p>
-    {{/imageCredits}}
-    <p class='date'>
-      Published on {{date}}
-    </p>
+  </aside>
+  <div class='main'>
+    {{{main}}}
   </div>
+  <footer>
+    <!-- %p.larr -->
+    <!-- &larr; -->
+    <!-- %a{ :href => "/" }< -->
+    <!-- Naar overzicht -->
+    {{#next}}
+    <p class='rarr'>
+      Lees ook
+      <a href='/{{next.slug}}'>{{next.title}}</a>
+      &rarr;
+    </p>
+    {{/next}}
+  </footer>
 </article>

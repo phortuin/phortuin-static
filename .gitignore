@@ -1,1 +1,9 @@
 .DS_Store
+wwwroot/public
+content/*
+
+!wwwroot/public/robots.txt
+!wwwroot/public/humans.txt
+!wwwroot/public/assets
+!wwwroot/public/content
+!wwwroot/public/favicon.ico

@@ -1,24 +1,34 @@
-.content
-  %article.index
+.container
+  %ul
     {{#hero}}
-    .hero
-      %h1
-        %a{ :href => "/{{hero.slug}}" }
-          {{hero.title}}
-      %p
-        {{hero.description}}
-      %p.date
-        Published on {{hero.date}}
-      {{/hero}}
-
-    %h2 Recommended reading
-
+    %li.italic
+      FEATURING:
+    %li.hero
+      %a{ :href => "/{{hero.slug}}", :class => "silent" }<
+        {{{hero.title}}}
+    %li
+      %br
+    %li.italic
+      TEVENS:
+    {{/hero}}
     {{#articles}}
-    %h3
-      %a{ :href => "/{{slug}}" }
+    %li
+      %a{ :href => "/{{slug}}", :class => "silent" }<
         {{title}}
-    %p.date
-      Published on {{date}}
-    %p
-      {{intro}}
     {{/articles}}
+
+%footer.container
+  %p.icons
+    %a{ :href => "http://twitter.com/phortuin" }><
+      %span.icon-twitter
+    %a{ :href => "http://www.linkedin.com/in/phortuin" }><
+      %span.icon-linkedin
+    / %a{ :href => "/rss" }><
+    /   %span.icon-feed
+
+  %p.copyright
+    %a{ :href => "http://creativecommons.org/licenses/by/3.0/deed" }<
+      Alle inhoud CC BY
+    Anne Fortuin
+    %br
+    Laatste wijziging: {{ latest_update }}

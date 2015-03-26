@@ -1,167 +1,140 @@
 <?php
 
-/**
-* Handles multidimentional array sorting by a key (not recursive)
-*
-* @author Oliwier Ptak <aleczapka at gmx dot net>
-*/
-class array_sorter
-{
-    var $skey = false;
-    var $sarray = false;
-    var $sasc = true;
-
-    /**
-    * Constructor
-    *
-    * @access public
-    * @param mixed $array array to sort
-    * @param string $key array key to sort by
-    * @param boolean $asc sort order (ascending or descending)
-    */
-    function array_sorter(&$array, $key, $asc=true)
-    {
-        $this->sarray = $array;
-        $this->skey = $key;
-        $this->sasc = $asc;
-    }
-
-    /**
-    * Sort method
-    *
-    * @access public
-    * @param boolean $remap if true reindex the array to rewrite indexes
-    */
-    function sortit($remap=true)
-    {
-        $array = &$this->sarray;
-        uksort($array, array($this, "_as_cmp"));
-        if ($remap)
-        {
-            $tmp = array();
-            while (list($id, $data) = each($array))
-                $tmp[] = $data;
-            return $tmp;
-        }
-        return $array;
-    }
-
-    /**
-    * Custom sort function
-    *
-    * @access private
-    * @param mixed $a an array entry
-    * @param mixed $b an array entry
-    */
-    function _as_cmp($a, $b)
-    {
-        //since uksort will pass here only indexes get real values from our array
-        if (!is_array($a) && !is_array($b))
-        {
-            $a = $this->sarray[$a][$this->skey];
-            $b = $this->sarray[$b][$this->skey];
-        }
-
-        //if string - use string comparision
-        if (!ctype_digit($a) && !ctype_digit($b))
-        {
-            if ($this->sasc)
-                return strcasecmp($a, $b);
-            else 
-                return strcasecmp($b, $a);
-        }
-        else
-        {
-            if (intval($a) == intval($b)) 
-                return 0;
-
-            if ($this->sasc)
-                return (intval($a) > intval($b)) ? -1 : 1;
-            else
-                return (intval($a) > intval($b)) ? 1 : -1;
-        }
-    }
-
-}
-
 require_once "lib/bootstrap.php";
 
-$feed = new File("feed", "config");
-$feedProperties = array();
-$feedProperties["meta"] = json_decode(file_get_contents($feed->path()), true);
-$feedProperties["articles"] = array();
-
-$validFiles = array("robots.txt", "humans.txt");
-
-$articles = $dropbox->metaData("articles");
-foreach($articles["body"]->contents as $file) {
-    if (!$file->is_dir) {
-        $fileName = basename($file->path);
-        $slug = explode(".", $fileName);
-        $slug = $slug[0];
-        $file = $dropbox->getFile($file->path);
-        $request = new Request($slug);
-        $article = new Article($request->getDocument(), $file);
-        $feedProperties["articles"][] = $article->getProperties();
-        $handle = fopen("public/$slug.html", "w");
-        fwrite($handle, $article->render());
-        $validFiles[] = "$slug.html";
-        $log[] = "Wrote article: $slug";
-    }
+//md5 hash of the word 'build'
+if ($_SERVER["REQUEST_URI"] != "/b0da275520918e23dd615e2a747528f1") {
+    header("Location: /");
 }
 
-$pages = $dropbox->metaData();
-foreach($pages["body"]->contents as $file) {
-    if (!$file->is_dir) {
-        $fileName = basename($file->path);
-        $slug = explode(".", $fileName);
-        $slug = $slug[0];
-        $file = $dropbox->getFile($file->path);
-        $request = new Request($slug);
-        $article = new Article($request->getDocument(), $file);
-        $handle = fopen("public/$slug.html", "w");
-        fwrite($handle, $article->render());
-        $validFiles[] = "$slug.html";
-        $log[] = "Wrote page: $slug";
-    }
-}
+function build($verbose = false) {
 
-foreach ($feedProperties["articles"] as &$article)
-{
-    $article["timestamp"] = strtotime($article["date"]);
-    $article["isotime"] = date("c", strtotime($article["date"]));
-}
+    $feedConfig = new File("feed", "config");
+    $feedProperties = array(
+        "meta" => json_decode(file_get_contents($feedConfig->path()), true),
+        "articles" => array()
+    );
+    $validFiles = array(
+        "content",
+        "assets",
+        ".",
+        "..",
+        "robots.txt",
+        "humans.txt"
+    );
+    $articles = array();
 
-$sorter = new array_sorter($feedProperties["articles"], "timestamp", true);
-$newArticles = $sorter->sortit();
-
-$feedProperties["articles"] = $newArticles;
-
-$rss = new RSS($feedProperties);
-$index = new Index($feedProperties);
-
-$handle = fopen("public/rss.xml", "w");
-fwrite($handle, $rss->render());
-$validFiles[] = "rss.xml";
-$log[] = "Wrote RSS";
-
-$handle = fopen("public/index.html", "w");
-fwrite($handle, $index->render());
-$validFiles[] = "index.html";
-$log[] = "Wrote index";
-
-// cleanup
-$handle = opendir("public");
-while(false !== ($file = readdir($handle))) {
-    if (is_dir("public/$file") === false) {
-        if (array_search($file, $validFiles) === false) {
-            $log[] = "Deleted $file";
-            @unlink("public/$file");
+    foreach(scandir(POST_FOLDER) as $file) {
+        if (!in_array($file, array(".", ".."))) {
+            $fileName = basename($file);
+            $slug = array_shift(explode(".", $fileName)); // will fail with myfile.blah.txt, but you shouldnt name your files that anyway
+            $file = file_get_contents(POST_FOLDER . $fileName);
+            $article = new Article($slug, $file);
+            $articles[] = array(
+                "slug" => $slug,
+                "timestamp" => $article->getTimestamp(),
+                "article" => $article
+            );
         }
     }
+
+    $sorter = new array_sorter($articles, "timestamp", true);
+    $newArticles = $sorter->sortit();
+
+    foreach($newArticles as $key => &$article) {
+
+        // set article object to local var
+        $articleObj = $article["article"];
+
+        // set article's 'next'
+        if (isset($newArticles[$key + 1])) {
+            $articleObj->setNext($newArticles[$key + 1]["article"]);
+        }
+
+        // store feedproperties
+        $feedProperties["articles"][] = $articleObj->getProperties();
+
+        // write files as /slug/index.html
+        $slug = $articleObj->slug;
+        @mkdir("public/$slug");
+        $handle = fopen("public/$slug/index.html", "w");
+        fwrite($handle, $articleObj->render());
+        $validFiles[] = "$slug";
+        $log[] = "Wrote article: $slug";
+    }
+
+    $rss = new RSS($feedProperties);
+    $index = new Index($feedProperties);
+
+    $handle = fopen("public/rss.xml", "w");
+    fwrite($handle, $rss->render());
+    $validFiles[] = "rss.xml";
+    $log[] = "Wrote RSS";
+
+    $handle = fopen("public/index.html", "w");
+    fwrite($handle, $index->render());
+    $validFiles[] = "index.html";
+    $log[] = "Wrote index";
+
+    // cleanup
+    $handle = opendir("public");
+    while(false !== ($file = readdir($handle))) {
+        if (array_search($file, $validFiles) === false) {
+            $log[] = "Deleted $file";
+            if (is_dir("public/$file")) {
+                unlink("public/$file/index.html");
+                rmdir("public/$file");
+            } else {
+                unlink("public/$file");
+            }
+        }
+    }
+
+    if ($verbose) {
+        foreach ($log as $logLine) {
+            echo "$logLine<br/>";
+        }
+    }
+
 }
 
-foreach ($log as $logLine) {
-    echo "$logLine<br/>";
+//
+//  HERE WE GO
+//
+
+$method = $_SERVER["REQUEST_METHOD"];
+
+if ($method == "POST") {
+
+  $json = json_decode($_POST["payload"], true);
+
+  // vewy bad
+  if ($json) {
+      $published = !isset($_GET["preview"]);
+      $filename = slugify($json["name"]);
+      $file = POST_FOLDER . "$filename.md";
+
+      $meta = array(
+        "title" => $json["name"],
+        "date" => $json["created_at"],
+        "last_modified" => $json["updated_at"],
+        "published" => $published
+      );
+
+      $filecontents = json_encode($meta, JSON_PRETTY_PRINT) . "\n\n" . $json["content"];
+
+      file_put_contents($file, $filecontents);
+
+      build();
+
+      header($_SERVER["SERVER_PROTOCOL"] . " 302 Found");
+      if ($published) {
+        header("Location: http://phortuin.nl/$filename.html"); // Tells Draftin where file was published
+      }
+  } else {
+      header($_SERVER["SERVER_PROTOCOL"] . " 400 Bad Request");
+  }
+
+} elseif ($method == "GET") {
+    build(true);
 }
-    

@@ -12,6 +12,23 @@ class Article {
         $this->file = $file;
     }
 
+    public function getTimestamp()
+    {
+        list($meta, $content) = $this->getMetaAndContent();
+        return strtotime($meta["date"]);
+    }
+
+    public function getTitle()
+    {
+        list($meta, $content) = $this->getMetaAndContent();
+        return $meta["title"];
+    }
+
+    public function setNext($article = Article)
+    {
+        $this->next = $article;
+    }
+
     /**
      * Render the article
      * The main layout template is rendered using the article's template as a partial
@@ -45,7 +62,8 @@ class Article {
     {
         $contentParts = explode("\n\n", $this->rawContent());
         $meta = json_decode(array_shift($contentParts), true);
-        $meta["date"] = date("M j, Y", strtotime($meta["date"]));
+        $meta["readable_date"] = strftime("%e %B", strtotime($meta["date"]));
+        $meta["isotime"] = date("c", strtotime($meta["date"]));
         $content = implode("\n\n", $contentParts);
         return array($meta, $content);
     }
@@ -58,7 +76,7 @@ class Article {
         list($meta, $content) = $this->getMetaAndContent();
         $meta["slug"] = $this->slug;
         $meta["template"] = $this->templateName($meta);
-        $meta["date"] = date("M j, Y", strtotime($meta["date"]));
+        $meta["rsscontent"] = $content;
         return $meta;
     }
 
@@ -68,7 +86,7 @@ class Article {
      */
     public function rawContent()
     {
-        return $this->file["data"];
+        return $this->file;
     }
 
     /**
@@ -94,11 +112,19 @@ class Article {
      */
     private function getRenderable($meta, $content)
     {
-        $mainHTML = markdown($content);
-        return array_merge($meta, 
+        $mainHTML = Michelf\Markdown::defaultTransform($content);
+        $next = null;
+        if ($this->next) {
+            $next = array(
+                "slug" => $this->next->slug,
+                "title" => $this->next->getTitle()
+            );
+        }
+        return array_merge($meta,
             array(
                 "main" => $mainHTML,
-                "template" => "article"
+                "template" => "article",
+                "next" => $next
             )
         );
     }

@@ -3,7 +3,7 @@
 class Index {
 
     /**
-     * Page is responsible for retrieving the article including meta data
+     * Index is responsible for creating an index of articles
      * @param String filename
      */
     public function __construct($feed = array())
@@ -31,7 +31,12 @@ class Index {
     private function getArticles()
     {
         $hero = array_shift($this->feed["articles"]);
-        return array("hero" => $hero, "articles" => $this->feed["articles"]);
+        return array(
+            "hero" => $hero,
+            "articles" => $this->feed["articles"],
+            "index" => true,
+            "latest_update" => strftime("%e %B", strtotime($hero["date"]))
+        );
     }
 
     /**

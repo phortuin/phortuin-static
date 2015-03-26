@@ -1,30 +1,27 @@
-%article
-  %header.cover{ :style => "background-image: url('/content/images/{{#hero.image}}{{hero.image}}{{/hero.image}}{{#image}}{{image}}{{/image}}');" }
-
-  .content.container
+%article.container
+  %aside
     {{#title}}
     %h1
-      %a{ :href => "{{slug}}" }
-        {{title}}
+      %a{ :href => "{{slug}}" }><
+        {{{title}}}
+    %p
+      %time{ :datetime => "{{isotime}}" }
+        {{readable_date}}
     {{/title}}
 
-    %h2
-      {{description}}
+  .main
+    {{{main}}}
 
-    .meta
-      5 minute read.
+  %footer
+    / %p.larr
+    /   &larr;
+    /   %a{ :href => "/" }<
+    /     Naar overzicht
 
-
-
-    .main
-      {{{main}}}
-
-    {{#imageCredits}}
-    %p.credits
-      Image credits:
-      %a{ :href => "{{imageSource}}" }
-        {{{imageCredits}}}
-    {{/imageCredits}}
-
-    %p.date
-      Published on {{date}}
+    {{#next}}
+    %p.rarr
+      Lees ook
+      %a{ :href => "/{{next.slug}}" }<
+        {{next.title}}
+      &rarr;
+    {{/next}}
