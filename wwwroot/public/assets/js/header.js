@@ -1,2 +1,2 @@
-var openInBlank=function(e){var n=e?e.target:window.event.srcElement;window.open(n),"function"==typeof e.preventDefault?e.preventDefault():e.returnValue=!1},externalLinks=function(){for(var e=0,n=document.getElementsByTagName("a");e!==n.length;)/https?:\/\//.test(n[e].getAttribute("href"))&&n[e].addEventListener("click",openInBlank,!1),e++};window.onload=function(){externalLinks()};
+var openInBlank=function(e){window.open(this.href),"function"==typeof e.preventDefault?e.preventDefault():e.returnValue=!1},externalLinks=function(){for(var e=0,n=document.getElementsByTagName("a");e!==n.length;)/https?:\/\//.test(n[e].getAttribute("href"))&&n[e].addEventListener("click",openInBlank,!1),e++};window.onload=function(){externalLinks()};
 //# sourceMappingURL=header.js.map
