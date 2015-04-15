@@ -12,18 +12,42 @@ class Article {
         $this->file = $file;
     }
 
+    /**
+     * Gets timestamp (date) from meta content
+     * @return Number
+     */
     public function getTimestamp()
     {
         list($meta, $content) = $this->getMetaAndContent();
         return strtotime($meta["date"]);
     }
 
+    /**
+     * Gets title from meta content
+     * @return String
+     */
     public function getTitle()
     {
         list($meta, $content) = $this->getMetaAndContent();
         return $meta["title"];
     }
 
+    /**
+     * Gets whether article is published based on meta content
+     * @return Boolean
+     */
+    public function getPublished()
+    {
+        list($meta, $content) = $this->getMetaAndContent();
+        return (Boolean) $meta["published"];
+    }
+
+    /**
+     * Set article's next property to hold an article
+     * Used when building a list of articles & rendering a page where the
+     * 'next' article should be easily accessed on the page
+     * @param Article $article
+     */
     public function setNext($article = Article)
     {
         $this->next = $article;
@@ -64,6 +88,7 @@ class Article {
         $meta = json_decode(array_shift($contentParts), true);
         $meta["readable_date"] = strftime("%e %B", strtotime($meta["date"]));
         $meta["isotime"] = date("c", strtotime($meta["date"]));
+        $meta["slug"] = $this->slug;
         $content = implode("\n\n", $contentParts);
         return array($meta, $content);
     }
