@@ -20,7 +20,14 @@ function build($verbose = false) {
         ".",
         "..",
         "robots.txt",
-        "humans.txt"
+        "humans.txt",
+        "preview",
+        ".htaccess",
+        "favicon.ico"
+    );
+    $validPreviews = array(
+        ".",
+        ".."
     );
     $articles = array();
 
@@ -46,21 +53,36 @@ function build($verbose = false) {
         // set article object to local var
         $articleObj = $article["article"];
 
-        // set article's 'next'
-        if (isset($newArticles[$key + 1])) {
-            $articleObj->setNext($newArticles[$key + 1]["article"]);
+        if ($articleObj->getPublished()) {
+
+            // set article's 'next'
+            if (isset($newArticles[$key + 1])) {
+                $articleObj->setNext($newArticles[$key + 1]["article"]);
+            }
+
+            // store feedproperties
+            $feedProperties["articles"][] = $articleObj->getProperties();
+
+            // write files as /slug/index.html
+            $slug = $articleObj->slug;
+
+            @mkdir("public/$slug");
+            $handle = fopen("public/$slug/index.html", "w");
+            $validFiles[] = "$slug";
+            $log[] = "Wrote article: $slug";
+            fwrite($handle, $articleObj->render());
+
+        } else {
+
+            $slug = $articleObj->slug;
+
+            @mkdir("public/preview/$slug");
+            $handle = fopen("public/preview/$slug/index.html", "w");
+            $validPreviews[] = "$slug";
+            $log[] = "Wrote preview: $slug";
+            fwrite($handle, $articleObj->render());
+
         }
-
-        // store feedproperties
-        $feedProperties["articles"][] = $articleObj->getProperties();
-
-        // write files as /slug/index.html
-        $slug = $articleObj->slug;
-        @mkdir("public/$slug");
-        $handle = fopen("public/$slug/index.html", "w");
-        fwrite($handle, $articleObj->render());
-        $validFiles[] = "$slug";
-        $log[] = "Wrote article: $slug";
     }
 
     $rss = new RSS($feedProperties);
@@ -90,6 +112,19 @@ function build($verbose = false) {
         }
     }
 
+    $handle = opendir("public/preview");
+    while(false !== ($file = readdir($handle))) {
+        if (array_search($file, $validPreviews) === false) {
+            $log[] = "Deleted preview/$file";
+            if (is_dir("public/preview/$file")) {
+                unlink("public/preview/$file/index.html");
+                rmdir("public/preview/$file");
+            } else {
+                unlink("public/preview/$file");
+            }
+        }
+    }
+
     if ($verbose) {
         foreach ($log as $logLine) {
             echo "$logLine<br/>";
@@ -110,6 +145,7 @@ if ($method == "POST") {
 
   // vewy bad
   if ($json) {
+
       $published = !isset($_GET["preview"]);
       $filename = slugify($json["name"]);
       $file = POST_FOLDER . "$filename.md";
@@ -127,12 +163,15 @@ if ($method == "POST") {
 
       build();
 
-      header($_SERVER["SERVER_PROTOCOL"] . " 302 Found");
       if ($published) {
+        header($_SERVER["SERVER_PROTOCOL"] . " 302 Found");
         header("Location: http://phortuin.nl/$filename.html"); // Tells Draftin where file was published
       }
+
   } else {
+
       header($_SERVER["SERVER_PROTOCOL"] . " 400 Bad Request");
+
   }
 
 } elseif ($method == "GET") {
