@@ -6,11 +6,17 @@
     %meta{ :name => "viewport", :content => "width=device-width,initial-scale=1" }
     %link{ :rel => "stylesheet", :type => "text/css", :href => "/assets/css/styles.css" }
     %link{ :rel => "stylesheet", :type => "text/css", :href => "//cloud.webtype.com/css/31a78463-9c2e-4892-bc18-7b77e692955f.css" }
-    %link{ :rel => "author", :href => "humans.txt" }
+    %link{ :rel => "author", :href => "/humans.txt" }
     %link{ :rel => "alternate", :type => "application/rss+xml", :title => "RSS", :href => "/rss" }
+    %link{ :rel => "canonical", :href => "http://www.phortuin.nl/{{#slug}}{{slug}}/{{/slug}}" }
     %script{ :src => "/assets/js/header.js", :type => "text/javascript" }
 
-  %body{ :class=> "{{#index}}index{{/index}}"}
+  %body{ :class=> "{{#index}}index{{/index}}" }
+
+    {{^index}}{{^published}}
+    .preview{ :onclick => "this.style.display='none'" }
+      You are previewing ‘{{title}}’
+    {{/published}}{{/index}}
 
     %header{ :class => "siteheader container" }
       %h1
