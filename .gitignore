@@ -1,9 +1,10 @@
 .DS_Store
-wwwroot/public
+wwwroot/public/*
 content/*
 
-!wwwroot/public/robots.txt
+!wwwroot/public/.htaccess
+!wwwroot/public/favicon.ico
 !wwwroot/public/humans.txt
+!wwwroot/public/robots.txt
 !wwwroot/public/assets
 !wwwroot/public/content
-!wwwroot/public/favicon.ico
