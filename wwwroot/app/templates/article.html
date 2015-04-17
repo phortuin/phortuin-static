@@ -1,15 +1,15 @@
-<article class='container'>
+<article class="container">
   <aside>
     {{#title}}
-    <h1><a href='{{slug}}'>{{{title}}}</a></h1>
+    <h1><a href="{{slug}}">{{{title}}}</a></h1>
     <p>
-      <time datetime='{{isotime}}'>
+      <time datetime="{{isotime}}">
         {{readable_date}}
       </time>
     </p>
     {{/title}}
   </aside>
-  <div class='main'>
+  <div class="main">
     {{{main}}}
   </div>
   <footer>
@@ -18,9 +18,9 @@
     <!-- %a{ :href => "/" }< -->
     <!-- Naar overzicht -->
     {{#next}}
-    <p class='rarr'>
+    <p class="rarr">
       Lees ook
-      <a href='/{{next.slug}}'>{{next.title}}</a>
+      <a href="/{{next.slug}}">{{next.title}}</a>
       &rarr;
     </p>
     {{/next}}

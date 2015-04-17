@@ -43,6 +43,49 @@ class Article {
     }
 
     /**
+     * Gets image from raw article content (markdown) by parsing a regular
+     * expression, matching ![Alt text](file_url.ext)
+     * @return String
+     */
+    public function getImage()
+    {
+        list($meta, $content) = $this->getMetaAndContent();
+        preg_match_all("/\!\[.+\]\((.+)\)/", $content, $matches);
+        if ($matches[1][0]) {
+            return $matches[1][0];
+        } else {
+            return "http://www.phortuin.nl/assets/images/champ.jpg";
+        }
+    }
+
+    /**
+     * Get article's description by substringing 156 characters from
+     * the article's content (preferably by striptagging HTML, since that's the
+     * closest to the actual representation of text in the browser we can get)
+     * @param string $html   The article's HTML
+     * @param number $length Truncate at this character
+     */
+    public function getDescription($html = "", $length = 156) {
+        if ($html) {
+            $content = strip_tags($html);
+        } else {
+            list($meta, $content) = $this->getMetaAndContent();
+        }
+        return substr(trim($content), 0, $length);
+    }
+
+    /**
+     * Get article's description, with some'mo characters than the default
+     * 156 that is 'safe', since Fb and Tw support pretty much whatever
+     * @param string $html   The article's HTML
+     * @param number $length Truncate at this character
+     *
+     */
+    public function getTallDescription($html = "", $length = 300) {
+        return $this->getDescription($html, $length);
+    }
+
+    /**
      * Set article's next property to hold an article
      * Used when building a list of articles & rendering a page where the
      * 'next' article should be easily accessed on the page
@@ -149,7 +192,10 @@ class Article {
             array(
                 "main" => $mainHTML,
                 "template" => "article",
-                "next" => $next
+                "next" => $next,
+                "image" => $this->getImage(),
+                "description" => $this->getDescription($mainHTML),
+                "description_tall" => $this->getTallDescription($mainHTML)
             )
         );
     }

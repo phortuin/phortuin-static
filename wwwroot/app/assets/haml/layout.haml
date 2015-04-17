@@ -4,11 +4,24 @@
     %title {{title}}
     %meta{ :charset => "utf-8" }
     %meta{ :name => "viewport", :content => "width=device-width,initial-scale=1" }
+    %meta{ :name => "description", :content => "{{description}}" }
     %link{ :rel => "stylesheet", :type => "text/css", :href => "/assets/css/styles.css" }
     %link{ :rel => "stylesheet", :type => "text/css", :href => "//cloud.webtype.com/css/31a78463-9c2e-4892-bc18-7b77e692955f.css" }
     %link{ :rel => "author", :href => "/humans.txt" }
     %link{ :rel => "alternate", :type => "application/rss+xml", :title => "RSS", :href => "/rss" }
-    %link{ :rel => "canonical", :href => "http://www.phortuin.nl/{{#slug}}{{slug}}/{{/slug}}" }
+    %link{ :rel => "canonical", :href => "http://www.phortuin.nl/{{slug}}" }
+    %meta{ :property => "og:type", :content => "article" }
+    %meta{ :property => "og:url", :content => "http://www.phortuin.nl/{{slug}}" }
+    %meta{ :property => "og:title", :content => "{{title}}" }
+    %meta{ :property => "og:site_name", :content => "www.phortuin.nl" }
+    %meta{ :property => "og:description", :content => "{{description_tall}}" }
+    %meta{ :property => "og:image", :content => "{{image}}" }
+    %meta{ :property => "twitter:card", :content => "summary" }
+    %meta{ :property => "twitter:site", :content => "@phortuin" }
+    %meta{ :property => "twitter:title", :content => "{{title}}" }
+    %meta{ :property => "twitter:description", :content => "{{description_tall}}" }
+    %meta{ :property => "twitter:image", :content => "{{image}}" }
+    %meta{ :property => "twitter:url", :content => "http://www.phortuin.nl/{{slug}}" }
     %script{ :src => "/assets/js/header.js", :type => "text/javascript" }
 
   %body{ :class=> "{{#index}}index{{/index}}" }

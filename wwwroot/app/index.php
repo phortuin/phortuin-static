@@ -35,7 +35,11 @@ class Index {
             "hero" => $hero,
             "articles" => $this->feed["articles"],
             "index" => true,
-            "latest_update" => strftime("%e %B", strtotime($hero["date"]))
+            "latest_update" => strftime("%e %B", strtotime($hero["date"])),
+            "description" => "Een bonte verzameling gelegenheidsverhalen",
+            "description_tall" => "Een bonte verzameling gelegenheidsverhalen",
+            "image" => "http://www.phortuin.nl/assets/images/champ.jpg",
+            "title" => "Phortuin.nl"
         );
     }
 
