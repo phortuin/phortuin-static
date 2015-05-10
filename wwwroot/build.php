@@ -112,6 +112,7 @@ function build($verbose = false) {
     //rss ignores pages, obviously
     $rss = new RSS($feedProperties);
     $index = new Index($feedProperties);
+    $four04 = new Page("404");
 
     $handle = fopen("public/rss.xml", "w");
     fwrite($handle, $rss->render());
@@ -122,6 +123,11 @@ function build($verbose = false) {
     fwrite($handle, $index->render());
     $validFiles[] = "index.html";
     $log[] = "    index";
+
+    $handle = fopen("public/404.html", "w");
+    fwrite($handle, $four04->render());
+    $validFiles[] = "404.html";
+    $log[] = "    404";
 
     // cleanup
     $handle = opendir("public");
