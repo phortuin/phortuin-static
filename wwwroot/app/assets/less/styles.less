@@ -45,7 +45,12 @@
 .t { .grid;
   img { height: 10 * @baseline; }
 }
-.underline(@color, @background-color: transparent) { background: @background-color linear-gradient(to bottom, @background-color 88%, @color 96%, @color 100%); color: @color; }
+
+.underline(@color, @background-color: transparent) {
+  background: @background-color linear-gradient(to bottom, @background-color 92%, @color 96%, @color 100%);
+  color: @color;
+}
+
 .border-bottom(@color, @padding) { .underline(@color); background-position: 0 (@baseline + @padding) - 0.375em; // because of rounding to pixels by the browser
   @media @m { background-position: 0 (@baseline + @padding) - 0.25em; }
 }
@@ -85,26 +90,69 @@ h1, h2, h3, p, li, small, blockquote, figcaption {
   font-feature-settings: "kern", "liga", "ss06", "ss05", "ss02"; // feature cheat sheet: http://blog.webtype.com/?p=4764
 }
 h1, h2, h3 { margin: 0; }
-h2 { .bold;
-  a { background: none; color: @black; }
-  & + figure { margin-top: @baseline; }
-  time { .regular; display: none;
-    @media @m { display: inline; }
+h2 {
+  .bold;
+  font-size: 1.0625em;
+
+  a {
+    background: none;
+    color: @black;
+  }
+
+  & + figure {
+    margin-top: @baseline;
+  }
+
+  time {
+    .regular;
+    display: none;
+
+    @media @m {
+      display: inline;
+    }
   }
 }
-h3 { .regular; }
+
+h3 {
+  .regular;
+}
+
 body.index {
   h2 { padding-left: @baseline / 2; text-indent: -@baseline / 2; line-height: @lineheight * 1.0625;
     @media @m { line-height: @lineheight; }
   }
 }
-p, blockquote { .margin-bottom; }
-p:last-child, figure:last-child { margin-bottom: 0; }
-a { .underline(@black); text-decoration: none;
-  &:hover { .underline(@black); }
-  &.silent { background: none; color: @black; }
-  img { border: 0; }
+
+p,
+blockquote {
+  .margin-bottom;
 }
+
+p:last-child,
+figure:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  .underline(@black);
+  text-decoration: none;
+  padding-bottom: 0.125em;
+
+  &:hover {
+    .underline(@black);
+  }
+
+  &.silent,
+  &[rel="tel"] {
+    background: none;
+    color: @black;
+  }
+
+  img {
+    border: 0;
+  }
+}
+
 figure { .margin-bottom; display: block;
   &.zoomed { margin-left: -50%; width: 200%;
     img { cursor: -webkit-zoom-out; cursor: -moz-zoom-out; cursor: zoom-out; }
@@ -206,6 +254,11 @@ strong, b { .bold;
   background: @red;
   color: white;
   cursor: pointer;
+  left: 0;
+
+  @media @m {
+    left: auto;
+  }
 }
 
 main { .margin-bottom-only; display: block;
@@ -281,7 +334,6 @@ aside {
   a {
     .italic;
     background: @yellow;
-    padding: 0.25em 0;
 
     &:hover {
       background: @yellow;
@@ -336,7 +388,6 @@ footer {
 li.hero a {
   .italic;
   background-color: @yellow;
-  padding: 0.25em 0;
 
   &:hover {
     background: @yellow;
