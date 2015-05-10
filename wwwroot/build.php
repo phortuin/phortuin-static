@@ -7,6 +7,37 @@ if ($_SERVER["REQUEST_URI"] != "/b0da275520918e23dd615e2a747528f1") {
     header("Location: /");
 }
 
+function getSources($folder)
+{
+    foreach(scandir($folder) as $file) {
+        if (!in_array($file, array(".", ".."))) {
+            $fileName = basename($file);
+            $slug = array_shift(explode(".", $fileName)); // will fail with myfile.blah.txt, but you shouldnt name your files that anyway
+            $file = file_get_contents($folder . $fileName);
+            $article = new Article($slug, $file);
+            $articles[] = array(
+                "slug" => $slug,
+                "timestamp" => $article->getTimestamp(),
+                "article" => $article
+            );
+        }
+    }
+
+    return $articles;
+}
+
+function writeFile($articleObj, $preview = false)
+{
+    $slug = $articleObj->slug;
+    $path = "public/" . ($preview ? "preview/" : "") . $slug;
+    @mkdir($path);
+    $handle = fopen($path . "/index.html", "w");
+    fwrite($handle, $articleObj->render());
+
+    return $slug;
+}
+
+
 function build($verbose = false) {
 
     $feedConfig = new File("feed", "config");
@@ -29,21 +60,7 @@ function build($verbose = false) {
         ".",
         ".."
     );
-    $articles = array();
-
-    foreach(scandir(POST_FOLDER) as $file) {
-        if (!in_array($file, array(".", ".."))) {
-            $fileName = basename($file);
-            $slug = array_shift(explode(".", $fileName)); // will fail with myfile.blah.txt, but you shouldnt name your files that anyway
-            $file = file_get_contents(POST_FOLDER . $fileName);
-            $article = new Article($slug, $file);
-            $articles[] = array(
-                "slug" => $slug,
-                "timestamp" => $article->getTimestamp(),
-                "article" => $article
-            );
-        }
-    }
+    $articles = getSources(ARTICLES_FOLDER);
 
     $sorter = new array_sorter($articles, "timestamp", true);
     $newArticles = $sorter->sortit();
@@ -64,45 +81,53 @@ function build($verbose = false) {
             $feedProperties["articles"][] = $articleObj->getProperties();
 
             // write files as /slug/index.html
-            $slug = $articleObj->slug;
+            $slug = writeFile($articleObj);
+            $validFiles[] = $slug;
+            $log[] = " A  $slug";
 
-            @mkdir("public/$slug");
-            $handle = fopen("public/$slug/index.html", "w");
-            $validFiles[] = "$slug";
-            $log[] = "Wrote article: $slug";
-            fwrite($handle, $articleObj->render());
 
         } else {
 
-            $slug = $articleObj->slug;
-
-            @mkdir("public/preview/$slug");
-            $handle = fopen("public/preview/$slug/index.html", "w");
-            $validPreviews[] = "$slug";
-            $log[] = "Wrote preview: $slug";
-            fwrite($handle, $articleObj->render());
-
+            $slug = writeFile($articleObj, true);
+            $validPreviews[] = $slug;
+            $log[] = "(A) $slug";
         }
     }
 
+    $pages = getSources(PAGES_FOLDER);
+
+    foreach($pages as $key => &$page) {
+        $pageObj = $page["article"];
+        if ($pageObj->getPublished()) {
+            $slug = writeFile($pageObj);
+            $validFiles[] = $slug;
+            $log[] = " P  $slug";
+        } else {
+            $slug = writeFile($pageObj, true);
+            $validPreviews[] = $slug;
+            $log[] = "(P) $slug";
+        }
+    }
+
+    //rss ignores pages, obviously
     $rss = new RSS($feedProperties);
     $index = new Index($feedProperties);
 
     $handle = fopen("public/rss.xml", "w");
     fwrite($handle, $rss->render());
     $validFiles[] = "rss.xml";
-    $log[] = "Wrote RSS";
+    $log[] = "    RSS";
 
     $handle = fopen("public/index.html", "w");
     fwrite($handle, $index->render());
     $validFiles[] = "index.html";
-    $log[] = "Wrote index";
+    $log[] = "    index";
 
     // cleanup
     $handle = opendir("public");
     while(false !== ($file = readdir($handle))) {
         if (array_search($file, $validFiles) === false) {
-            $log[] = "Deleted $file";
+            $log[] = " D  $file";
             if (is_dir("public/$file")) {
                 unlink("public/$file/index.html");
                 rmdir("public/$file");
@@ -115,7 +140,7 @@ function build($verbose = false) {
     $handle = opendir("public/preview");
     while(false !== ($file = readdir($handle))) {
         if (array_search($file, $validPreviews) === false) {
-            $log[] = "Deleted preview/$file";
+            $log[] = "(D) $file";
             if (is_dir("public/preview/$file")) {
                 unlink("public/preview/$file/index.html");
                 rmdir("public/preview/$file");
@@ -126,9 +151,11 @@ function build($verbose = false) {
     }
 
     if ($verbose) {
+        echo "<pre>";
         foreach ($log as $logLine) {
             echo "$logLine<br/>";
         }
+        echo "</pre>";
     }
 
 }
@@ -147,8 +174,9 @@ if ($method == "POST") {
   if ($json) {
 
       $published = !isset($_GET["preview"]);
+      $page = isset($_GET["page"]);
       $filename = slugify($json["name"]);
-      $file = POST_FOLDER . "$filename.md";
+      $file = ($page ? PAGES_FOLDER : ARTICLES_FOLDER) . "$filename.md";
 
       $meta = array(
         "title" => $json["name"],
