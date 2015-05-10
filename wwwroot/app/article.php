@@ -129,7 +129,7 @@ class Article {
     {
         $contentParts = explode("\n\n", $this->rawContent());
         $meta = json_decode(array_shift($contentParts), true);
-        $meta["readable_date"] = strftime("%e %B", strtotime($meta["date"]));
+        $meta["readable_date"] = strftime("%e %B %Y", strtotime($meta["date"]));
         $meta["isotime"] = date("c", strtotime($meta["date"]));
         $meta["slug"] = $this->slug;
         $content = implode("\n\n", $contentParts);
