@@ -46,7 +46,6 @@ function build($verbose = false) {
         "articles" => array()
     );
     $validFiles = array(
-        "content",
         "assets",
         ".",
         "..",

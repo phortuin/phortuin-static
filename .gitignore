@@ -7,4 +7,3 @@ content/*
 !wwwroot/public/humans.txt
 !wwwroot/public/robots.txt
 !wwwroot/public/assets
-!wwwroot/public/content
