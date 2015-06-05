@@ -54,6 +54,9 @@
 .border-bottom(@color, @padding) { .underline(@color); background-position: 0 (@baseline + @padding) - 0.375em; // because of rounding to pixels by the browser
   @media @m { background-position: 0 (@baseline + @padding) - 0.25em; }
 }
+.marker(@color: @yellow) {
+  background: transparent linear-gradient(to bottom, transparent 70%, @color 70%, @color 100%);
+}
 .border-top(@color) { .underline(@color); background-position: 0 -2px; }
 .margin-bottom(@multiplier: 1) { .margin-bottom-only(@multiplier); margin-top: 0; margin-right: 0; margin-left: 0; }
 .margin-bottom-only(@multiplier: 1) { margin-bottom: unit(@baseline * 0.75 * @multiplier, rem); }
@@ -146,6 +149,10 @@ a {
   &[rel="tel"] {
     background: none;
     color: @black;
+  }
+
+  &[href^="#"] {
+    .marker;
   }
 
   img {
