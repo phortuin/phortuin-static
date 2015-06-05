@@ -43,7 +43,7 @@ function pre($text) {
     echo "</pre>";
 }
 
-require_once "vendor/Michelf/Markdown.inc.php";
+require_once "vendor/Michelf/MarkdownExtra.inc.php";
 require_once "vendor/Mustache/Autoloader.php";
 Mustache_Autoloader::register();
 

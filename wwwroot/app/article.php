@@ -160,6 +160,9 @@ class Article {
     /**
      * Get HTML using Markdown. If content is passed, will just
      * transform and return, otherwise get content from internal function
+     * Additional config for markdown to support id's in headers.
+     * Source: https://michelf.ca/projects/php-markdown/configuration/#markdown
+     * Source for regexp: http://stackoverflow.com/a/2849800/554821
      * @param  String $content
      * @return String
      */
@@ -168,7 +171,11 @@ class Article {
         if (!$content) {
             list($meta, $content) = $this->getMetaAndContent();
         }
-        return Michelf\Markdown::defaultTransform($content);
+        $parser = new Michelf\MarkdownExtra;
+        $parser->header_id_func = function ($header) {
+            return preg_replace('/[^a-z0-9._~!$&\'()*+,;=-]/', '-', strtolower($header));
+        };
+        return $parser->transform($content);
     }
 
     /**
