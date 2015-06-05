@@ -173,7 +173,7 @@ class Article {
         }
         $parser = new Michelf\MarkdownExtra;
         $parser->header_id_func = function ($header) {
-            return preg_replace('/[^a-z0-9._~!$&\'()*+,;=-]/', '-', strtolower($header));
+            return preg_replace('/[^a-z0-9._~!$&\'()*+,;:=-]/', '-', strtolower($header));
         };
         return $parser->transform($content);
     }
