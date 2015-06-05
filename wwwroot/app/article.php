@@ -158,6 +158,20 @@ class Article {
     }
 
     /**
+     * Get HTML using Markdown. If content is passed, will just
+     * transform and return, otherwise get content from internal function
+     * @param  String $content
+     * @return String
+     */
+    public function getHTML($content = "")
+    {
+        if (!$content) {
+            list($meta, $content) = $this->getMetaAndContent();
+        }
+        return Michelf\Markdown::defaultTransform($content);
+    }
+
+    /**
      * Get template name
      * @param Array meta data possible containing info about the template
      * @return String
@@ -180,7 +194,7 @@ class Article {
      */
     private function getRenderable($meta, $content)
     {
-        $mainHTML = Michelf\Markdown::defaultTransform($content);
+        $mainHTML = $this->getHtml($content);
         $next = null;
         if ($this->next) {
             $next = array(

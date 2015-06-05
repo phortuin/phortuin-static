@@ -4,12 +4,17 @@ class Index {
 
     /**
      * Index is responsible for creating an index of articles
-     * @param String filename
+     * - Renders list of articles with $feed
+     * - Renders content of a passed 'article', usually
+     *   coming from a page with the slug 'index'
+     * @param Array $feed
+     * @param Article instance $article
      */
-    public function __construct($feed = array())
+    public function __construct($feed = array(), Article $article)
     {
         $this->feed = $feed;
         $this->file = new File("index", "template");
+        $this->article = $article;
     }
 
     /**
@@ -39,7 +44,8 @@ class Index {
             "description" => "Een bonte verzameling gelegenheidsverhalen",
             "description_tall" => "Een bonte verzameling gelegenheidsverhalen",
             "image" => "http://www.phortuin.nl/assets/images/champ.jpg",
-            "title" => "Phortuin.nl"
+            "title" => "Phortuin.nl",
+            "content" => $this->article->getHTML()
         );
     }
 

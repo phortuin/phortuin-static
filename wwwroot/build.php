@@ -94,9 +94,15 @@ function build($verbose = false) {
     }
 
     $pages = getSources(PAGES_FOLDER);
+    $indexPage = "";
 
     foreach($pages as $key => &$page) {
         $pageObj = $page["article"];
+        if ($pageObj->slug == "index") {
+            // ignore index page, its used internally
+            $indexPage = $pageObj;
+            continue;
+        }
         if ($pageObj->getPublished()) {
             $slug = writeFile($pageObj);
             $validFiles[] = $slug;
@@ -110,7 +116,7 @@ function build($verbose = false) {
 
     //rss ignores pages, obviously
     $rss = new RSS($feedProperties);
-    $index = new Index($feedProperties);
+    $index = new Index($feedProperties, $indexPage);
     $four04 = new Page("404");
 
     $handle = fopen("public/rss.xml", "w");
