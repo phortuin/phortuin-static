@@ -1,30 +1,7 @@
 <?php
 
 require_once "lib/bootstrap.php";
-
-//md5 hash of the word 'build'
-if ($_SERVER["REQUEST_URI"] != "/b0da275520918e23dd615e2a747528f1") {
-    header("Location: /");
-}
-
-function getSources($folder)
-{
-    foreach(scandir($folder) as $file) {
-        if (!in_array($file, array(".", ".."))) {
-            $fileName = basename($file);
-            $slug = array_shift(explode(".", $fileName)); // will fail with myfile.blah.txt, but you shouldnt name your files that anyway
-            $file = file_get_contents($folder . $fileName);
-            $article = new Article($slug, $file);
-            $articles[] = array(
-                "slug" => $slug,
-                "timestamp" => $article->getTimestamp(),
-                "article" => $article
-            );
-        }
-    }
-
-    return $articles;
-}
+require_once "lib/shared.php";
 
 function writeFile($articleObj, $preview = false)
 {
@@ -36,7 +13,6 @@ function writeFile($articleObj, $preview = false)
 
     return $slug;
 }
-
 
 function build($verbose = false) {
 
@@ -171,6 +147,62 @@ function build($verbose = false) {
 
 }
 
+/**
+ * Process post/put data; creates or overwrites file & triggers a build
+ *
+ * @param  {array} $meta File meta data
+ * @param  {string} $content File content
+ * @param  {string} $referer Used to set the right header after process is complete
+ */
+function processPayload($meta, $content, $referer)
+{
+
+    $slug = slugify($meta["title"]);
+    $path = ($meta["type"] == "page" ? PAGES_FOLDER : ARTICLES_FOLDER) . $slug . ".md";
+    unset($meta["type"]); // Don't want this in file contents
+    $body = json_encode($meta, JSON_PRETTY_PRINT) . "\n\n" . $content;
+
+    file_put_contents($path, $body);
+
+    build();
+
+    if ($meta["published"] && $referer == "draftin") {
+        header($_SERVER["SERVER_PROTOCOL"] . " 302 Found");
+        header("Location: http://phortuin.nl/$slug.html"); // Tells Draftin where file was published
+    } else {
+        header($_SERVER["SERVER_PROTOCOL"] . " 200 OK");
+        header("Location: /" . WRITE_HASH . "?slug=" . $slug . "&saved");
+    }
+
+}
+
+/**
+ * Gets default payload, using global post data
+ * Assumes post came from local /write form
+ * @return {array}
+ */
+function getMeta()
+{
+    return array(
+        "type" => $_POST["type"][0],
+        "title" => $_POST["title"],
+        "date" => $_POST["date"],
+        "last_modified" => date(DateTime::ISO8601),
+        "published" => isset($_POST["published"]) ?: false
+    );
+}
+
+/**
+ * Create a bad request
+ * @param  {string} $message Description for humans
+ */
+function badRequest($message)
+{
+    header($_SERVER["SERVER_PROTOCOL"] . " 400 Bad Request");
+    header("Content-Type: application/json");
+    echo json_encode(array("status" => "error", "message" => $message), JSON_PRETTY_PRINT);
+}
+
 //
 //  HERE WE GO
 //
@@ -179,40 +211,36 @@ $method = $_SERVER["REQUEST_METHOD"];
 
 if ($method == "POST") {
 
-  $json = json_decode($_POST["payload"], true);
+    if (isset($_POST["payload"])) {
 
-  // vewy bad
-  if ($json) {
+        // coming from Draftin
+        $payload = json_decode($_POST["payload"], true);
+        if ($payload) {
+            processPayload(array(
+                "type" => isset($_GET["page"]) ? "page" : "article",
+                "title" => $payload["name"],
+                "date" => $payload["created_at"],
+                "last_modified" => $payload["updated_at"],
+                "published" => !isset($_GET["preview"])
+            ), $payload["content"], "draftin");
+        } else {
+            badRequest("Payload could not be found");
+        }
 
-      $published = !isset($_GET["preview"]);
-      $page = isset($_GET["page"]);
-      $filename = slugify($json["name"]);
-      $file = ($page ? PAGES_FOLDER : ARTICLES_FOLDER) . "$filename.md";
+    } else {
 
-      $meta = array(
-        "title" => $json["name"],
-        "date" => $json["created_at"],
-        "last_modified" => $json["updated_at"],
-        "published" => $published
-      );
+        // coming from local 'cms'
+        $meta = getMeta();
+        if ($meta["title"] && $_POST["content"]) {
+            processPayload($meta, $_POST["content"], "local");
+        } else {
+            badRequest("Title and/or content missing");
+        }
 
-      $filecontents = json_encode($meta, JSON_PRETTY_PRINT) . "\n\n" . $json["content"];
-
-      file_put_contents($file, $filecontents);
-
-      build();
-
-      if ($published) {
-        header($_SERVER["SERVER_PROTOCOL"] . " 302 Found");
-        header("Location: http://phortuin.nl/$filename.html"); // Tells Draftin where file was published
-      }
-
-  } else {
-
-      header($_SERVER["SERVER_PROTOCOL"] . " 400 Bad Request");
-
-  }
+    }
 
 } elseif ($method == "GET") {
+
     build(true);
+
 }

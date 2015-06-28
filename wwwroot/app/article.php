@@ -43,6 +43,17 @@ class Article {
     }
 
     /**
+     * Gets the text of the article. Not the raw file content, but the part
+     * that the editor actually wrote
+     * @return String
+     */
+    public function getText()
+    {
+        list($meta, $content) = $this->getMetaAndContent();
+        return $content;
+    }
+
+    /**
      * Gets image from raw article content (markdown) by parsing a regular
      * expression, matching ![Alt text](file_url.ext)
      * @return String
@@ -51,7 +62,7 @@ class Article {
     {
         list($meta, $content) = $this->getMetaAndContent();
         preg_match_all("/\!\[.+\]\((.+)\)/", $content, $matches);
-        if ($matches[1][0]) {
+        if (isset($matches[1][0])) {
             return $matches[1][0];
         } else {
             return "http://www.phortuin.nl/assets/images/champ.jpg";
@@ -203,7 +214,7 @@ class Article {
     {
         $mainHTML = $this->getHtml($content);
         $next = null;
-        if ($this->next) {
+        if (isset($this->next)) {
             $next = array(
                 "slug" => $this->next->slug,
                 "title" => $this->next->getTitle()
