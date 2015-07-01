@@ -158,8 +158,9 @@ function processPayload($meta, $content, $referer)
 {
 
     $slug = slugify($meta["title"]);
-    $path = ($meta["type"] == "page" ? PAGES_FOLDER : ARTICLES_FOLDER) . $slug . ".md";
+    $type = $meta["type"];
     unset($meta["type"]); // Don't want this in file contents
+    $path = ($type == "page" ? PAGES_FOLDER : ARTICLES_FOLDER) . $slug . ".md";
     $body = json_encode($meta, JSON_PRETTY_PRINT) . "\n\n" . $content;
 
     file_put_contents($path, $body);
@@ -170,8 +171,7 @@ function processPayload($meta, $content, $referer)
         header($_SERVER["SERVER_PROTOCOL"] . " 302 Found");
         header("Location: http://phortuin.nl/$slug.html"); // Tells Draftin where file was published
     } else {
-        header($_SERVER["SERVER_PROTOCOL"] . " 200 OK");
-        header("Location: /" . WRITE_HASH . "?slug=" . $slug . "&saved");
+        ok("$type saved", $slug);
     }
 
 }
@@ -193,8 +193,8 @@ function getMeta()
 }
 
 /**
- * Create a bad request
- * @param  {string} $message Description for humans
+ * Create a 400 bad request and show JSON formatted error
+ * @param  {string} $message Error description for humans
  */
 function badRequest($message)
 {
@@ -203,11 +203,26 @@ function badRequest($message)
     echo json_encode(array("status" => "error", "message" => $message), JSON_PRETTY_PRINT);
 }
 
+/**
+ * Create a 200 OK response and redirects to write page
+ * @param  {string} $status Status message
+ * @param  {string|false} $slug When false, won't redirect with slug parameter. Else adds &slug=$slug to querystring
+ */
+function ok($status, $slug = false)
+{
+    header($_SERVER["SERVER_PROTOCOL"] . " 200 OK");
+    $location = "?status=$status" . ($slug ? "&slug=$slug" : "");
+    header("Location: /" . WRITE_HASH . $location);
+}
+
 //
 //  HERE WE GO
 //
 
 $method = $_SERVER["REQUEST_METHOD"];
+if ($method == "POST" && isset($_POST["_method"])) { // Pseudo verbs!
+    $method = $_POST["_method"];
+}
 
 if ($method == "POST") {
 
@@ -235,6 +250,24 @@ if ($method == "POST") {
             processPayload($meta, $_POST["content"], "local");
         } else {
             badRequest("Title and/or content missing");
+        }
+
+    }
+
+} elseif ($method == "DELETE") {
+
+    if (isset($_POST["slug"])) {
+
+        $path = ($_POST["type"] == "page" ? PAGES_FOLDER : ARTICLES_FOLDER) . $_POST["slug"] . ".md";
+        $slug = $_POST["slug"];
+        $type = $_POST["type"];
+
+        if (file_exists($path)) {
+            unlink($path);
+            build();
+            ok("$type deleted");
+        } else {
+            badRequest("$type `$slug` could not be deleted");
         }
 
     }

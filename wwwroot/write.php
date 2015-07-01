@@ -14,7 +14,7 @@ $activeItem = array(
 $date = date(DateTime::ISO8601);
 $type = "article";
 
-if ($_GET && $_GET["slug"]) {
+if ($_GET && isset($_GET["slug"])) {
   $slug = htmlspecialchars($_GET["slug"]);
   foreach ($articles as &$article) {
     if ($slug == $article["slug"]) {
@@ -48,7 +48,7 @@ if ($_GET && $_GET["slug"]) {
   <meta charset="utf-8">
   <script>
     function select(slug) {
-      window.location.href = '?slug=' + slug;
+      window.location.href = '<?php echo "/" . WRITE_HASH; ?>' + (slug ? '?slug=' + slug : '');
     }
     function hideStatus(delay) {
       setTimeout(function() {
@@ -118,12 +118,19 @@ if ($_GET && $_GET["slug"]) {
       background-color: #ffd90f;
       padding: 0.5em 1em;
     }
+    .form-delete .button {
+      float: right;
+      margin-top: -2.375em;
+    }
+    .form-delete .button:hover {
+      background-color: #f96033;
+    }
     </style>
 </head>
 <body onload="hideStatus(2000);">
-  <?php if (isset($_GET["saved"])) { ?>
+  <?php if (isset($_GET["status"])) { ?>
   <div class="status" id="status">
-    Saved!
+    <?php echo htmlspecialchars(ucfirst($_GET["status"])) . "!"; ?>
   </div>
   <?php } ?>
   <header class="container">
@@ -139,13 +146,14 @@ if ($_GET && $_GET["slug"]) {
       <option disabled>PAGES</option>
       <option disabled></option>
       <?php foreach($pages as &$page) { ?>
-      <option <?php if (isset($page["selected"])) { echo "selected "; } ?>value="<?php echo $page["slug"] ?>"><?php echo htmlspecialchars($page["article"]->getTitle()); ?></option>
+      <option <?php if (isset($page["selected"])) { echo "selected "; } ?>value="<?php echo $page["slug"] ?>"><?php echo htmlspecialchars($page["article"]->getTitle()); ?><?php if (!$page["article"]->getPublished()) { echo " *"; } ?></option>
       <?php } ?>
     </select>
-    <button onclick="select('')">Create new!</button>
+    <button onclick="select()">Create new!</button>
   </header>
 
   <form method="post" class="container" action="/<?php echo BUILD_HASH; ?>">
+    <input type="hidden" name="_method" value="POST">
     <input type="hidden" name="date" value="<?php echo $date; ?>">
     <div>
       <input type="text" name="title" placeholder="Title" value="<?php echo $activeItem["title"]; ?>">
@@ -160,5 +168,14 @@ if ($_GET && $_GET["slug"]) {
       <button class="button" type="submit">Save</button>
     </div>
   </form>
+
+  <?php if (isset($slug)) { ?>
+  <form class="container form-delete" method="post" action="/<?php echo BUILD_HASH; ?>" onsubmit="return confirm('Delete this <?php echo $type; ?>?');">
+    <input type="hidden" name="_method" value="DELETE">
+    <input type="hidden" name="type" value="<?php echo $type; ?>">
+    <input type="hidden" name="slug" value="<?php echo $slug; ?>">
+    <button class="button" type="submit">Delete</button>
+  </form>
+  <?php } ?>
 </body>
 </html>
