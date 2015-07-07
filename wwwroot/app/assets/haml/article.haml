@@ -2,7 +2,7 @@
   %aside
     {{#title}}
     %h1
-      %a{ :href => "{{slug}}" }><
+      %a{ :href => "/{{^published}}preview/{{/published}}{{slug}}" }><
         {{{title}}}
     %p
       %time{ :datetime => "{{isotime}}" }
