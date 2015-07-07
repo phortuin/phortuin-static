@@ -3,6 +3,13 @@
 require_once "lib/bootstrap.php";
 require_once "lib/shared.php";
 
+/**
+ * Writes an HTML file to the file system
+ * @param  Article instance $articleObj  The article instance that is being
+ *                                       rendered
+ * @param  {boolean} $preview            If true, writes to a different folder
+ * @return {string} $slug                For convenience, mostly
+ */
 function writeFile($articleObj, $preview = false)
 {
     $slug = $articleObj->slug;
@@ -14,7 +21,40 @@ function writeFile($articleObj, $preview = false)
     return $slug;
 }
 
-function build($verbose = false) {
+/**
+ * Gets the next article in a given array.
+ * Will only return an article if it is published (getPublished() is true)
+ *
+ * Note: this function is recursive; if the next article is not published
+ *       it increases the index and tries to return that article, ad infinitum
+ *
+ * Also, the $index parameter relates to the current article (the one that
+ *   is being iterated over somewhere). This function should be read as
+ *   "get next article in this list where the current article has index <x>"
+ *
+ * @param  {array}  $articles Array
+ * @param  {number} $index    Array index of the current article
+ * @return Article instance
+ */
+function getNextArticle($articles, $index)
+{
+    $nextIndex = $index + 1;
+    if (isset($articles[$nextIndex])) {
+        $nextArticle = $articles[$nextIndex]["article"];
+        if ($nextArticle->getPublished()) {
+            return $nextArticle;
+        } else {
+            return getNextArticle($articles, $nextIndex);
+        }
+    }
+}
+
+/**
+ * Build!
+ * @param  {boolean} $verbose If true, will output some info in plain HTML
+ */
+function build($verbose = false)
+{
 
     $feedConfig = new File("feed", "config");
     $feedProperties = array(
@@ -47,10 +87,8 @@ function build($verbose = false) {
 
         if ($articleObj->getPublished()) {
 
-            // set article's 'next'
-            if (isset($newArticles[$key + 1])) {
-                $articleObj->setNext($newArticles[$key + 1]["article"]);
-            }
+            // set next article
+            $articleObj->setNext(getNextArticle($newArticles, $key));
 
             // store feedproperties
             $feedProperties["articles"][] = $articleObj->getProperties();
