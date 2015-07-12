@@ -1,4 +1,11 @@
 RewriteEngine On
 
+# SSI
+AddHandler server-parsed .html
+Options +Includes
+
+# Set charset early
+AddCharset UTF-8 .html
+
 RewriteCond %{HTTP_HOST} !^www\.
 RewriteRule ^(.*)$ http://www.%{HTTP_HOST}/$1 [R=301,L]
