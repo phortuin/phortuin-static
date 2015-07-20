@@ -22,7 +22,17 @@
     %meta{ :property => "twitter:description", :content => "{{description_tall}}" }
     %meta{ :property => "twitter:image", :content => "{{image}}" }
     %meta{ :property => "twitter:url", :content => "http://www.phortuin.nl/{{slug}}" }
-    %script{ :src => "/assets/js/header.js", :type => "text/javascript" }
+    :javascript
+      window.onload = function() {
+        [].slice.call(document.getElementsByTagName('a')).forEach(function(a) {
+          if (/https?:\/\//.test(a.href)) {
+            a.addEventListener('click', function(e) {
+              window.open(this.href);
+              e.preventDefault ? e.preventDefault() : e.returnValue = false;
+            }, false);
+          }
+        });
+      };
 
   %body{ :class=> "{{#index}}index{{/index}}" }
 
@@ -34,7 +44,7 @@
     %header{ :class => "siteheader container" }
       %h1
         %a{ :href => "/" }
-          %img{ :src => "/assets/images/icon.svg" }
+          %figure{ :role => "logo" }
 
     {{> template}}
 

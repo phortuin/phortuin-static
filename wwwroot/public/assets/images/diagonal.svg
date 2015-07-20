@@ -1,8 +1,0 @@
-<svg height="1000" width="1000" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <pattern id="a" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <path fill="#231f20" d="M0 0h2v4h-2z"/>
-    </pattern>
-  </defs>
-  <path fill="url(#a)" d="M0 0h1000v1000h-1000z"/>
-</svg>

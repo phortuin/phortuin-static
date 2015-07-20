@@ -20,7 +20,18 @@
   <meta content="{{description_tall}}" property="twitter:description">
   <meta content="{{image}}" property="twitter:image">
   <meta content="http://www.phortuin.nl/{{slug}}" property="twitter:url">
-  <script src="/assets/js/header.js" type="text/javascript"></script>
+  <script>
+    window.onload = function() {
+      [].slice.call(document.getElementsByTagName('a')).forEach(function(a) {
+        if (/https?:\/\//.test(a.href)) {
+          a.addEventListener('click', function(e) {
+            window.open(this.href);
+            e.preventDefault ? e.preventDefault() : e.returnValue = false;
+          }, false);
+        }
+      });
+    };
+  </script>
 </head>
 <body class="{{#index}}index{{/index}}">
   {{^index}}{{^published}}
@@ -31,7 +42,7 @@
   <header class="siteheader container">
     <h1>
       <a href="/">
-        <img src="/assets/images/icon.svg">
+        <figure role="logo"></figure>
       </a>
     </h1>
   </header>
