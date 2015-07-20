@@ -20,18 +20,6 @@
   <meta content="{{description_tall}}" property="twitter:description">
   <meta content="{{image}}" property="twitter:image">
   <meta content="http://www.phortuin.nl/{{slug}}" property="twitter:url">
-  <script>
-    window.onload = function() {
-      [].slice.call(document.getElementsByTagName('a')).forEach(function(a) {
-        if (/https?:\/\//.test(a.href)) {
-          a.addEventListener('click', function(e) {
-            window.open(this.href);
-            e.preventDefault ? e.preventDefault() : e.returnValue = false;
-          }, false);
-        }
-      });
-    };
-  </script>
 </head>
 <body class="{{#index}}index{{/index}}">
   {{^index}}{{^published}}
