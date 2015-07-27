@@ -17,3 +17,27 @@ So:
 
 - Copy `@font-face` declarations from webtype CSS into `webtype.less`
 - Remove all non-WOFF sources.
+
+## S3/Cloudfront
+
+`static.phortuin.nl` is a CNAME record (configured on TransIP DNS management) pointing to a Cloudfront instance (CDN). This instance uses files from the S3 instance `static.phortuin.nl.s3-eu-west-1.amazonaws.com`. Files there are cached, but can be busted with query strings. 
+
+When updating:
+
+- Increase number after `css` link rel in `layout.html`
+- Gzip CSS file: 
+
+```
+$ gzip -9 styles.css
+```
+
+- Move Gzip’ed CSS file to S3 bucket
+- Make sure meta info is OK:
+
+```
+Content-type: text/css
+Cache-control: max-age=86400
+Content-encoding: gzip
+```
+
+No static assets (images, css, etc) need to be on Neostrada server with the exception of `robots.txt` and possibly `humans.txt`, since people may type that in directly.
