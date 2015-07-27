@@ -45,7 +45,8 @@ class Index {
             "description_tall" => "Een bonte verzameling gelegenheidsverhalen",
             "image" => "http://www.phortuin.nl/assets/images/champ.jpg",
             "title" => "Phortuin.nl",
-            "content" => $this->article->getHTML()
+            "content" => $this->article->getHTML(),
+            "static_path" => getStaticPath()
         );
     }
 

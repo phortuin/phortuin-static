@@ -25,6 +25,16 @@ function getSources($folder)
 }
 
 /**
+ * Get the path for static files. This is only useful for dev purposes, where the
+ * static path (as used in templates with {{ static_path }}) is simply the site root,
+ * but on production it directs to an S3 bucket
+ * @return string
+ */
+function getStaticPath() {
+    return strpos($_SERVER["HTTP_HOST"], "phortuin.nl") === false ? "" : "http://static.phortuin.nl";
+}
+
+/**
  * Slugifies text.
  * Source: http://stackoverflow.com/questions/2955251/php-function-to-make-slug-url-string
  */

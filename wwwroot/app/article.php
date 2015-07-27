@@ -227,7 +227,8 @@ class Article {
                 "next" => $next,
                 "image" => $this->getImage(),
                 "description" => $this->getDescription($mainHTML),
-                "description_tall" => $this->getTallDescription($mainHTML)
+                "description_tall" => $this->getTallDescription($mainHTML),
+                "static_path" => getStaticPath()
             )
         );
     }
