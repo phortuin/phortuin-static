@@ -4,7 +4,7 @@
     %li.italic
       FEATURING:
     %li.hero
-      %a{ :href => "/{{hero.slug}}", :class => "silent" }<
+      %a{ :href => "/{{hero.slug}}/", :class => "silent" }<
         {{{hero.title}}}
     %li
       %br
@@ -13,7 +13,7 @@
     {{/hero}}
     {{#articles}}
     %li
-      %a{ :href => "/{{slug}}", :class => "silent" }<
+      %a{ :href => "/{{slug}}/", :class => "silent" }<
         {{title}}
     {{/articles}}
 

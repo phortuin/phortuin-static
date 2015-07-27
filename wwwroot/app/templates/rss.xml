@@ -19,10 +19,10 @@
         {{title}}
       </title>
       <link>
-        {{meta.url}}{{slug}}
+        {{meta.url}}{{slug}}/
       </link>
       <guid>
-        {{meta.url}}{{slug}}
+        {{meta.url}}{{slug}}/
       </guid>
       {{#description}}
       <description>

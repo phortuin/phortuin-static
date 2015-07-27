@@ -2,7 +2,7 @@
   %aside
     {{#title}}
     %h1
-      %a{ :href => "/{{^published}}preview/{{/published}}{{slug}}" }><
+      %a{ :href => "/{{^published}}preview/{{/published}}{{slug}}/" }><
         {{{title}}}
     %p
       %time{ :datetime => "{{isotime}}" }
@@ -16,7 +16,7 @@
     {{#next}}
     %p.rarr
       Lees ook
-      %a{ :href => "/{{next.slug}}" }<
+      %a{ :href => "/{{next.slug}}/" }<
         {{next.title}}
       &rarr;
     {{/next}}
