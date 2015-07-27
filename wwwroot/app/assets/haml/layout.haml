@@ -6,7 +6,11 @@
     %title {{title}}
     %meta{ :name => "viewport", :content => "width=device-width,initial-scale=1" }
     %meta{ :name => "description", :content => "{{description}}" }
-    %link{ :rel => "stylesheet", :type => "text/css", :href => "{{ static_path }}/assets/css/styles.css" }
+    %link{ :rel => "dns-prefetch", :href => "//static.phortuin.nl/" }
+    %link{ :rel => "dns-prefetch", :href => "//cloud.webtype.com/" }
+    %link{ :rel => "dns-prefetch", :href => "//pls.webtype.com/" }
+    %link{ :rel => "dns-prefetch", :href => "//www.google-analytics.com/" }
+    %link{ :rel => "stylesheet", :type => "text/css", :href => "{{ static_path }}/css/styles.css" }
     %link{ :rel => "author", :href => "{{ static_path }}/humans.txt" }
     %link{ :rel => "alternate", :type => "application/rss+xml", :title => "RSS", :href => "/rss" }
     %link{ :rel => "canonical", :href => "http://www.phortuin.nl/{{slug}}/" }
