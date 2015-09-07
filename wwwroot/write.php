@@ -51,9 +51,16 @@ if ($_GET && isset($_GET["slug"])) {
       window.location.href = '<?php echo "/" . WRITE_HASH; ?>' + (slug ? '?slug=' + slug : '');
     }
     function hideStatus(delay) {
-      setTimeout(function() {
-        document.getElementById('status').style.display = 'none';
-      }, delay || 0);
+      var el = document.getElementById('status');
+      if (el) {
+        setTimeout(function() {
+          el.style.display = 'none';
+        }, delay || 0);
+      }
+    }
+    function resizeTextarea() {
+      var height = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+      document.getElementsByTagName('textarea')[0].style.height = (height - 200) + 'px';
     }
   </script>
   <style>
@@ -127,7 +134,7 @@ if ($_GET && isset($_GET["slug"])) {
     }
     </style>
 </head>
-<body onload="hideStatus(2000);">
+<body onload="hideStatus(2000); resizeTextarea();">
   <?php if (isset($_GET["status"])) { ?>
   <div class="status" id="status">
     <?php echo htmlspecialchars(ucfirst($_GET["status"])) . "!"; ?>
