@@ -46,6 +46,7 @@ if ($_GET && isset($_GET["slug"])) {
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <script>
     function select(slug) {
       window.location.href = '<?php echo "/" . WRITE_HASH; ?>' + (slug ? '?slug=' + slug : '');
@@ -68,8 +69,9 @@ if ($_GET && isset($_GET["slug"])) {
       box-sizing: border-box;
     }
     body, textarea, select, input, button {
-      font-family: "Input Sans Narrow";
+      font-family: "Input Sans Narrow", Menlo;
       line-height: 1.4;
+      -webkit-text-size-adjust: 100%;
     }
     body, textarea, input {
       font-size: 100%;
@@ -132,6 +134,21 @@ if ($_GET && isset($_GET["slug"])) {
     .form-delete .button:hover {
       background-color: #f96033;
     }
+    @media only screen and (max-width: 768px) {
+      html {
+        font-size: 75%;
+      }
+
+      .container {
+        width: 100%;
+      }
+
+      .button-save {
+        display: block;
+        margin-top: 1em;
+      }
+
+    }
     </style>
 </head>
 <body onload="hideStatus(2000); resizeTextarea();">
@@ -172,7 +189,7 @@ if ($_GET && isset($_GET["slug"])) {
       <label><input type="radio" name="type[]" value="page" <?php if ($type == "page") { echo " checked"; } ?>> Page</label>&nbsp;&nbsp;
       <label><input type="radio" name="type[]" value="article" <?php if ($type == "article") { echo " checked"; } ?>> Article</label>&nbsp;&nbsp;
       <label><input type="checkbox" name="published" <?php if ($activeItem["published"]) { echo " checked"; } ?>> Published</label>&nbsp;&nbsp;
-      <button class="button" type="submit">Save</button>
+      <button class="button button-save" type="submit">Save</button>
     </div>
   </form>
 
