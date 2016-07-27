@@ -7,3 +7,6 @@ content/*
 !wwwroot/public/humans.txt
 !wwwroot/public/robots.txt
 !wwwroot/public/assets
+
+# node
+node_modules
