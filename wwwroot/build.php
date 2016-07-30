@@ -177,11 +177,17 @@ function build($verbose = false)
     }
 
     if ($verbose) {
-        echo "<pre>";
-        foreach ($log as $logLine) {
-            echo "$logLine<br/>";
+        if (php_sapi_name() == "cli") {
+            foreach ($log as $logLine) {
+                echo "$logLine\n";
+            }
+        } else {
+            echo "<pre>";
+            foreach ($log as $logLine) {
+                echo "$logLine<br/>";
+            }
+            echo "</pre>";
         }
-        echo "</pre>";
     }
 
 }
@@ -311,7 +317,7 @@ if ($method == "POST") {
 
     }
 
-} elseif ($method == "GET") {
+} elseif ($method == "GET" || php_sapi_name() == "cli") {
 
     build(true);
 
