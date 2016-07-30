@@ -63,7 +63,7 @@ function build($verbose = false)
     );
     $validFiles = array(
         "css",
-        "images",
+        "assets",
         ".",
         "..",
         "robots.txt",
