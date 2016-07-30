@@ -40,6 +40,7 @@ class Index {
             "hero" => $hero,
             "articles" => $this->feed["articles"],
             "index" => true,
+            "css_version" => substr(hash_file("md5", PATH_ROOT . "/public/css/index.css"), 0, 4),
             "latest_update" => strftime("%e %B", strtotime($hero["date"])),
             "description" => "Een bonte verzameling gelegenheidsverhalen",
             "description_tall" => "Een bonte verzameling gelegenheidsverhalen",
