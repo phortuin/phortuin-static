@@ -20,7 +20,7 @@ class Page {
         $layout = new Template("layout");
         $mustache = new Mustache_Engine(array("partials" => array("template" => file_get_contents($this->file->path()))));
         return $mustache->render($layout->rawContent(), array(
-            "index" => true,
+            "published" => true,
             "static_path" => getStaticPath()
         )); // index: true prevents 'preview' bar
     }
