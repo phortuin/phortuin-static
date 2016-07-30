@@ -73,6 +73,10 @@ class Article {
      * Get article's description by substringing 156 characters from
      * the article's content (preferably by striptagging HTML, since that's the
      * closest to the actual representation of text in the browser we can get)
+     *
+     * (Consecutive) newlines are replaced with a single space, and the text
+     * is cut off at the nearest space character.
+     *
      * @param string $html   The article's HTML
      * @param number $length Truncate at this character
      */
@@ -82,7 +86,8 @@ class Article {
         } else {
             list($meta, $content) = $this->getMetaAndContent();
         }
-        return substr(trim($content), 0, $length);
+        $content = preg_replace("/[\r|\n]+/", " ", trim($content));
+        return substr($content, 0, strrpos(substr($content, 0, $length), ' '));
     }
 
     /**
