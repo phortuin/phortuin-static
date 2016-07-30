@@ -2,13 +2,19 @@
 
 /**
  * Gets all items ('articles') in a folder as an array of annotated Article instances
+ * Ignores files starting with a dot:
+ *
+ * .
+ * ..
+ * .DS_Store
+ *
  * @param  {string} $folder File folder
  * @return {array}
  */
 function getSources($folder)
 {
     foreach(scandir($folder) as $file) {
-        if (!in_array($file, array(".", ".."))) {
+        if (substr($file, 0, 1) !== ".") {
             $fileName = basename($file);
             $slug = array_shift(explode(".", $fileName)); // will fail with myfile.blah.txt, but you shouldnt name your files that anyway
             $file = file_get_contents($folder . $fileName);
