@@ -173,12 +173,16 @@ class Article {
         return $this->file;
     }
 
+
     /**
      * Get HTML using Markdown. If content is passed, will just
      * transform and return, otherwise get content from internal function
-     * Additional config for markdown to support id's in headers.
+     *
+     * Additional config for markdown to support id's in headers, and to
+     * transform {intro}text{intro} into paragraph with special css class.
+     *
      * Source: https://michelf.ca/projects/php-markdown/configuration/#markdown
-     * Source for regexp: http://stackoverflow.com/a/2849800/554821
+     *
      * @param  String $content
      * @return String
      */
@@ -187,10 +191,19 @@ class Article {
         if (!$content) {
             list($meta, $content) = $this->getMetaAndContent();
         }
+
         $parser = new Michelf\MarkdownExtra;
+
+        // Create valid HTML id from header text:
+        // - Make header lowercase
+        // - Greedily replace all non-alpha/non-numeric text with a hyphen
+        // - Remove hyphens from the back/front of the string
         $parser->header_id_func = function ($header) {
-            return preg_replace('/[^a-z0-9._~!$&\'()*+,;:=-]/', '-', strtolower($header));
+            return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($header)), '-');
         };
+
+        $content = preg_replace("/\{intro\}(.+)\{\/intro\}/", "<p class=\"article__intro\">$1</p>", $content);
+
         return $parser->transform($content);
     }
 
