@@ -1,12 +1,15 @@
+# os cruft
 .DS_Store
-wwwroot/public/*
-content/*
 
+# public folder (dist) but not all
+wwwroot/public/*
 !wwwroot/public/.htaccess
 !wwwroot/public/favicon.ico
 !wwwroot/public/humans.txt
 !wwwroot/public/robots.txt
-!wwwroot/public/assets
+
+# content
+content/*
 
 # node
 node_modules
