@@ -68,7 +68,7 @@ if ($_GET && isset($_GET["slug"])) {
 			document.querySelector('[data-preview]').style.height = (height - 200) + 'px';
 		}
 		function markdownify() {
-			var converter = new showdown.Converter();
+			var converter = new showdown.Converter({ tables: true });
 			var ta = document.querySelector('textarea');
 			var title = document.querySelector('[name=title]');
 			var pr = document.querySelector('[data-preview]');
@@ -252,6 +252,9 @@ if ($_GET && isset($_GET["slug"])) {
 		.articles__list li.selected:after {
 			content: "Editing";
 			background: #08e;
+		}
+		th {
+			text-align: left;
 		}
 	</style>
 </head>
