@@ -256,7 +256,7 @@ function badRequest($message)
 function ok($status, $slug = false)
 {
     header($_SERVER["SERVER_PROTOCOL"] . " 200 OK");
-    $location = "?status=$status" . ($slug ? "&slug=$slug" : "");
+    $location = "?status=$status" . ($slug ? "&slug=$slug" : "") . "#tab-edit";
     header("Location: /" . WRITE_HASH . $location);
 }
 

@@ -263,7 +263,7 @@ if ($_GET && isset($_GET["slug"])) {
 				<ul class="articles__list">
 					<?php foreach($articles as &$article) { ?>
 					<li class="<?php if (isset($article["selected"])) { echo "selected "; } ?>">
-						<a href="?slug=<?php echo $article["slug"] ?>#tab-preview"><?php echo htmlspecialchars($article["article"]->getTitle()); ?></a>
+						<a href="?slug=<?php echo $article["slug"] ?>#tab-edit"><?php echo htmlspecialchars($article["article"]->getTitle()); ?></a>
 						<?php if (!$article["article"]->getPublished()) { ?>
 						<span class="articles__status">Draft</span>
 						<?php } ?>
@@ -280,7 +280,7 @@ if ($_GET && isset($_GET["slug"])) {
 				<ul class="articles__list">
 					<?php foreach($pages as &$page) { ?>
 					<li class="<?php if (isset($page["selected"])) { echo "selected "; } ?>">
-						<a href="?slug=<?php echo $page["slug"] ?>#tab-preview"><?php echo htmlspecialchars($page["article"]->getTitle()); ?></a>
+						<a href="?slug=<?php echo $page["slug"] ?>#tab-edit"><?php echo htmlspecialchars($page["article"]->getTitle()); ?></a>
 						<?php if (!$page["article"]->getPublished()) { ?>
 						<span class="articles__status">Draft</span>
 						<?php } ?>
