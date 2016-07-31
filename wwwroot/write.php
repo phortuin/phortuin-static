@@ -268,6 +268,10 @@ if ($_GET && isset($_GET["slug"])) {
 			</div>
 			<div class="target">
 				<ul class="articles__list">
+					<li>
+						<a href="?#tab-edit">Create new</a>
+						<br><br>
+					</li>
 					<?php foreach($articles as &$article) { ?>
 					<li class="<?php if (isset($article["selected"])) { echo "selected "; } ?>">
 						<a href="?slug=<?php echo $article["slug"] ?>#tab-edit"><?php echo htmlspecialchars($article["article"]->getTitle()); ?></a>
@@ -285,6 +289,10 @@ if ($_GET && isset($_GET["slug"])) {
 			</div>
 			<div class="target">
 				<ul class="articles__list">
+					<li>
+						<a href="?#tab-edit">Create new</a>
+						<br><br>
+					</li>
 					<?php foreach($pages as &$page) { ?>
 					<li class="<?php if (isset($page["selected"])) { echo "selected "; } ?>">
 						<a href="?slug=<?php echo $page["slug"] ?>#tab-edit"><?php echo htmlspecialchars($page["article"]->getTitle()); ?></a>
@@ -333,6 +341,15 @@ if ($_GET && isset($_GET["slug"])) {
 				<div class="preview container" data-preview></div>
 			</div>
 		</div>
+		<?php if (isset($slug)) { ?>
+		<div class="panel">
+			<div class="tab">
+				<a class="link" target="_blank" href="http://www.phortuin-static.dev:8888/<?php if (!$activeItem["published"]) { ?>preview/<?php } ?><?php echo $slug ?>">
+					Live preview &rarr;
+				</a>
+			</div>
+		</div>
+		<?php } ?>
 	</div>
 
 </body>
