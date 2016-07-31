@@ -85,7 +85,7 @@ if ($_GET && isset($_GET["slug"])) {
 			box-sizing: border-box;
 		}
 		body, select, textarea, input, button {
-			font-family: Chivo, Verdana;
+			font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,"Open Sans","Helvetica Neue",sans-serif;
 			line-height: 1.4;
 			-webkit-text-size-adjust: 100%;
 		}
@@ -117,7 +117,7 @@ if ($_GET && isset($_GET["slug"])) {
 			margin-left: 2em;
 			padding-right: 1em;
 			font-size: 1.125em;
-			overflow-y: scroll;
+			overflow-y: auto;
 		}
 		.preview img {
 			max-width: 100%;
@@ -147,6 +147,9 @@ if ($_GET && isset($_GET["slug"])) {
 		}
 		* {
 			outline: none;
+		}
+		a {
+			color: #08e;
 		}
 		textarea {
 			width: 100%;
@@ -190,10 +193,10 @@ if ($_GET && isset($_GET["slug"])) {
 
 		}
 		.panel .target {
-		position: absolute;
-		display: none;
-		left: 0;
-		margin-top: 2em;
+			position: absolute;
+			display: none;
+			left: 0;
+			margin-top: 2em;
 		}
 		.panel:target .target {
 			display: block;
@@ -204,18 +207,22 @@ if ($_GET && isset($_GET["slug"])) {
 			color: white;
 		}
 		.tabgroup {
-		display: flex;
-		position: relative;
-		margin-top: 2em;
-		}
-		.panel:first-child .tab {
-			margin-left: -1em;
+			display: flex;
+			position: relative;
+			margin-top: 2em;
 		}
 		.tab a {
 			color: #231f20;
+			background: #eee;
 			display: block;
 			padding: 0.5em 1em;
 			text-decoration: none;
+			margin-right: 0.5em;
+		}
+		.tab .link {
+			background: none;
+			color: #08e;
+			text-decoration: underline;
 		}
 		.articles__list {
 			margin: 0;
