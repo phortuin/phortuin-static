@@ -25,13 +25,7 @@ So:
 When updating:
 
 - Increase number after `css` link rel in `layout.html`
-- Gzip CSS file: 
-
-```
-$ gzip -9 styles.css
-```
-
-- Move Gzip’ed CSS file to S3 bucket
+- Move Gzipped CSS file from `public/css` folder to S3 bucket
 - Make sure meta info is OK:
 
 ```
@@ -40,4 +34,16 @@ Cache-control: max-age=86400
 Content-encoding: gzip
 ```
 
+- Make sure the Gzipped file is named `styles.css`, not `...css.gz`
+
 No static assets (images, css, etc) need to be on Neostrada server with the exception of `robots.txt` and possibly `humans.txt`, since people may type that in directly.
+
+## Precompiler & watcher
+
+Uses NPM and Node.js 5. Run:
+
+```
+$ npm start
+```
+
+This will build once and watch assets, JavaScript and Less files.
