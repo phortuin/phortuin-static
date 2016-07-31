@@ -3,6 +3,8 @@
 require_once "lib/bootstrap.php";
 require_once "lib/shared.php";
 
+define("SITE_URL", preg_replace("/ap[ip]/", "www", $_SERVER["HTTP_HOST"]));
+
 $articles = getSources(ARTICLES_FOLDER);
 $pages = getSources(PAGES_FOLDER);
 $activeItem = array(
@@ -344,7 +346,7 @@ if ($_GET && isset($_GET["slug"])) {
 		<?php if (isset($slug)) { ?>
 		<div class="panel">
 			<div class="tab">
-				<a class="link" target="_blank" href="http://www.phortuin-static.dev:8888/<?php if (!$activeItem["published"]) { ?>preview/<?php } ?><?php echo $slug ?>">
+				<a class="link" target="_blank" href="http://<?php echo SITE_URL; ?>/<?php if (!$activeItem["published"]) { ?>preview/<?php } ?><?php echo $slug ?>">
 					Live preview &rarr;
 				</a>
 			</div>
