@@ -24,6 +24,7 @@ if ($_GET && isset($_GET["slug"])) {
 			$article["selected"] = true;
 			$activeItem = array(
 				"title" => $article["article"]->getTitle(),
+				"label" => $article["article"]->getLabel(),
 				"content" => $article["article"]->getText(),
 				"published" => $article["article"]->getPublished()
 			);
@@ -36,6 +37,7 @@ if ($_GET && isset($_GET["slug"])) {
 			$page["selected"] = true;
 			$activeItem = array(
 				"title" => $page["article"]->getTitle(),
+				"label" => $page["article"]->getLabel(),
 				"content" => $page["article"]->getText(),
 				"published" => $page["article"]->getPublished()
 			);
@@ -145,7 +147,12 @@ if ($_GET && isset($_GET["slug"])) {
 			font-size: 1.25em;
 			border: 0;
 			width: 100%;
-			padding-bottom: 0.75em;
+			padding-bottom: 0em;
+		}
+		input[type=text].label {
+			font-weight: normal;
+			font-size: 1em;
+			padding-bottom: 1em;
 		}
 		* {
 			outline: none;
@@ -159,7 +166,7 @@ if ($_GET && isset($_GET["slug"])) {
 			padding: 0 1em 1em 0;
 			border: 0;
 			height: 600px;
-			font-family: "Input", monospace;
+			font-family: "SF Mono", monospace;
 			font-size: 0.9375em;
 			line-height: 1.5;
 		}
@@ -319,6 +326,9 @@ if ($_GET && isset($_GET["slug"])) {
 					<input type="hidden" name="date" value="<?php echo $date; ?>">
 					<div>
 						<input type="text" name="title" placeholder="Title" value="<?php echo $activeItem["title"]; ?>">
+					</div>
+					<div>
+						<input type="text" class="label" name="label" placeholder="Label" value="<?php echo $activeItem["label"]; ?>">
 					</div>
 					<textarea name="content" placeholder="Content"><?php echo $activeItem["content"]; ?></textarea>
 					<div>

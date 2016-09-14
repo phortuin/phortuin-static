@@ -33,6 +33,16 @@ class Article {
     }
 
     /**
+     * Gets label from meta content
+     * @return String
+     */
+    public function getLabel()
+    {
+        list($meta, $content) = $this->getMetaAndContent();
+        return $meta["label"];
+    }
+
+    /**
      * Gets whether article is published based on meta content
      * @return Boolean
      */

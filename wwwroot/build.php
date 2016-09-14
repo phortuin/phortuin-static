@@ -231,6 +231,7 @@ function getMeta()
     return array(
         "type" => $_POST["type"][0],
         "title" => $_POST["title"],
+        "label" => $_POST["label"],
         "date" => $_POST["date"],
         "last_modified" => date(DateTime::ISO8601),
         "published" => isset($_POST["published"]) ?: false
