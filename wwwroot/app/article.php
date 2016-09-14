@@ -155,7 +155,7 @@ class Article {
     {
         $contentParts = explode("\n\n", $this->rawContent());
         $meta = json_decode(array_shift($contentParts), true);
-        $meta["readable_date"] = strftime("%e %B %Y", strtotime($meta["date"]));
+        $meta["readable_date"] = strftime("%e %b %Y", strtotime($meta["date"]));
         $meta["toc_date"] = strftime("%e %b", strtotime($meta["date"]));
         $meta["isotime"] = date("c", strtotime($meta["date"]));
         $meta["slug"] = $this->slug;
