@@ -215,6 +215,8 @@ class Article {
 
         $content = preg_replace("/\{intro\}(.+)\{\/intro\}/", "<p class=\"article__intro\">$1</p>", $content);
 
+        $content = preg_replace("/!\[(.+)\]\((.+)\)\r\n(.+)/", "![$1]($2)\n<span class=\"caption\">$3</span>", $content);
+
         return $parser->transform($content);
     }
 
