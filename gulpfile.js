@@ -2,7 +2,7 @@
 
 var paths = {
 	assets: 'wwwroot/app/assets/',
-	content: "content/",
+	content: 'content/',
 	dist: 'wwwroot/public/',
 	dist_css: 'wwwroot/public/css',
 	dist_js: 'wwwroot/public/js',
