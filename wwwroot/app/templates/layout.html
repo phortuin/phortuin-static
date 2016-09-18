@@ -1,30 +1,29 @@
 <!DOCTYPE html>
 <!--#if expr="$HTTP_COOKIE = /fonts\=true/"--><html class="fonts" lang="nl"><!--#else--><html lang="nl"><!--#endif-->
 <head>
-  <title>{{title}}</title>
+  <title>{{ title }}</title>
+  <meta charset="utf-8">
   <meta content="width=device-width,initial-scale=1" name="viewport">
-  <meta content="{{description}}" name="description">
+  <meta content="{{{ description }}}" name="description">
   <link href="//static.phortuin.nl/" rel="dns-prefetch">
-  <link href="//cloud.webtype.com/" rel="dns-prefetch">
-  <link href="//pls.webtype.com/" rel="dns-prefetch">
-  <link href="//www.google-analytics.com/" rel="dns-prefetch">
-  <link href="{{ static_path }}/css/styles.css?4" rel="stylesheet" type="text/css">
+  <link href="http://www.google-analytics.com/" rel="dns-prefetch">
+  <link href="{{ static_path }}/css/index.css?{{ css_version }}" rel="stylesheet" type="text/css">
   <link href="{{ static_path }}/humans.txt" rel="author">
   <link href="/rss" rel="alternate" title="RSS" type="application/rss+xml">
-  <link href="http://www.phortuin.nl/{{slug}}/" rel="canonical">
+  <link href="http://www.phortuin.nl/{{# slug }}{{ slug }}/{{/ slug }}" rel="canonical">
   <link href="{{ static_path }}/favicon.ico" rel="icon">
   <meta content="article" property="og:type">
-  <meta content="http://www.phortuin.nl/{{slug}}/" property="og:url">
-  <meta content="{{title}}" property="og:title">
+  <meta content="http://www.phortuin.nl/{{# slug }}{{ slug }}/{{/ slug }}" property="og:url">
+  <meta content="{{ title }}" property="og:title">
   <meta content="www.phortuin.nl" property="og:site_name">
-  <meta content="{{description_tall}}" property="og:description">
-  <meta content="{{image}}" property="og:image">
+  <meta content="{{{ description_tall }}}" property="og:description">
+  <meta content="{{ image }}" property="og:image">
   <meta content="summary" property="twitter:card">
   <meta content="@phortuin" property="twitter:site">
-  <meta content="{{title}}" property="twitter:title">
-  <meta content="{{description_tall}}" property="twitter:description">
-  <meta content="{{image}}" property="twitter:image">
-  <meta content="http://www.phortuin.nl/{{slug}}/" property="twitter:url">
+  <meta content="{{ title }}" property="twitter:title">
+  <meta content="{{{ description_tall }}}" property="twitter:description">
+  <meta content="{{ image }}" property="twitter:image">
+  <meta content="http://www.phortuin.nl/{{# slug }}{{ slug }}/{{/ slug }}" property="twitter:url">
 </head>
 <body class="{{#index}}index{{/index}}">
   {{^index}}{{^published}}
