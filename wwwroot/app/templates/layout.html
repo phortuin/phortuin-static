@@ -25,20 +25,23 @@
   <meta content="{{ image }}" property="twitter:image">
   <meta content="http://www.phortuin.nl/{{# slug }}{{ slug }}/{{/ slug }}" property="twitter:url">
 </head>
-<body class="{{#index}}index{{/index}}">
-  {{^index}}{{^published}}
+<body class="{{# index }}theme--index{{/ index }}">
+
+  {{^ published }}
   <div class="preview" onclick="this.style.display='none'">
-    You are previewing ‘{{title}}’
+    You are previewing <strong>{{ title }}</strong>
   </div>
-  {{/published}}{{/index}}
-  <header class="siteheader container">
-    <h1>
-      <a href="/">
-        <figure role="logo"></figure>
-      </a>
-    </h1>
-  </header>
-  {{> template}}
+  {{/ published }}
+
+  <main
+    class="container"
+    role="main">
+    <div
+      class="container__content">
+      {{> template }}
+    </div>
+  </main>
+
   <!--#if expr="$HTTP_COOKIE != /fonts\=true/"-->
   <script>
     /*! promise-polyfill 2.1.0 */
@@ -71,8 +74,9 @@
     (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
     m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
     })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-    
+
     ga('create', 'UA-20925335-4', 'auto');
     ga('send', 'pageview');
   </script>
-</body></html>
+</body>
+</html>
