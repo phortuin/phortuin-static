@@ -1,24 +1,43 @@
-<article class="container">
-  <aside>
-    {{#title}}
-    <h1><a href="/{{^published}}preview/{{/published}}{{slug}}/">{{{title}}}</a></h1>
-    <p>
-      <time datetime="{{isotime}}">
-        {{readable_date}}
-      </time>
-    </p>
-    {{/title}}
-  </aside>
-  <div class="main">
-    {{{main}}}
-  </div>
-  <footer>
-    {{#next}}
-    <p class="rarr">
-      Lees ook
-      <a href="/{{next.slug}}/">{{next.title}}</a>
-      &rarr;
-    </p>
-    {{/next}}
-  </footer>
+<article
+	role="article"
+	class="article">
+
+	<header
+		class="article__header">
+		<span
+			class="article__time">
+			<time
+				datetime="{{ isotime }}">
+				{{ readable_date }}
+			</time>
+		</span>
+		{{# label }}<span class="article__label">{{ label }}</span>{{/ label }}
+		<h1
+			class="article__title">
+			<a href="/{{^published}}preview/{{/published}}{{slug}}/">
+				{{ title }}
+			</a>
+		</h1>
+	</header>
+
+	<div class="main">
+		{{{ main }}}
+	</div>
+
+	<footer
+		role="contentinfo"
+		class="article__footer">
+		{{# next }}
+		<p
+			class="article__next">
+			Lees ook <a href="/{{ next.slug }}/">{{ next.title }}</a> &rarr;
+		</p>
+		{{/ next }}
+		{{^ next }}
+		<p
+			class="article__previous">
+			<a href="/" class="silent">&larr; Terug</a>
+		</p>
+		{{/ next }}
+	</footer>
 </article>
