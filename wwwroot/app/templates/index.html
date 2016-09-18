@@ -1,40 +1,16 @@
-<div class="container">
-  <ul>
-    {{#hero}}
-    <li class="italic">
-      FEATURING:
-    </li>
-    <li class="hero">
-      <a class="silent" href="/{{hero.slug}}/">{{{hero.title}}}</a>
-    </li>
-    <li>
-      <br>
-    </li>
-    <li class="italic">
-      TEVENS:
-    </li>
-    {{/hero}}
-    {{#articles}}
-    <li>
-      <a class="silent" href="/{{slug}}/">{{title}}</a>
-    </li>
-    {{/articles}}
-  </ul>
-  {{{content}}}
-</div>
-<footer class="container">
-  <p class="icons">
-    <a class="icon icon-twitter" href="http://twitter.com/phortuin">
-      <span role="link"></span>
-    </a>
-    <a class="icon icon-linkedin" href="http://www.linkedin.com/in/phortuin">
-      <span role="link"></span>
-    </a>
-  </p>
-  <p class="copyright">
-    <a href="http://creativecommons.org/licenses/by/3.0/deed">Alle inhoud CC BY</a>
-    Anne Fortuin
-    <br>
-    Laatste wijziging: {{ latest_update }}
-  </p>
-</footer>
+<section
+	role="main">
+
+	{{# content }}
+	<div>
+		{{{ content }}}
+	</div>
+	{{/ content }}
+
+	<footer
+		role="contentinfo">
+		<p>
+			Neem contact op via <a href="mailto:phortuin@gmail.com">e-mail</a>, <a href="https://twitter.com/phortuin">Twitter</a> of <a href="https://nl.linkedin.com/in/phortuin">LinkedIn</a>. Hier is ook mijn <a href="/curriculum-vitae">CV</a> en alles <a href="/over-deze-website">over deze website</a>.
+		</p>
+	</footer>
+</section>
