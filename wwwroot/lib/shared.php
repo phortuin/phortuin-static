@@ -16,9 +16,10 @@ function getSources($folder)
     foreach(scandir($folder) as $file) {
         if (substr($file, 0, 1) !== ".") {
             $fileName = basename($file);
-            $slug = array_shift(explode(".", $fileName)); // will fail with myfile.blah.txt, but you shouldnt name your files that anyway
-            $file = file_get_contents($folder . $fileName);
-            $article = new Article($slug, $file);
+            $fileParts = explode(".", $fileName);
+            $slug = array_shift($fileParts); // will fail with myfile.blah.txt, but you shouldnt name your files that anyway
+            $fileContents = file_get_contents($folder . $fileName);
+            $article = new Article($slug, $fileContents);
             $articles[] = array(
                 "slug" => $slug,
                 "timestamp" => $article->getTimestamp(),
