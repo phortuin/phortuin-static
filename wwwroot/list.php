@@ -30,5 +30,6 @@ foreach($pages as $key => $page) {
 		);
 }
 
+header("Access-Control-Allow-Origin: *"); // hum
 header("Content-Type: application/json");
 echo json_encode(array("articles" => $allArticles, "pages" => $allPages));
