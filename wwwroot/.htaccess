@@ -6,3 +6,6 @@ RewriteRule .* build.php [L]
 
 RewriteCond %{REQUEST_URI} /efb2a684e4afb7d55e6147fbe5a332ee
 RewriteRule .* write.php [L]
+
+RewriteCond %{REQUEST_URI} /10ae9fc7d453b0dd525d0edf2ede7961
+RewriteRule .* list.php [L]
