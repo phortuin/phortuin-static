@@ -39,7 +39,7 @@ class Article {
     public function getLabel()
     {
         list($meta, $content) = $this->getMetaAndContent();
-        return $meta["label"];
+        return array_key_exists("label", $meta) ? $meta["label"] : "";
     }
 
     /**
